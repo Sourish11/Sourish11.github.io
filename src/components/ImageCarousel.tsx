@@ -67,18 +67,24 @@ export function ImageCarousel({ images, label, intervalMs = 4000, className = ''
   const btn =
     'absolute top-1/2 z-10 -translate-y-1/2 border border-term-border bg-term-bg/80 px-2 py-1 text-lg leading-none text-term-primary hover:bg-term-primary hover:text-term-bg focus:outline-none focus-visible:bg-term-primary focus-visible:text-term-bg';
 
+  const interactive = count > 1;
+
   return (
     <div
       className={frame}
       role="group"
-      aria-roledescription="carousel"
       aria-label={`${label} screenshots`}
-      tabIndex={0}
-      onKeyDown={onKeyDown}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      {...(interactive
+        ? {
+            'aria-roledescription': 'carousel',
+            tabIndex: 0,
+            onKeyDown,
+            onMouseEnter: () => setPaused(true),
+            onMouseLeave: () => setPaused(false),
+            onFocus: () => setPaused(true),
+            onBlur: () => setPaused(false),
+          }
+        : {})}
     >
       <AnimatePresence initial={false}>
         <motion.div
@@ -87,7 +93,7 @@ export function ImageCarousel({ images, label, intervalMs = 4000, className = ''
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={reduced ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.35 }}
+          transition={{ duration: reduced ? 0 : 0.35 }}
           role="group"
           aria-roledescription="slide"
           aria-label={`${index + 1} of ${count}`}
