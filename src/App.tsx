@@ -9,6 +9,7 @@ import { About } from './sections/About';
 import { Experience } from './sections/Experience';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
+import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
 
 export default function App() {
@@ -32,6 +33,7 @@ export default function App() {
         <Experience />
         <Skills />
         <Projects />
+        <Achievements />
         <Contact />
       </main>
       <footer className="border-t border-term-border px-4 py-6 text-center text-sm text-term-muted">

@@ -2,6 +2,7 @@ import { profile } from './profile';
 import { experience } from './experience';
 import { skillGroups } from './skills';
 import { projects } from './projects';
+import { achievements } from './achievements';
 
 test('profile has required identity fields', () => {
   expect(profile.name).toMatch(/sourish/i);
@@ -48,4 +49,19 @@ test('TruFlo links to the live demo only and leads with the team-lead role', () 
   expect(truflo.links.some((l) => l.href.includes('github.com'))).toBe(false);
   expect(truflo.description).toMatch(/led a team of five/i);
   expect(truflo.tags).toEqual(expect.arrayContaining(['React', 'Firebase', 'Zustand', 'Vercel']));
+});
+
+test('achievements are well-formed', () => {
+  expect(achievements.length).toBeGreaterThanOrEqual(1);
+  for (const a of achievements) {
+    expect(a.slug).toBeTruthy();
+    expect(a.title).toBeTruthy();
+    expect(a.event).toBeTruthy();
+    expect(a.date).toBeTruthy();
+    expect(a.description).toBeTruthy();
+    expect(Array.isArray(a.tags)).toBe(true);
+    expect(Array.isArray(a.images)).toBe(true);
+  }
+  const kv = achievements.find((a) => a.slug === 'kinetic-vision')!;
+  expect(kv.title).toMatch(/kinetic vision/i);
 });
