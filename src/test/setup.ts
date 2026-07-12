@@ -26,3 +26,9 @@ class MockIntersectionObserver {
 }
 globalThis.IntersectionObserver =
   MockIntersectionObserver as unknown as typeof IntersectionObserver;
+
+// jsdom does not implement canvas 2D; return null so canvas-based components
+// bail cleanly (and quietly) instead of logging "Not implemented".
+HTMLCanvasElement.prototype.getContext = vi.fn(
+  () => null,
+) as unknown as typeof HTMLCanvasElement.prototype.getContext;

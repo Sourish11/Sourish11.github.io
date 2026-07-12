@@ -1,5 +1,5 @@
 import { NavBar } from './components/NavBar';
-import { CircuitLines } from './components/CircuitLines';
+import { ParticleNetwork } from './components/ParticleNetwork';
 import { FallingDots } from './components/FallingDots';
 import { NoiseOverlay } from './components/NoiseOverlay';
 import { CRTOverlay } from './components/CRTOverlay';
@@ -20,8 +20,8 @@ export default function App() {
       >
         skip to content
       </a>
-      <CircuitLines />
-      <FallingDots />
+      <ParticleNetwork />
+      <FallingDots count={70} />
       <NoiseOverlay />
       <CRTOverlay />
       <NavBar />
