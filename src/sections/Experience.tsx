@@ -9,8 +9,8 @@ export function Experience() {
         <TerminalWindow title="experience --log">
           <ul className="space-y-6">
             {experience.map((e, i) => (
-              <ScrollReveal as="li" key={e.org} delay={i * 0.08}>
-                <div className="border-l-2 border-term-muted pl-4">
+              <ScrollReveal as="li" key={e.org} delay={i * 0.08} from="left">
+                <div className="exp-sweep border-l-2 border-term-muted pl-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                     <span className="font-bold uppercase text-term-primary">{e.role}</span>
                     <span className="text-sm text-term-secondary">[{e.status}]</span>

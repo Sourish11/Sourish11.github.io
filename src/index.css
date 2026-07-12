@@ -9,6 +9,15 @@
 }
 
 @layer utilities {
+  .exp-sweep { position: relative; }
+  .exp-sweep::before {
+    content: '';
+    position: absolute;
+    left: -2px; top: 0; width: 2px; height: 100%;
+    background: linear-gradient(to bottom, transparent, #33ff00, transparent);
+    background-size: 100% 200%;
+    animation: sweep 1.4s ease-out 1;
+  }
   .text-glow { text-shadow: 0 0 5px rgba(51, 255, 0, 0.5); }
   .crt-scanlines {
     background: repeating-linear-gradient(
@@ -34,8 +43,15 @@
   100% { transform: translate(2%, -1%); }
 }
 
+@keyframes sweep {
+  0% { background-position: 0 -100%; opacity: 0; }
+  40% { opacity: 1; }
+  100% { background-position: 0 100%; opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-blink { animation: none; }
   .noise-grain { animation: none; }
+  .exp-sweep::before { animation: none; }
 }
