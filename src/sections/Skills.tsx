@@ -1,6 +1,6 @@
 import { TerminalWindow } from '../components/TerminalWindow';
 import { ScrollReveal } from '../components/ScrollReveal';
-import { SkillRow } from '../components/SkillRow';
+import { SkillChip } from '../components/SkillChip';
 import { skillGroups } from '../data/skills';
 
 export function Skills() {
@@ -8,16 +8,19 @@ export function Skills() {
     <div id="skills" className="mx-auto max-w-4xl scroll-mt-20 px-4 py-16">
       <ScrollReveal>
         <TerminalWindow title="skills --list">
-          <div className="grid gap-8 sm:grid-cols-2">
+          <div className="divide-y divide-term-border">
             {skillGroups.map((group) => (
-              <div key={group.label}>
-                <h3 className="text-glow mb-3 font-bold uppercase text-term-secondary">
+              <div
+                key={group.label}
+                className="grid gap-3 py-5 first:pt-0 last:pb-0 sm:grid-cols-[9rem_1fr] sm:gap-6"
+              >
+                <h3 className="text-glow font-bold uppercase tracking-wider text-term-secondary">
                   {group.label}
                 </h3>
-                <div className="space-y-2">
+                <div className="flex flex-wrap gap-x-6 gap-y-3">
                   {group.skills.map((s, i) => (
-                    <ScrollReveal key={s.name} delay={i * 0.06}>
-                      <SkillRow name={s.name} value={s.level * 20} icon={s.icon} />
+                    <ScrollReveal key={s.name} from="left" delay={i * 0.05}>
+                      <SkillChip name={s.name} icon={s.icon} />
                     </ScrollReveal>
                   ))}
                 </div>

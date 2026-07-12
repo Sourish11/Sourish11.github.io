@@ -1,4 +1,5 @@
 import { NavBar } from './components/NavBar';
+import { FallingDots } from './components/FallingDots';
 import { NoiseOverlay } from './components/NoiseOverlay';
 import { CRTOverlay } from './components/CRTOverlay';
 import { ScrollProgress } from './components/ScrollProgress';
@@ -18,6 +19,7 @@ export default function App() {
       >
         skip to content
       </a>
+      <FallingDots />
       <NoiseOverlay />
       <CRTOverlay />
       <NavBar />
