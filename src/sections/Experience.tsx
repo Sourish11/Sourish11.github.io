@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { TerminalWindow } from '../components/TerminalWindow';
 import { ScrollReveal } from '../components/ScrollReveal';
+import { StackChip } from '../components/StackChip';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { experience } from '../data/experience';
 
@@ -54,9 +55,9 @@ export function Experience() {
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-2 flex flex-wrap gap-2 text-xs text-term-secondary">
+                    <div className="mt-3 flex flex-wrap items-center gap-3">
                       {e.stack.map((s) => (
-                        <span key={s}>[{s}]</span>
+                        <StackChip key={s} name={s} />
                       ))}
                     </div>
                   </div>
