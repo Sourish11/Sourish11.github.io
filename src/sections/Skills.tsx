@@ -1,6 +1,6 @@
 import { TerminalWindow } from '../components/TerminalWindow';
 import { ScrollReveal } from '../components/ScrollReveal';
-import { ProgressBar } from '../components/ProgressBar';
+import { SkillRow } from '../components/SkillRow';
 import { skillGroups } from '../data/skills';
 
 export function Skills() {
@@ -17,7 +17,7 @@ export function Skills() {
                 <div className="space-y-2">
                   {group.skills.map((s, i) => (
                     <ScrollReveal key={s.name} delay={i * 0.06}>
-                      <ProgressBar label={s.name} value={s.level * 20} />
+                      <SkillRow name={s.name} value={s.level * 20} icon={s.icon} />
                     </ScrollReveal>
                   ))}
                 </div>
