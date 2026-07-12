@@ -12,7 +12,7 @@ test('Projects renders every project name and its links', () => {
   }
   // TruFlo shows a live-demo link, not a repo link
   const live = screen.getByRole('link', { name: /LIVE DEMO/i });
-  expect(live).toHaveAttribute('href', 'https://truflo-web.vercel.app');
+  expect(live).toHaveAttribute('href', 'https://trufloapp.com');
 });
 
 test('Skills renders every group label', () => {

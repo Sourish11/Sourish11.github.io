@@ -30,14 +30,22 @@ test('skill levels are within 1..5', () => {
   }
 });
 
-test('there are four projects and TruFlo links to live demo only', () => {
+test('there are four projects, each with an images array', () => {
   expect(projects).toHaveLength(4);
   const names = projects.map((p) => p.name);
   expect(names).toEqual(
     expect.arrayContaining(['coop-tracker', 'bindery', 'Travel_Planner', 'TruFlo']),
   );
+  for (const p of projects) {
+    expect(Array.isArray(p.images)).toBe(true);
+  }
+});
+
+test('TruFlo links to the live demo only and leads with the team-lead role', () => {
   const truflo = projects.find((p) => p.name === 'TruFlo')!;
   expect(truflo.links).toHaveLength(1);
-  expect(truflo.links[0].href).toBe('https://truflo-web.vercel.app');
+  expect(truflo.links[0].href).toBe('https://trufloapp.com');
   expect(truflo.links.some((l) => l.href.includes('github.com'))).toBe(false);
+  expect(truflo.description).toMatch(/led a team of five/i);
+  expect(truflo.tags).toEqual(expect.arrayContaining(['React', 'Firebase', 'Zustand', 'Vercel']));
 });
