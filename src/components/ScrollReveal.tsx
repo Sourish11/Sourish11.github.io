@@ -7,9 +7,16 @@ interface ScrollRevealProps {
   delay?: number;
   className?: string;
   as?: 'div' | 'li';
+  from?: 'up' | 'left';
 }
 
-export function ScrollReveal({ children, delay = 0, className, as = 'div' }: ScrollRevealProps) {
+export function ScrollReveal({
+  children,
+  delay = 0,
+  className,
+  as = 'div',
+  from = 'up',
+}: ScrollRevealProps) {
   const reduced = usePrefersReducedMotion();
 
   if (reduced) {
@@ -18,13 +25,15 @@ export function ScrollReveal({ children, delay = 0, className, as = 'div' }: Scr
   }
 
   const MotionTag = as === 'li' ? motion.li : motion.div;
+  const hidden = from === 'left' ? { opacity: 0, x: -16 } : { opacity: 0, y: 12 };
+  const shown = from === 'left' ? { opacity: 1, x: 0 } : { opacity: 1, y: 0 };
   return (
     <MotionTag
       className={className}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-      transition={{ duration: 0.5, delay, ease: 'easeOut' }}
+      initial={hidden}
+      whileInView={shown}
+      viewport={{ margin: '0px 0px -10% 0px' }}
+      transition={{ duration: from === 'left' ? 0.35 : 0.5, delay, ease: 'easeOut' }}
     >
       {children}
     </MotionTag>
