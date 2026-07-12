@@ -51,7 +51,7 @@ export function Hero() {
       <img
         src={avatar}
         alt="Sourish Kumar"
-        className="order-1 aspect-square w-48 shrink-0 rounded-full object-cover ring-2 ring-term-primary shadow-[0_0_28px_rgba(51,255,0,0.45)] sm:w-64 md:order-2 md:w-72 lg:w-80"
+        className="order-1 aspect-square w-48 shrink-0 rounded-[50%] object-cover ring-2 ring-term-primary shadow-[0_0_28px_rgba(51,255,0,0.45)] sm:w-64 md:order-2 md:w-72 lg:w-80"
       />
     </section>
   );
