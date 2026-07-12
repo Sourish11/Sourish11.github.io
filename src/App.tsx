@@ -1,4 +1,5 @@
 import { NavBar } from './components/NavBar';
+import { NoiseOverlay } from './components/NoiseOverlay';
 import { CRTOverlay } from './components/CRTOverlay';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Hero } from './sections/Hero';
@@ -17,6 +18,7 @@ export default function App() {
       >
         skip to content
       </a>
+      <NoiseOverlay />
       <CRTOverlay />
       <NavBar />
       <ScrollProgress />
