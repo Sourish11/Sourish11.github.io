@@ -38,7 +38,7 @@ export function ParticleNetwork({ count = 100 }: ParticleNetworkProps) {
     let height = 0;
     const nodes: Node[] = [];
     const mouse = { x: -9999, y: -9999, active: false };
-    const CONNECT = 130; // px: draw a line between nodes closer than this
+    const CONNECT = 165; // px: draw a line between nodes closer than this
     const MOUSE_R = 150; // px: repel radius around the cursor
 
     function resize() {

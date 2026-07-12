@@ -20,8 +20,8 @@ export default function App() {
       >
         skip to content
       </a>
-      <ParticleNetwork />
-      <FallingDots count={70} />
+      <ParticleNetwork count={170} />
+      <FallingDots count={180} />
       <NoiseOverlay />
       <CRTOverlay />
       <NavBar />
