@@ -1,0 +1,32 @@
+import type { Config } from 'tailwindcss';
+
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        term: {
+          bg: '#0a0a0a',
+          primary: '#33ff00',
+          secondary: '#ffb000',
+          muted: '#1f521f',
+          border: '#1f521f',
+          error: '#ff3333',
+        },
+      },
+      fontFamily: {
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
+      borderRadius: {
+        none: '0', sm: '0', DEFAULT: '0', md: '0', lg: '0', xl: '0', '2xl': '0', '3xl': '0', full: '0',
+      },
+      keyframes: {
+        blink: { '0%,49%': { opacity: '1' }, '50%,100%': { opacity: '0' } },
+      },
+      animation: {
+        blink: 'blink 1s steps(1) infinite',
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config;
