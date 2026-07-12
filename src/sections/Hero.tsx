@@ -2,16 +2,15 @@ import { useState } from 'react';
 import { Typewriter } from '../components/Typewriter';
 import { BracketButton } from '../components/BracketButton';
 import { IconButton } from '../components/IconButton';
-import { resolveIcon } from '../lib/icons';
 import { profile } from '../data/profile';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import avatar from '../assets/github-avatar.png';
 
 const ASCII = String.raw`
- ___  ___  _   _ ____  ___ ____  _   _
-/ __|/ _ \| | | |  _ \|_ _/ ___|| | | |
-\__ \ (_) | |_| | |_) || |\___ \| |_| |
-|___/\___/ \__,_|_.__/|___|____/ \__,_|
+ ___  ___  _   _ _____  ___ ____  _   _
+/ __|/ _ \| | | |  _  \|_ _/ ___|| |_| |
+\__ \ (_) | |_| | |_) | | |\___ \|  _  |
+|___/\___/ \__,_|_|\__\|___|____/|_| |_|
 `;
 
 export function Hero() {
@@ -43,7 +42,7 @@ export function Hero() {
         )}
         <div className="flex flex-wrap gap-3 pt-4">
           <BracketButton href="#projects">VIEW PROJECTS</BracketButton>
-          <IconButton icon={resolveIcon('GitHub')} href={profile.links.github} external>
+          <IconButton href={profile.links.github} external>
             GITHUB
           </IconButton>
         </div>

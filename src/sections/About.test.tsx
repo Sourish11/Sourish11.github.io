@@ -3,5 +3,5 @@ import { About } from './About';
 
 test('renders the about terminal window', () => {
   render(<About />);
-  expect(screen.getByText(/about --verbose/i)).toBeInTheDocument();
+  expect(screen.getByText(/about --whoami/i)).toBeInTheDocument();
 });

@@ -1,12 +1,12 @@
 export const profile = {
   name: 'SOURISH KUMAR',
-  handle: 'sourish-kumar',
+  handle: 'Sourish11',
   taglines: [
     'full-stack engineer',
     'applied ai / computer vision',
     'cs @ university of cincinnati',
   ],
-  bio: `CS student at the University of Cincinnati on the co-op track. I build full-stack applications (React/TypeScript, C#/.NET) and applied AI / computer-vision systems. Right now I'm doing AI research at IASRL — a multi-camera 3D motion-capture pipeline whose output fed published biomechanics work — while building AI-native developer tools on the side.`,
+  bio: `full-stack engineer who ships production software end-to-end using AI-assisted workflows; full-stack web apps, backend APIs, and self-hosted infrastructure.`,
   links: {
     github: 'https://github.com/Sourish11',
     linkedin: 'https://www.linkedin.com/in/sourishkumar001',

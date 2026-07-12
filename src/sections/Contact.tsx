@@ -3,7 +3,6 @@ import { TerminalWindow } from '../components/TerminalWindow';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { IconButton } from '../components/IconButton';
 import { Toast } from '../components/Toast';
-import { resolveIcon } from '../lib/icons';
 import { profile } from '../data/profile';
 
 export function Contact() {
@@ -27,13 +26,13 @@ export function Contact() {
             <span className="text-term-muted">$ </span>echo "let&apos;s build something"
           </p>
           <div className="flex flex-wrap gap-3">
-            <IconButton icon={resolveIcon('GitHub')} href={profile.links.github} external>
+            <IconButton href={profile.links.github} external>
               GITHUB
             </IconButton>
-            <IconButton icon={resolveIcon('LinkedIn')} href={profile.links.linkedin} external>
+            <IconButton href={profile.links.linkedin} external>
               LINKEDIN
             </IconButton>
-            <IconButton icon={resolveIcon('gmail-svgrepo-com')} onClick={copyEmail}>
+            <IconButton onClick={copyEmail}>
               EMAIL
             </IconButton>
           </div>

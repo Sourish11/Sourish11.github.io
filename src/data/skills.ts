@@ -17,7 +17,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'JavaScript', level: 5, icon: 'javascript-svgrepo-com' },
       { name: 'Python', level: 4, icon: 'python-svgrepo-com' },
       { name: 'C#', level: 3, icon: 'CSharp' },
-      { name: 'SQL', level: 3 },
+      { name: 'SQL', level: 3, icon: 'MySQL' },
       { name: 'HTML / CSS', level: 4, icon: 'HTML5' },
     ],
   },

@@ -9,7 +9,7 @@ export function About() {
   return (
     <div id="about" ref={ref} className="mx-auto max-w-4xl scroll-mt-20 px-4 py-16">
       <ScrollReveal>
-        <TerminalWindow title="about --verbose">
+        <TerminalWindow title="about --whoami">
           <p className="leading-relaxed text-term-primary">
             {inView ? <Typewriter text={profile.bio} speed={12} /> : ''}
           </p>
