@@ -1,4 +1,5 @@
 import { NavBar } from './components/NavBar';
+import { CircuitLines } from './components/CircuitLines';
 import { FallingDots } from './components/FallingDots';
 import { NoiseOverlay } from './components/NoiseOverlay';
 import { CRTOverlay } from './components/CRTOverlay';
@@ -19,6 +20,7 @@ export default function App() {
       >
         skip to content
       </a>
+      <CircuitLines />
       <FallingDots />
       <NoiseOverlay />
       <CRTOverlay />

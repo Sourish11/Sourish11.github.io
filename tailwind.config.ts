@@ -6,7 +6,7 @@ export default {
     extend: {
       colors: {
         term: {
-          bg: '#050505',
+          bg: '#000000',
           primary: '#33ff00',
           secondary: '#ffb000',
           muted: '#1f521f',
