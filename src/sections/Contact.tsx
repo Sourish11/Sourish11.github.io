@@ -1,9 +1,24 @@
+import { useState } from 'react';
 import { TerminalWindow } from '../components/TerminalWindow';
 import { ScrollReveal } from '../components/ScrollReveal';
-import { BracketButton } from '../components/BracketButton';
+import { IconButton } from '../components/IconButton';
+import { Toast } from '../components/Toast';
+import { resolveIcon } from '../lib/icons';
 import { profile } from '../data/profile';
 
 export function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.links.email);
+    } catch {
+      /* clipboard unavailable — still surface the toast */
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <div id="contact" className="mx-auto max-w-4xl scroll-mt-20 px-4 py-16">
       <ScrollReveal>
@@ -12,16 +27,19 @@ export function Contact() {
             <span className="text-term-muted">$ </span>echo "let&apos;s build something"
           </p>
           <div className="flex flex-wrap gap-3">
-            <BracketButton href={profile.links.github} external>
+            <IconButton icon={resolveIcon('GitHub')} href={profile.links.github} external>
               GITHUB
-            </BracketButton>
-            <BracketButton href={profile.links.linkedin} external>
+            </IconButton>
+            <IconButton icon={resolveIcon('LinkedIn')} href={profile.links.linkedin} external>
               LINKEDIN
-            </BracketButton>
-            <BracketButton href={`mailto:${profile.links.email}`}>EMAIL</BracketButton>
+            </IconButton>
+            <IconButton icon={resolveIcon('gmail-svgrepo-com')} onClick={copyEmail}>
+              EMAIL
+            </IconButton>
           </div>
         </TerminalWindow>
       </ScrollReveal>
+      <Toast message="email copied ✓" show={copied} />
     </div>
   );
 }

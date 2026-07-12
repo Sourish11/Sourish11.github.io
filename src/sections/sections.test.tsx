@@ -22,14 +22,11 @@ test('Skills renders every group label', () => {
   }
 });
 
-test('Contact links out to github, linkedin, and email', () => {
+test('Contact links out to github and linkedin, and offers an email copy button', () => {
   render(<Contact />);
   expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute(
     'href',
     'https://github.com/Sourish11',
   );
-  expect(screen.getByRole('link', { name: /email/i })).toHaveAttribute(
-    'href',
-    'mailto:sourishkumar.dev@gmail.com',
-  );
+  expect(screen.getByRole('button', { name: /email/i })).toBeInTheDocument();
 });

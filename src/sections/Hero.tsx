@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Typewriter } from '../components/Typewriter';
 import { BracketButton } from '../components/BracketButton';
+import { IconButton } from '../components/IconButton';
+import { resolveIcon } from '../lib/icons';
 import { profile } from '../data/profile';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import avatar from '../assets/github-avatar.png';
@@ -41,9 +43,9 @@ export function Hero() {
         )}
         <div className="flex flex-wrap gap-3 pt-4">
           <BracketButton href="#projects">VIEW PROJECTS</BracketButton>
-          <BracketButton href={profile.links.github} external>
+          <IconButton icon={resolveIcon('GitHub')} href={profile.links.github} external>
             GITHUB
-          </BracketButton>
+          </IconButton>
         </div>
       </div>
       <img
