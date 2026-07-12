@@ -30,3 +30,8 @@ test('Contact links out to github and linkedin, and offers an email copy button'
   );
   expect(screen.getByRole('button', { name: /email/i })).toBeInTheDocument();
 });
+
+test('each project card includes a screenshot carousel (placeholder until images are added)', () => {
+  render(<Projects />);
+  expect(screen.getAllByText(/no image yet/i)).toHaveLength(projects.length);
+});
