@@ -11,6 +11,12 @@ export function interpolateRgb(a: Rgb, b: Rgb, t: number): Rgb {
   ];
 }
 
+function sampleStops(stops: Rgb[], p: number): Rgb {
+  const x = clamp01(p) * (stops.length - 1);
+  const i = Math.min(Math.floor(x), stops.length - 2);
+  return interpolateRgb(stops[i], stops[i + 1], x - i);
+}
+
 const STOPS: Rgb[] = [
   [51, 255, 0], // green
   [34, 224, 255], // cyan
@@ -18,10 +24,22 @@ const STOPS: Rgb[] = [
   [255, 77, 216], // magenta
 ];
 
+// Secondary route: the same palette rotated two stops, so the secondary accent
+// is always a contrasting hue to the primary and never converges with it. Starts
+// amber (matching the resting hero tagline) and travels amber→magenta→green→cyan.
+const SECONDARY_STOPS: Rgb[] = [
+  [255, 176, 0], // amber
+  [255, 77, 216], // magenta
+  [51, 255, 0], // green
+  [34, 224, 255], // cyan
+];
+
 export function accentAt(p: number): Rgb {
-  const x = clamp01(p) * (STOPS.length - 1); // 0..3
-  const i = Math.min(Math.floor(x), STOPS.length - 2);
-  return interpolateRgb(STOPS[i], STOPS[i + 1], x - i);
+  return sampleStops(STOPS, p);
+}
+
+export function secondaryAt(p: number): Rgb {
+  return sampleStops(SECONDARY_STOPS, p);
 }
 
 export function rgbTriplet(c: Rgb): string {

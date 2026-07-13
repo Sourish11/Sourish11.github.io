@@ -43,8 +43,14 @@ describe('parallaxOffsets', () => {
 describe('applyMotionVars', () => {
   it('writes the accent triplet and parallax vars on the element', () => {
     const el = document.createElement('div');
-    applyMotionVars(el, { p: 0, velocity: 0, accentRgb: [51, 255, 0] });
+    applyMotionVars(el, {
+      p: 0,
+      velocity: 0,
+      accentRgb: [51, 255, 0],
+      secondaryRgb: [255, 176, 0],
+    });
     expect(el.style.getPropertyValue('--term-primary-rgb')).toBe('51 255 0');
+    expect(el.style.getPropertyValue('--term-secondary-rgb')).toBe('255 176 0');
     expect(el.style.getPropertyValue('--term-border-rgb')).toBe('20 102 0');
     expect(el.style.getPropertyValue('--parallax-dots')).toBe('0px');
   });

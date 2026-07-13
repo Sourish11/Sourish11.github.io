@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { interpolateRgb, accentAt, rgbTriplet, dimRgb, type Rgb } from './accent';
+import { interpolateRgb, accentAt, secondaryAt, rgbTriplet, dimRgb, type Rgb } from './accent';
 
 describe('interpolateRgb', () => {
   it('returns endpoints at t=0 and t=1', () => {
@@ -41,6 +41,17 @@ describe('accentAt', () => {
 describe('rgbTriplet', () => {
   it('formats as a space-separated triplet', () => {
     expect(rgbTriplet([51, 255, 0])).toBe('51 255 0');
+  });
+});
+
+describe('secondaryAt', () => {
+  it('starts amber and is always offset from the primary route', () => {
+    expect(secondaryAt(0)).toEqual([255, 176, 0]); // amber at rest (hero tagline)
+    expect(secondaryAt(2 / 3)).toEqual([51, 255, 0]); // green while primary is amber
+    // never converges with the primary accent at any stop
+    for (const p of [0, 1 / 3, 2 / 3, 1]) {
+      expect(secondaryAt(p)).not.toEqual(accentAt(p));
+    }
   });
 });
 

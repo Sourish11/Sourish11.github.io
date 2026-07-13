@@ -1,12 +1,18 @@
-import { accentAt, dimRgb, rgbTriplet, type Rgb } from './accent';
+import { accentAt, secondaryAt, dimRgb, rgbTriplet, type Rgb } from './accent';
 
 export interface MotionState {
   p: number;
   velocity: number;
   accentRgb: Rgb;
+  secondaryRgb: Rgb;
 }
 
-export const scrollSignal: MotionState = { p: 0, velocity: 0, accentRgb: [51, 255, 0] };
+export const scrollSignal: MotionState = {
+  p: 0,
+  velocity: 0,
+  accentRgb: [51, 255, 0],
+  secondaryRgb: [255, 176, 0],
+};
 
 export function progressFrom(scrollY: number, maxScroll: number): number {
   if (maxScroll <= 0) return 0;
@@ -26,6 +32,7 @@ export function parallaxOffsets(p: number): { dots: number } {
 
 export function applyMotionVars(root: HTMLElement, state: MotionState): void {
   root.style.setProperty('--term-primary-rgb', rgbTriplet(state.accentRgb));
+  root.style.setProperty('--term-secondary-rgb', rgbTriplet(state.secondaryRgb));
   // Dimmed accent for chrome (borders, dividers, muted text) so frames travel too.
   root.style.setProperty('--term-border-rgb', rgbTriplet(dimRgb(state.accentRgb, 0.4)));
   root.style.setProperty('--parallax-dots', `${parallaxOffsets(state.p).dots}px`);
@@ -42,6 +49,7 @@ export function startScrollMotion(root: HTMLElement = document.documentElement):
     scrollSignal.velocity = stepVelocity(scrollSignal.velocity, p - scrollSignal.p);
     scrollSignal.p = p;
     scrollSignal.accentRgb = accentAt(p);
+    scrollSignal.secondaryRgb = secondaryAt(p);
     applyMotionVars(root, scrollSignal);
   };
 
