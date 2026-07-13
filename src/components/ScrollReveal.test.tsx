@@ -14,3 +14,8 @@ test('renders as li when requested', () => {
   );
   expect(screen.getByRole('listitem')).toHaveTextContent('item');
 });
+
+it('renders children in scrubbed mode without crashing', () => {
+  render(<ScrollReveal>hello-scrub</ScrollReveal>);
+  expect(screen.getByText('hello-scrub')).toBeInTheDocument();
+});
