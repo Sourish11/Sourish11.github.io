@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { interpolateRgb, accentAt, rgbTriplet, type Rgb } from './accent';
+import { interpolateRgb, accentAt, rgbTriplet, dimRgb, type Rgb } from './accent';
 
 describe('interpolateRgb', () => {
   it('returns endpoints at t=0 and t=1', () => {
@@ -41,5 +41,15 @@ describe('accentAt', () => {
 describe('rgbTriplet', () => {
   it('formats as a space-separated triplet', () => {
     expect(rgbTriplet([51, 255, 0])).toBe('51 255 0');
+  });
+});
+
+describe('dimRgb', () => {
+  it('scales each channel and rounds', () => {
+    expect(dimRgb([51, 255, 0], 0.4)).toEqual([20, 102, 0]);
+  });
+  it('returns black at factor 0 and the same color at factor 1', () => {
+    expect(dimRgb([255, 77, 216], 0)).toEqual([0, 0, 0]);
+    expect(dimRgb([255, 77, 216], 1)).toEqual([255, 77, 216]);
   });
 });

@@ -27,3 +27,9 @@ export function accentAt(p: number): Rgb {
 export function rgbTriplet(c: Rgb): string {
   return `${c[0]} ${c[1]} ${c[2]}`;
 }
+
+// Darken an accent for chrome (borders, dividers, muted text) so those
+// surfaces travel color with the accent instead of staying a fixed green.
+export function dimRgb(c: Rgb, factor: number): Rgb {
+  return [Math.round(c[0] * factor), Math.round(c[1] * factor), Math.round(c[2] * factor)];
+}

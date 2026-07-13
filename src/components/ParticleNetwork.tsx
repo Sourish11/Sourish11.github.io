@@ -66,7 +66,10 @@ export function ParticleNetwork({ count = 100 }: ParticleNetworkProps) {
 
     function step() {
       const { connect, swirl } = zoneParams(scrollSignal.p);
-      const [r, g, b] = scrollSignal.accentRgb;
+      // Named cr/cg/cb (not r/g/b) so they don't collide with the node pair
+      // `a`/`b` in the connection loop below — a `b` collision silently made
+      // the line stroke an invalid color (black on black).
+      const [cr, cg, cb] = scrollSignal.accentRgb;
       // velocity-scaled trail: fill instead of clear when scrolling fast
       const alpha = clearAlpha(scrollSignal.velocity);
       ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
@@ -110,7 +113,7 @@ export function ParticleNetwork({ count = 100 }: ParticleNetworkProps) {
           const d = Math.hypot(dx, dy);
           if (d < connect) {
             const t = 1 - d / connect;
-            ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${0.04 + t * 0.22})`;
+            ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${0.04 + t * 0.22})`;
             ctx.lineWidth = 0.4 + t * 2; // thicker as nodes get closer
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -125,7 +128,7 @@ export function ParticleNetwork({ count = 100 }: ParticleNetworkProps) {
           mouse.active && Math.hypot(n.x - mouse.x, n.y - mouse.y) < MOUSE_R;
         ctx.beginPath();
         ctx.arc(n.x, n.y, near ? 2.6 : 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = near ? `rgba(${r}, ${g}, ${b}, 0.95)` : `rgba(${r}, ${g}, ${b}, 0.5)`;
+        ctx.fillStyle = near ? `rgba(${cr}, ${cg}, ${cb}, 0.95)` : `rgba(${cr}, ${cg}, ${cb}, 0.5)`;
         ctx.fill();
       }
     }

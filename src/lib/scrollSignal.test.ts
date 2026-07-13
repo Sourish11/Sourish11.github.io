@@ -45,6 +45,7 @@ describe('applyMotionVars', () => {
     const el = document.createElement('div');
     applyMotionVars(el, { p: 0, velocity: 0, accentRgb: [51, 255, 0] });
     expect(el.style.getPropertyValue('--term-primary-rgb')).toBe('51 255 0');
+    expect(el.style.getPropertyValue('--term-border-rgb')).toBe('20 102 0');
     expect(el.style.getPropertyValue('--parallax-dots')).toBe('0px');
   });
 });

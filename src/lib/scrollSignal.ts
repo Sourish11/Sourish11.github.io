@@ -1,4 +1,4 @@
-import { accentAt, rgbTriplet, type Rgb } from './accent';
+import { accentAt, dimRgb, rgbTriplet, type Rgb } from './accent';
 
 export interface MotionState {
   p: number;
@@ -26,6 +26,8 @@ export function parallaxOffsets(p: number): { dots: number } {
 
 export function applyMotionVars(root: HTMLElement, state: MotionState): void {
   root.style.setProperty('--term-primary-rgb', rgbTriplet(state.accentRgb));
+  // Dimmed accent for chrome (borders, dividers, muted text) so frames travel too.
+  root.style.setProperty('--term-border-rgb', rgbTriplet(dimRgb(state.accentRgb, 0.4)));
   root.style.setProperty('--parallax-dots', `${parallaxOffsets(state.p).dots}px`);
 }
 
