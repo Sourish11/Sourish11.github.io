@@ -28,7 +28,11 @@ export function FallingDots({ count = 44 }: FallingDotsProps) {
   if (reduced) return null;
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      style={{ transform: 'translateY(var(--parallax-dots, 0px))', willChange: 'transform' }}
+    >
       {dots.map((d, i) => (
         <span
           key={i}
