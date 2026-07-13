@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { scrollSignal } from '../lib/scrollSignal';
+import { zoneParams, clearAlpha } from '../lib/particleField';
 
 interface Node {
   x: number;
@@ -38,7 +40,6 @@ export function ParticleNetwork({ count = 100 }: ParticleNetworkProps) {
     let height = 0;
     const nodes: Node[] = [];
     const mouse = { x: -9999, y: -9999, active: false };
-    const CONNECT = 165; // px: draw a line between nodes closer than this
     const MOUSE_R = 150; // px: repel radius around the cursor
 
     function resize() {
@@ -64,7 +65,12 @@ export function ParticleNetwork({ count = 100 }: ParticleNetworkProps) {
     }
 
     function step() {
-      ctx.clearRect(0, 0, width, height);
+      const { connect, swirl } = zoneParams(scrollSignal.p);
+      const [r, g, b] = scrollSignal.accentRgb;
+      // velocity-scaled trail: fill instead of clear when scrolling fast
+      const alpha = clearAlpha(scrollSignal.velocity);
+      ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
+      ctx.fillRect(0, 0, width, height);
 
       for (const n of nodes) {
         n.x += n.vx;
@@ -84,6 +90,15 @@ export function ParticleNetwork({ count = 100 }: ParticleNetworkProps) {
             n.y += (dy / d) * force;
           }
         }
+
+        if (swirl > 0) {
+          const cx = width / 2;
+          const cy = height / 2;
+          const ox = n.x - cx;
+          const oy = n.y - cy;
+          n.x += -oy * swirl * 0.01;
+          n.y += ox * swirl * 0.01;
+        }
       }
 
       for (let i = 0; i < nodes.length; i++) {
@@ -93,9 +108,9 @@ export function ParticleNetwork({ count = 100 }: ParticleNetworkProps) {
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const d = Math.hypot(dx, dy);
-          if (d < CONNECT) {
-            const t = 1 - d / CONNECT;
-            ctx.strokeStyle = `rgba(51, 255, 0, ${0.04 + t * 0.22})`;
+          if (d < connect) {
+            const t = 1 - d / connect;
+            ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${0.04 + t * 0.22})`;
             ctx.lineWidth = 0.4 + t * 2; // thicker as nodes get closer
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -110,7 +125,7 @@ export function ParticleNetwork({ count = 100 }: ParticleNetworkProps) {
           mouse.active && Math.hypot(n.x - mouse.x, n.y - mouse.y) < MOUSE_R;
         ctx.beginPath();
         ctx.arc(n.x, n.y, near ? 2.6 : 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = near ? 'rgba(51, 255, 0, 0.95)' : 'rgba(51, 255, 0, 0.5)';
+        ctx.fillStyle = near ? `rgba(${r}, ${g}, ${b}, 0.95)` : `rgba(${r}, ${g}, ${b}, 0.5)`;
         ctx.fill();
       }
     }
