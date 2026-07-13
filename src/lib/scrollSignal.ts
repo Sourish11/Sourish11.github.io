@@ -31,23 +31,49 @@ export function applyMotionVars(root: HTMLElement, state: MotionState): void {
 
 export function startScrollMotion(root: HTMLElement = document.documentElement): () => void {
   let raf = 0;
-  let running = true;
+  let running = false;
+  let settleFrames = 0;
 
-  const tick = () => {
-    if (!running) return;
+  const update = () => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const p = progressFrom(window.scrollY, maxScroll);
     scrollSignal.velocity = stepVelocity(scrollSignal.velocity, p - scrollSignal.p);
     scrollSignal.p = p;
     scrollSignal.accentRgb = accentAt(p);
     applyMotionVars(root, scrollSignal);
+  };
+
+  const tick = () => {
+    update();
+    if (scrollSignal.velocity > 0) {
+      settleFrames = 0;
+      raf = window.requestAnimationFrame(tick);
+    } else if (settleFrames < 1) {
+      settleFrames++; // one extra frame to write the settled (crisp) state
+      raf = window.requestAnimationFrame(tick);
+    } else {
+      running = false;
+    }
+  };
+
+  const ensureRunning = () => {
+    if (running) return;
+    running = true;
+    settleFrames = 0;
     raf = window.requestAnimationFrame(tick);
   };
 
-  raf = window.requestAnimationFrame(tick);
+  const onScroll = () => ensureRunning();
+  const onResize = () => ensureRunning();
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onResize);
+  update(); // initial paint so CSS vars are set on load
 
   return () => {
     running = false;
     window.cancelAnimationFrame(raf);
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onResize);
   };
 }

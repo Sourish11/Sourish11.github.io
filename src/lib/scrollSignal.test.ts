@@ -1,10 +1,11 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import {
   progressFrom,
   stepVelocity,
   parallaxOffsets,
   applyMotionVars,
   scrollSignal,
+  startScrollMotion,
 } from './scrollSignal';
 
 describe('progressFrom', () => {
@@ -53,5 +54,24 @@ describe('scrollSignal', () => {
     expect(scrollSignal).toHaveProperty('p');
     expect(scrollSignal).toHaveProperty('velocity');
     expect(scrollSignal).toHaveProperty('accentRgb');
+  });
+});
+
+describe('startScrollMotion driver', () => {
+  it('adds passive scroll + resize listeners, paints once, and cleanup removes them', () => {
+    const add = vi.spyOn(window, 'addEventListener');
+    const remove = vi.spyOn(window, 'removeEventListener');
+    const root = document.createElement('div');
+    const stop = startScrollMotion(root);
+    const added = add.mock.calls.map((c) => c[0]);
+    expect(added).toContain('scroll');
+    expect(added).toContain('resize');
+    expect(root.style.getPropertyValue('--term-primary-rgb')).not.toBe('');
+    stop();
+    const removed = remove.mock.calls.map((c) => c[0]);
+    expect(removed).toContain('scroll');
+    expect(removed).toContain('resize');
+    add.mockRestore();
+    remove.mockRestore();
   });
 });
