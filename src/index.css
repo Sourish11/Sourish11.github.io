@@ -3,13 +3,14 @@
 @tailwind utilities;
 
 @layer base {
+  :root { --term-primary-rgb: 51 255 0; }
   html { scroll-behavior: smooth; }
   body { @apply bg-term-bg text-term-primary font-mono antialiased; }
   ::selection { background: #33ff00; color: #0a0a0a; }
 }
 
 @layer utilities {
-  .text-glow { text-shadow: 0 0 5px rgba(51, 255, 0, 0.5); }
+  .text-glow { text-shadow: 0 0 5px rgb(var(--term-primary-rgb) / 0.5); }
   .crt-scanlines {
     background: repeating-linear-gradient(
       to bottom,
@@ -48,6 +49,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root { --term-primary-rgb: 51 255 0; }
   html { scroll-behavior: auto; }
   .animate-blink { animation: none; }
   .noise-grain { animation: none; }

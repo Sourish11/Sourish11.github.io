@@ -7,7 +7,7 @@ export default {
       colors: {
         term: {
           bg: '#000000',
-          primary: '#33ff00',
+          primary: 'rgb(var(--term-primary-rgb) / <alpha-value>)',
           secondary: '#ffb000',
           muted: '#1f521f',
           border: '#1f521f',

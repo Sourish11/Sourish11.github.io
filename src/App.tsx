@@ -11,8 +11,10 @@ import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
 import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
+import { useScrollMotion } from './hooks/useScrollMotion';
 
 export default function App() {
+  useScrollMotion();
   return (
     <>
       <a
