@@ -13,7 +13,7 @@ export function ScrollProgress() {
     >
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 w-full bg-term-primary shadow-[0_0_10px_rgba(51,255,0,0.6)] transition-[height] duration-150 ease-out motion-reduce:transition-none"
+        className="absolute bottom-0 left-0 w-full bg-term-primary glow-bar transition-[height] duration-150 ease-out motion-reduce:transition-none"
         style={{ height: `${progress}%` }}
       />
     </div>

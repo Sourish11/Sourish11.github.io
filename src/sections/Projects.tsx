@@ -10,7 +10,7 @@ export function Projects() {
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((p, i) => (
           <ScrollReveal key={p.name} delay={i * 0.08} className="h-full">
-            <div className="h-full transition-shadow duration-200 hover:shadow-[0_0_12px_rgba(51,255,0,0.4)]">
+            <div className="glow-card-hover h-full">
               <TerminalWindow title={p.name} className="h-full">
                 <ImageCarousel images={p.images} label={p.name} className="mb-4" />
                 <p className="min-h-[4.5rem] text-term-primary">{p.description}</p>

@@ -11,6 +11,13 @@
 
 @layer utilities {
   .text-glow { text-shadow: 0 0 5px rgb(var(--term-primary-rgb) / 0.5); }
+  /* Box-shadow glows that travel with the accent (Tailwind arbitrary values
+     can't hold the rgb() alpha slash, so these live here). */
+  .glow-bar { box-shadow: 0 0 10px rgb(var(--term-primary-rgb) / 0.6); }
+  .glow-toast { box-shadow: 0 0 12px rgb(var(--term-primary-rgb) / 0.5); }
+  .glow-avatar { box-shadow: 0 0 28px rgb(var(--term-primary-rgb) / 0.45); }
+  .glow-card-hover { transition: box-shadow 200ms; }
+  .glow-card-hover:hover { box-shadow: 0 0 12px rgb(var(--term-primary-rgb) / 0.4); }
   .crt-scanlines {
     background: repeating-linear-gradient(
       to bottom,
