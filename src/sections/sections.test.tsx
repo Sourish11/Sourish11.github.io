@@ -31,7 +31,10 @@ test('Contact links out to github and linkedin, and offers an email copy button'
   expect(screen.getByRole('button', { name: /email/i })).toBeInTheDocument();
 });
 
-test('each project card includes a screenshot carousel (placeholder until images are added)', () => {
+test('each project card includes a screenshot carousel', () => {
   render(<Projects />);
-  expect(screen.getAllByText(/no image yet/i)).toHaveLength(projects.length);
+  // One carousel container per project (images or a "no image yet" placeholder).
+  expect(screen.getAllByRole('group', { name: /screenshots/i })).toHaveLength(
+    projects.length,
+  );
 });
