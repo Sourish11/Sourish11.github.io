@@ -1,6 +1,6 @@
-# sourish11.github.io
+# Portfolio
 
-My personal portfolio — a static site in a terminal / CLI aesthetic (phosphor green on black, monospace throughout, scanlines, typewriter hero). Built with Vite + React + TypeScript + Tailwind, deployed to GitHub Pages.
+My personal portfolio: a static site in a terminal / CLI aesthetic (phosphor green on black, monospace throughout, scanlines, typewriter hero). Built with Vite + React + TypeScript + Tailwind, deployed to GitHub Pages.
 
 Live: https://sourish11.github.io
 
