@@ -61,7 +61,7 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
           </p>
         )}
         <div className="mt-3 flex flex-wrap gap-x-2 gap-y-1 text-xs text-term-muted">
-          {p.stack.slice(0, big ? 6 : 4).map((t) => (
+          {p.stack.slice(0, 3).map((t) => (
             <span key={t}>[{t}]</span>
           ))}
         </div>

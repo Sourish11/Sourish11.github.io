@@ -32,7 +32,7 @@ export function Pipeline({ steps, variant = 'full', className = '' }: PipelinePr
                 style={{ animationDelay: `${i * 0.45}s` }}
               >
                 <span className="text-xs font-bold uppercase tracking-wide text-term-primary sm:text-sm">{s.label}</span>
-                <span className="hidden max-w-[11rem] text-[0.7rem] leading-snug text-term-muted lg:block">{s.detail}</span>
+                <span className="hidden max-w-[12rem] text-xs leading-snug text-term-primary/75 lg:block">{s.detail}</span>
               </span>
               {i < steps.length - 1 && <span className="text-term-secondary">→</span>}
             </div>

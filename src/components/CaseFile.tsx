@@ -99,7 +99,7 @@ export function CaseFile({ project, onClose, onNavigate }: CaseFileProps) {
             aria-modal="true"
             aria-labelledby="case-title"
             tabIndex={-1}
-            className="case-panel relative flex max-h-full w-full max-w-4xl flex-col border border-term-primary bg-term-bg outline-none glow-toast"
+            className="case-panel relative flex max-h-full w-full max-w-4xl flex-col border border-term-primary bg-term-bg outline-none glow-toast focus-visible:!outline-none"
             initial={reduced ? false : { opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? undefined : { opacity: 0, y: 12 }}
@@ -131,11 +131,11 @@ export function CaseFile({ project, onClose, onNavigate }: CaseFileProps) {
                 <h2 id="case-title" className="text-glow text-3xl font-bold uppercase text-term-primary sm:text-5xl">
                   {project.name}
                 </h2>
-                <p className="mt-3 max-w-2xl text-lg text-term-secondary">{project.tagline}</p>
-                <div className="mt-5 max-w-3xl border border-term-secondary/50 bg-term-secondary/5 p-4">
-                  <p className="text-xs uppercase tracking-widest text-term-secondary">in plain words</p>
-                  <p className="mt-1 text-lg leading-relaxed text-term-primary">{project.plain}</p>
-                </div>
+                <p className="mt-4 max-w-3xl text-xl leading-relaxed text-term-primary">{project.plain}</p>
+                <p className="mt-2 max-w-3xl text-sm text-term-secondary">
+                  <span className="text-term-muted">// for engineers: </span>
+                  {project.tagline}
+                </p>
                 {project.metric && (
                   <p className="mt-4 inline-flex items-baseline gap-2 border border-term-border px-3 py-1">
                     <span className="text-glow text-2xl font-bold text-term-primary">{project.metric.value}</span>

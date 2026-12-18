@@ -7,13 +7,6 @@ import { profile } from '../data/profile';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import avatar from '../assets/github-avatar.png';
 
-const ASCII = String.raw`
- ___  ___  _   _ _____  ___ ____  _   _
-/ __|/ _ \| | | |  _  \|_ _/ ___|| |_| |
-\__ \ (_) | |_| | |_) | | |\___ \|  _  |
-|___/\___/ \__,_|_|\__\|___|____/|_| |_|
-`;
-
 export function Hero() {
   const reduced = usePrefersReducedMotion();
   const [nameDone, setNameDone] = useState(reduced);
@@ -24,20 +17,20 @@ export function Hero() {
     >
       <div className="flex flex-col items-center gap-10 md:flex-row md:justify-between md:gap-12">
         <div className="order-2 flex w-full flex-col gap-5 md:order-1 md:flex-1">
-          <pre
-            aria-hidden="true"
-            className="text-glow hidden overflow-x-auto text-xs leading-tight text-term-primary md:block lg:text-sm"
-          >
-            {ASCII}
-          </pre>
-          <h1 className="text-glow text-2xl font-bold uppercase text-term-primary sm:text-4xl">
+          <h1 className="text-glow text-4xl font-bold uppercase text-term-primary sm:text-5xl lg:text-6xl">
             <Typewriter text={profile.name} onDone={() => setNameDone(true)} />
             <span className="ml-1 inline-block animate-blink" aria-hidden="true">
               █
             </span>
           </h1>
+          <a
+            href="#achievements"
+            className="inline-flex w-fit items-center gap-2 border border-term-secondary/60 px-2 py-0.5 text-sm text-term-secondary hover:bg-term-secondary hover:text-term-bg"
+          >
+            <span aria-hidden="true">★</span> 1st place of 50+ teams · Revolution UC 2026
+          </a>
           <p className="max-w-xl text-xl leading-snug text-term-primary sm:text-2xl">{profile.intro}</p>
-          <p className="min-h-[1.75rem] text-term-secondary sm:text-lg">
+          <p className="min-h-[1.5rem] text-sm text-term-muted sm:text-base">
             <span className="text-term-muted">$ </span>
             {nameDone && <Typewriter text={profile.taglines.join('  //  ')} speed={35} />}
           </p>

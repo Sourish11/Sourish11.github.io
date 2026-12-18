@@ -29,9 +29,9 @@ export const experience: ExperienceEntry[] = [
     end: 'Dec 2026',
     status: 'OK',
     bullets: [
-      'Landed 61 merged MRs (205 commits) in a 15-week term on edWise, a CTE data platform for K-12 schools, across UI, SQL/EF data fixes and Ohio-specific reporting logic.',
-      'Wrote the team’s 1,700-line UI style guide and used it to redesign 8 pages and the shared app shell.',
+      'Wrote the team’s 1,700-line UI style guide and used it to redesign 8 pages and the navigation every user sees.',
       'Cut review comments per UI change from 3.7 to 0.3 by agreeing on designs with the product lead before building.',
+      'Landed 61 merged changes (205 commits) in 15 weeks across UI, SQL/EF data fixes and Ohio-specific reporting logic.',
     ],
     stack: ['C#', '.NET', 'SQL Server', 'HTML / CSS'],
     plain: 'Helped improve the website K-12 schools use to run their career-tech programs, and wrote the design rulebook the team now follows.',

@@ -186,11 +186,11 @@ export function Shell() {
       }
       case 'random': {
         const p = projects[Math.floor(Math.random() * projects.length)];
-        print('out', `🎲 ${p.slug}`);
+        print('out', <>🎲 <b>{p.name}</b>: {p.plain}</>);
         window.setTimeout(() => {
           setOpen(false);
           openCase(p.slug);
-        }, reduced ? 0 : 350);
+        }, reduced ? 0 : 1600);
         break;
       }
       case 'cd': {
@@ -371,7 +371,7 @@ export function Shell() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close shell"
-                className="ml-auto px-2 font-bold hover:bg-term-bg hover:text-term-primary focus-visible:bg-term-bg focus-visible:text-term-primary focus:outline-none"
+                className="ml-auto px-3 py-1 font-bold max-sm:text-lg hover:bg-term-bg hover:text-term-primary focus-visible:bg-term-bg focus-visible:text-term-primary focus:outline-none"
               >
                 [x]
               </button>
@@ -411,11 +411,11 @@ export function Shell() {
                   autoCapitalize="off"
                   spellCheck={false}
                   aria-label="Shell command"
-                  className="min-w-0 flex-1 bg-transparent text-term-primary caret-term-primary outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-term-primary caret-term-primary outline-none focus-visible:!outline-none focus-visible:!shadow-none"
                 />
               </form>
             </div>
-            <div className="flex gap-2 overflow-x-auto border-t border-term-border px-3 py-2 text-xs">
+            <div className="flex flex-wrap gap-2 border-t border-term-border px-3 py-2 text-xs">
               {chips.map((c) => (
                 <button
                   key={c}

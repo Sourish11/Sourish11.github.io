@@ -56,14 +56,14 @@ export const projects: Project[] = [
     status: 'BUILDING',
     categories: ['ai', 'full-stack', 'systems'],
     featured: true,
-    metric: { value: '1,200+', label: 'automated tests' },
+    metric: { value: '1,200+', label: 'automatic checks run on every change, so it keeps working' },
     problem:
       'To-do apps either nag or get ignored. I wanted everyday work to feel like leveling up in an anime, with rewards instead of punishment, and without me typing everything in by hand.',
     built: [
-      'A TypeScript monorepo: a pure game engine, a Hono API server, a React/Vite web app and a laptop activity watcher.',
-      'A Markdown vault is the source of truth (quests, journal, ledger); SQLite is only a disposable cache, so I can edit my game in Obsidian and the app updates live.',
-      'An LLM "game master" behind a swappable backend plans each day around work hours and calendar events, judges quest changes and labels laptop activity.',
-      'Fully local voice: faster-whisper speech-to-text, Piper text-to-speech and a wake word. It answers through the house speakers via Home Assistant, or on my phone over Tailscale.',
+      'Turns real life into a game: quests, XP, four stats, ranks from E to S and a reward shop — a TypeScript monorepo with a pure game engine, a Hono API, a React/Vite app and a laptop activity watcher.',
+      'My notes are the save file, so I can edit my game in a notes app and the screen updates live — Markdown vault as source of truth, SQLite only as a cache.',
+      'An AI "game master" plans each day around my work hours and calendar, and judges whether a quest change is fair — behind a swappable LLM backend.',
+      'You can talk to it, and it answers out loud through the house speakers or my phone, without sending audio to the cloud — faster-whisper, Piper, a wake word, Home Assistant and Tailscale.',
     ],
     pipeline: [
       { label: 'calendar + laptop', detail: 'events, focus time, git activity' },
@@ -92,14 +92,14 @@ export const projects: Project[] = [
     status: 'PITCHED',
     categories: ['ai', 'full-stack'],
     featured: true,
-    metric: { value: '35k', label: 'vehicle configs' },
+    metric: { value: '35k', label: 'car configurations it knows, down to the engine' },
     problem:
       'Drivers walk into a shop not knowing what is wrong or what a fair price is. Good mobile mechanics have no easy way to find them. I built the MVP for UC Startup Weekend and pitched it on 2026-11-15.',
     built: [
-      'A Next.js 16 PWA. A driver picks their car from 35k EPA configurations, then explains the problem by voice, text, photo or OBD code.',
-      'The AI asks at most five tap-to-answer questions and stops early for safety. It writes a mechanic-ready case with likely causes and sources, DIY difficulty, exact-fit parts and tutorials.',
-      'A mechanic side: vetted mechanics comment, vote toward a "most mechanics agree" consensus and quote. Quotes sort by match, price or speed, with a dynamic fee and a simulated pay-first escrow.',
-      'A step-by-step 3D repair guide (Veloster ignition coil) as looping clips with torque callouts. A service worker caches it so it works in a parking lot.',
+      'Drivers pick their exact car and describe the problem however is easiest: talking, typing, a photo or a dashboard code — a Next.js 16 PWA over 35k EPA vehicle configurations.',
+      'A few quick tap-to-answer questions turn that into a clear report: likely causes, how hard a DIY fix is, the right parts and videos — at most five AI questions, with an early stop for safety.',
+      'Local mechanics weigh in and quote, so drivers compare fair prices and see what most mechanics agree on — vetting, consensus votes, a dynamic fee and a simulated pay-first escrow.',
+      'A step-by-step 3D repair guide that still works with no signal in a parking lot — looping clips with torque callouts, cached by a service worker.',
     ],
     pipeline: [
       { label: 'driver', detail: 'voice / photo / OBD code' },
@@ -132,9 +132,9 @@ export const projects: Project[] = [
     problem:
       'Voice assistants can either do nothing useful or far too much. I wanted a laptop-wide chief of staff that can start real engineering work, where every risky step still needs a human.',
     built: [
-      'Reuses Hunter’s local voice stack. It says “on it” right away, writes a task brief into my notes and opens a visible AI coding session in a fresh git worktree.',
-      'Speaks up when the plan is ready for approval and again when the task is done, with a summary.',
-      'Three trust tiers: talking and reading are free; acting inside the worktree is automatic; pushing, sending, deleting or installing needs a confirm on screen or phone.',
+      'I say what I need; it answers “on it”, writes the request down and starts the work where I can watch it — reuses Hunter’s local voice, opens an AI coding session in a fresh git worktree.',
+      'It tells me out loud when the plan is ready for my OK, and again when the job is done, with a summary.',
+      'Anything risky waits for me: talking and reading are free, work in its own sandbox is automatic, and publishing, sending, deleting or installing needs a tap on screen or phone.',
     ],
     pipeline: [
       { label: 'wake word', detail: 'local speech-to-text' },
@@ -216,14 +216,14 @@ export const projects: Project[] = [
     period: 'Jul 2026',
     status: 'SHIPPED',
     categories: ['mobile'],
-    metric: { value: '2', label: 'platforms, 1 design' },
+    metric: { value: '2', label: 'phones covered: iPhone and Android, from one design' },
     problem:
       'Screen Time can only block Instagram entirely. I still wanted DMs and friends, just not Reels and Explore once my daily allowance runs out.',
     built: [
-      'Native apps that wrap Instagram in their own WebView and inject filters: Kotlin on Android, Swift on iOS.',
-      'A route classifier that blocks the Reels tab (/reels/) but never a single reel a friend sent in DMs (/reel/<id>).',
-      'A daily allowance saved on every tick, so killing the app can’t refund unused time.',
-      'Built, signed and deployed the iOS app from Linux with xtool, with the core logic unit-tested on Linux.',
+      'You keep messages and friends; the endless video feed switches off when your time is up — native apps (Kotlin, Swift) that wrap Instagram in their own WebView with injected filters.',
+      'A video a friend sends you still opens; only the feed is blocked — a route classifier that tells /reels/ apart from /reel/<id>.',
+      'No cheating by force-quitting: the daily allowance is saved every second.',
+      'Built the iPhone app without owning a Mac — signed and deployed from Linux with xtool, core logic unit-tested on Linux.',
     ],
     pipeline: [
       { label: 'WebView', detail: 'real Instagram session' },
@@ -248,7 +248,7 @@ export const projects: Project[] = [
     period: '2026',
     status: 'DAILY',
     categories: ['systems'],
-    metric: { value: '8 kHz', label: 'controller polling' },
+    metric: { value: '8 kHz', label: 'how often my game controller reports, via my own kernel module' },
     problem:
       'A gaming laptop with three monitors, two GPUs and a dual boot breaks in creative ways. I would rather write a fix once than live with it.',
     built: [

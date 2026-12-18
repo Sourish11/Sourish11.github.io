@@ -8,8 +8,9 @@
   body { @apply bg-term-bg text-term-primary font-mono antialiased; }
   ::selection { background: #33ff00; color: #0a0a0a; }
   :focus-visible {
-    outline: 2px solid rgb(var(--term-secondary-rgb)) !important;
+    outline: 2px solid #fff !important;
     outline-offset: 3px;
+    box-shadow: 0 0 0 6px #000;
   }
 }
 
@@ -123,3 +124,4 @@
 @media (max-width: 767px) {
   .nav-fade { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); padding-right: 1.5rem; }
 }
+.case-panel:focus-visible { box-shadow: 0 0 12px rgb(var(--term-primary-rgb) / 0.5) !important; }
