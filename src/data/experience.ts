@@ -40,7 +40,7 @@ export const experience: ExperienceEntry[] = [
       title: 'learning to ask first',
       text: 'In October my UI merge requests drew 3.7 review comments each. From November I showed mockups before writing code; for one page I made four, and only the one that moved no buttons went ahead, because teachers notice when buttons move mid-year. After that, comments dropped to 0.3 per MR, and 18 of 26 merged with none at all.',
       chart: {
-        caption: 'review comments per UI merge request',
+        caption: 'Review comments per UI merge request',
         unit: '',
         bars: [
           { label: 'Aug–Sep', value: 2.3 },

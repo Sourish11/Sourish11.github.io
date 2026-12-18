@@ -11,7 +11,6 @@ function Frame({ s, i, clone }: { s: Snapshot; i: number; clone?: boolean }) {
         <img src={s.src} alt={clone ? '' : s.caption} loading="lazy" decoding="async" className="h-full w-full object-cover" />
       </div>
       <figcaption className="mt-2 text-sm leading-snug text-term-primary/90">
-        <span className="text-term-muted">IMG_{String(i + 1).padStart(3, '0')} · </span>
         {s.caption}
       </figcaption>
     </figure>

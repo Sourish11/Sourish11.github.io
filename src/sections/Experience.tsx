@@ -27,7 +27,7 @@ function Chart({ chart }: { chart: NonNullable<NonNullable<ExperienceEntry['stor
           </div>
         ))}
       </div>
-      <figcaption className="mt-2 text-xs text-term-muted"># {chart.caption}</figcaption>
+      <figcaption className="mt-2 text-xs text-term-muted">{chart.caption}</figcaption>
     </figure>
   );
 }
@@ -107,7 +107,7 @@ function Entry({ e, i }: { e: ExperienceEntry; i: number }) {
               {e.story.photo && (
                 <figure className="mt-5">
                   <img src={e.story.photo.src} alt={e.story.photo.alt} loading="lazy" decoding="async" className="max-h-[22rem] w-full border border-term-border object-cover object-[50%_60%]" />
-                  <figcaption className="mt-1 text-xs text-term-muted"># {e.story.photo.alt}</figcaption>
+                  <figcaption className="mt-1 text-xs text-term-muted">{e.story.photo.alt}</figcaption>
                 </figure>
               )}
             </div>

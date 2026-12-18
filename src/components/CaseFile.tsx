@@ -163,7 +163,7 @@ export function CaseFile({ project, onClose, onNavigate }: CaseFileProps) {
                   <div className="aspect-video w-full overflow-hidden border border-term-border">
                     <LoopVideo video={project.video} />
                   </div>
-                  <figcaption className="mt-2 text-sm text-term-muted"># {project.video.caption}</figcaption>
+                  <figcaption className="mt-2 text-sm text-term-muted">{project.video.caption}</figcaption>
                 </figure>
               )}
               {project.images.length > 0 && (
