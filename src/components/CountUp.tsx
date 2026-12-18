@@ -33,7 +33,8 @@ export function CountUp({ value, suffix = '', durationMs = 1400 }: CountUpProps)
   }, [inView, reduced, value, durationMs]);
 
   return (
-    <span ref={ref} aria-label={`${value.toLocaleString('en-US')}${suffix}`}>
+    <span ref={ref}>
+      <span className="sr-only">{`${value.toLocaleString('en-US')}${suffix}`}</span>
       <span aria-hidden="true">
         {n.toLocaleString('en-US')}
         {suffix}

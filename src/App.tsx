@@ -24,6 +24,14 @@ import { useScrollMotion } from './hooks/useScrollMotion';
 
 export default function App() {
   useScrollMotion();
+  // Decorative background starts once the page is idle, so it never competes with first paint.
+  const [ambient, setAmbient] = useState(false);
+  useEffect(() => {
+    const start = () => setAmbient(true);
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    if (ric) ric(start, { timeout: 1500 });
+    else window.setTimeout(start, 600);
+  }, []);
   const { slug, open, close } = useCaseRoute();
   const project = slug ? findProject(slug) : undefined;
   const seen = useRef(new Set<string>());
@@ -51,8 +59,8 @@ export default function App() {
       >
         skip to content
       </a>
-      <ParticleNetwork count={120} />
-      <FallingDots count={90} />
+      {ambient && <ParticleNetwork count={120} />}
+      {ambient && <FallingDots count={90} />}
       <NoiseOverlay />
       <CRTOverlay />
       <NavBar />
