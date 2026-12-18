@@ -101,7 +101,7 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
         <div className="relative order-2 m-3 mt-0 aspect-video overflow-hidden border border-term-border">
           <img src={p.video.poster} alt={p.video.caption} loading="lazy" decoding="async" className="h-full w-full object-cover" />
           <span className="absolute bottom-2 left-2 border border-term-border bg-term-bg/90 px-1.5 text-xs text-term-primary">
-            ▶ 3D guide inside
+            ▶ tap to watch the 3D guide
           </span>
         </div>
       )}

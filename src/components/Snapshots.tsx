@@ -65,7 +65,7 @@ export function Snapshots() {
           </div>
         )}
       </div>
-      <div ref={rowRef} className={`snap-viewport ${moving ? 'overflow-hidden' : 'overflow-x-auto'}`}>
+      <div ref={rowRef} onTouchStart={() => setPaused(true)} className={`snap-viewport ${moving ? 'overflow-hidden' : 'overflow-x-auto'}`}>
         <div className={`flex w-max gap-6 py-3 ${moving ? 'snap-track' : ''}`}>
           {snapshots.map((s, i) => (
             <Frame key={s.src} s={s} i={i} />

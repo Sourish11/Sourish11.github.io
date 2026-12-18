@@ -9,7 +9,7 @@ export function ScrollProgress() {
       aria-valuenow={progress}
       aria-valuemin={0}
       aria-valuemax={100}
-      className="fixed right-4 top-1/2 z-40 hidden h-40 md:block w-2.5 -translate-y-1/2 overflow-hidden rounded-b-[7px] rounded-t-[2px] border border-term-border bg-term-border/20"
+      className="fixed right-4 top-1/2 z-[53] hidden h-40 md:block w-2.5 -translate-y-1/2 overflow-hidden rounded-b-[7px] rounded-t-[2px] border border-term-border bg-term-border/20"
     >
       <div
         aria-hidden="true"
