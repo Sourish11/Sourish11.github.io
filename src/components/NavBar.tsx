@@ -4,9 +4,8 @@ import { profile } from '../data/profile';
 export const SECTIONS = [
   { id: 'about', label: 'about' },
   { id: 'projects', label: 'projects' },
-  { id: 'achievements', label: 'awards' },
-  { id: 'photos', label: 'photos' },
   { id: 'experience', label: 'experience' },
+  { id: 'photos', label: 'photos' },
   { id: 'skills', label: 'skills' },
   { id: 'contact', label: 'contact' },
 ];

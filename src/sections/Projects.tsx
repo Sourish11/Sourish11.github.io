@@ -10,6 +10,7 @@ import { openCase } from '../hooks/useHashRoute';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { altFor } from '../data/imageAlts';
 import { LoopVideo } from '../components/LoopVideo';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 
 type Filter = 'all' | Category;
 const FILTER_HINT: Record<Filter, string> = {
@@ -79,6 +80,8 @@ function Visual({ p }: { p: Project }) {
 }
 
 function Card({ p, big }: { p: Project; big?: boolean }) {
+  // Only wide screens get the featured visual (and its video), so phones never download it.
+  const wide = useMediaQuery('(min-width: 640px)');
   return (
     <button
       type="button"
@@ -89,9 +92,17 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
         big ? 'md:flex-row' : ''
       }`}
     >
-      {big && (
-        <div className="min-w-0 p-3 max-sm:hidden max-md:order-2 max-md:pt-0 md:flex md:w-1/2 md:p-4">
+      {big && wide && (
+        <div className="min-w-0 p-3 max-md:order-2 max-md:pt-0 md:flex md:w-1/2 md:p-4">
           <Visual p={p} />
+        </div>
+      )}
+      {big && !wide && p.video && (
+        <div className="relative order-2 m-3 mt-0 aspect-video overflow-hidden border border-term-border">
+          <img src={p.video.poster} alt={p.video.caption} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+          <span className="absolute bottom-2 left-2 border border-term-border bg-term-bg/90 px-1.5 text-xs text-term-primary">
+            ▶ 3D guide inside
+          </span>
         </div>
       )}
       <div className={`flex min-w-0 flex-1 flex-col p-4 ${big ? 'pt-1 md:p-6 md:pl-2' : 'sm:p-5'}`}>

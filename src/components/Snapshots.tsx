@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { snapshots, type Snapshot } from '../data/snapshots';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { SectionHeader } from './SectionHeader';
@@ -33,6 +33,7 @@ export function Snapshots() {
   const reduced = usePrefersReducedMotion();
   const [paused, setPaused] = useState(false);
   const moving = !reduced && !paused;
+  const rowRef = useRef<HTMLDivElement>(null);
   return (
     <section id="photos" aria-labelledby="photos-title" className="relative z-[51] mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -42,13 +43,29 @@ export function Snapshots() {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
+            aria-label={paused ? 'Play photo slideshow' : 'Pause photo slideshow'}
             className="mb-8 border border-term-border px-3 py-1 text-sm text-term-primary hover:border-term-primary"
           >
-            {paused ? '▶ play' : '❚❚ pause'}
+            <span aria-hidden="true">{paused ? '▶ play' : '❚❚ pause'}</span>
           </button>
         )}
+        {!moving && (
+          <div className="mb-8 flex gap-2">
+            {[-1, 1].map((dir) => (
+              <button
+                key={dir}
+                type="button"
+                aria-label={dir < 0 ? 'Scroll photos left' : 'Scroll photos right'}
+                onClick={() => rowRef.current?.scrollBy({ left: dir * 340, behavior: reduced ? 'auto' : 'smooth' })}
+                className="border border-term-border px-3 py-1 text-term-primary hover:border-term-primary"
+              >
+                <span aria-hidden="true">{dir < 0 ? '‹' : '›'}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
-      <div className={`snap-viewport ${moving ? 'overflow-hidden' : 'overflow-x-auto'}`}>
+      <div ref={rowRef} className={`snap-viewport ${moving ? 'overflow-hidden' : 'overflow-x-auto'}`}>
         <div className={`flex w-max gap-6 py-3 ${moving ? 'snap-track' : ''}`}>
           {snapshots.map((s, i) => (
             <Frame key={s.src} s={s} i={i} />
