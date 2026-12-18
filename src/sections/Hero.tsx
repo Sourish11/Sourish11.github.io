@@ -1,15 +1,10 @@
-import { useState } from 'react';
 import { Typewriter } from '../components/Typewriter';
 import { BracketButton } from '../components/BracketButton';
-import { IconButton } from '../components/IconButton';
 import { CountUp } from '../components/CountUp';
 import { profile } from '../data/profile';
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import avatar from '../assets/github-avatar.png';
 
 export function Hero() {
-  const reduced = usePrefersReducedMotion();
-  const [nameDone, setNameDone] = useState(reduced);
   return (
     <section
       id="hero"
@@ -24,7 +19,7 @@ export function Hero() {
           />
           <h1 aria-label={profile.name} className="text-glow text-4xl font-bold uppercase text-term-primary sm:text-5xl lg:text-6xl">
             <span aria-hidden="true">
-              <Typewriter text={profile.name} onDone={() => setNameDone(true)} />
+              <Typewriter text={profile.name} />
             </span>
             <span className="ml-1 inline-block animate-blink" aria-hidden="true">
               █
@@ -37,26 +32,23 @@ export function Hero() {
             <span aria-hidden="true">★</span> 1st of 50+ teams<span className="max-sm:hidden">&nbsp;· Revolution UC 2026</span>
           </a>
           <p className="max-w-xl text-xl leading-snug text-term-primary sm:text-2xl">{profile.intro}</p>
-          <p aria-label={profile.taglines.join(', ')} className="min-h-[1.5rem] text-sm text-term-muted sm:text-base">
-            <span className="text-term-muted">$ </span>
-            <span aria-hidden="true">{nameDone && <Typewriter text={profile.taglines.join('  //  ')} speed={35} />}</span>
+          <p className="text-sm text-term-muted sm:text-base">
+            <span aria-hidden="true">$ </span>
+            {profile.role}
           </p>
           <p className="flex max-w-xl items-start gap-2 text-sm text-term-primary/80 max-sm:hidden">
             <span aria-hidden="true" className="status-dot mt-[0.1rem] text-term-secondary">
               ●
             </span>
-            <span>
+            <a href="#case/panda" className="hover:underline">
               <span className="text-term-muted">now: </span>
-              {profile.now}
-            </span>
+              {profile.now} <span aria-hidden="true">→</span>
+            </a>
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <BracketButton href="#projects" className="hero-cta">
               VIEW PROJECTS
             </BracketButton>
-            <IconButton href={profile.links.github} external>
-              GITHUB
-            </IconButton>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event('open-tour'))}
@@ -64,14 +56,23 @@ export function Hero() {
             >
               ▶ 30-second tour
             </button>
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new Event('open-shell'))}
-              className="max-sm:hidden border border-dashed border-term-primary/50 px-3 py-1 text-term-primary/80 transition-colors hover:border-term-primary hover:text-term-primary focus-visible:border-term-primary focus-visible:text-term-primary focus:outline-none"
-            >
-              &gt;_ explore by typing <span className="text-term-muted">(optional)</span>
-            </button>
           </div>
+          <p className="-mt-1 text-sm text-term-muted">
+            <a href={profile.links.github} target="_blank" rel="noreferrer noopener" className="text-term-primary underline-offset-4 hover:underline">
+              github ↗
+            </a>
+            <span className="max-sm:hidden">
+              {' · or '}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event('open-shell'))}
+                className="text-term-primary underline-offset-4 hover:underline"
+              >
+                explore by typing
+              </button>{' '}
+              <kbd className="border border-term-border px-1 text-xs">`</kbd>
+            </span>
+          </p>
         </div>
         <img
           src={avatar}

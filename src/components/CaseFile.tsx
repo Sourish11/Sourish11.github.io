@@ -43,7 +43,8 @@ export function CaseFile({ project, onClose, onNavigate }: CaseFileProps) {
       window.clearTimeout(t);
       document.body.style.overflow = prevOverflow;
       const back = restoreRef.current;
-      if (back && back !== document.body && back.isConnected) back.focus();
+      const stale = back?.dataset?.slug !== undefined && back.dataset.slug !== slugRef.current;
+      if (back && !stale && back !== document.body && back.isConnected) back.focus();
       else {
         // Opened from a link or the shell: return to that project's card if it is on the page.
         const card = document.querySelector<HTMLElement>(`[data-slug="${slugRef.current}"]`);

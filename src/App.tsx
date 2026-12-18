@@ -9,7 +9,6 @@ import { About } from './sections/About';
 import { Experience } from './sections/Experience';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
-import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
 import { useEffect, useState } from 'react';
 import { Shell } from './components/Shell';
@@ -45,7 +44,7 @@ export default function App() {
         skip to content
       </a>
       <ParticleNetwork count={120} />
-      <FallingDots count={180} />
+      <FallingDots count={90} />
       <NoiseOverlay />
       <CRTOverlay />
       <NavBar />
@@ -54,7 +53,6 @@ export default function App() {
         <Hero />
         <About />
         <Projects />
-        <Achievements />
         <Experience />
         <Skills />
         <Contact />

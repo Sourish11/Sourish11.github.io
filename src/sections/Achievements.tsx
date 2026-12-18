@@ -2,12 +2,12 @@ import { TerminalWindow } from '../components/TerminalWindow';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { ImageCarousel } from '../components/ImageCarousel';
 import { achievements } from '../data/achievements';
-import { SectionHeader } from '../components/SectionHeader';
 
 export function Achievements() {
   return (
-    <section id="achievements" aria-labelledby="achievements-title" className="mx-auto max-w-4xl scroll-mt-20 px-4 py-16">
-      <SectionHeader id="achievements" command="achievements --list" title="awards" />
+    <div id="achievements" className="mt-16 scroll-mt-20">
+      <p aria-hidden="true" className="text-sm text-term-muted">$ achievements --list</p>
+      <h3 className="text-glow mb-6 mt-1 text-2xl font-bold uppercase tracking-wide text-term-primary">a win along the way</h3>
       <ScrollReveal>
         <TerminalWindow title="trophies.log">
           <ul className="space-y-8">
@@ -19,7 +19,7 @@ export function Achievements() {
                   </div>
                   <div className="md:flex-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                      <h3 className="font-bold uppercase text-term-primary">{a.title}</h3>
+                      <h4 className="font-bold uppercase text-term-primary">{a.title}</h4>
                       <span className="text-sm text-term-secondary">{a.date}</span>
                     </div>
                     <div className="text-sm text-term-muted">{a.event}</div>
@@ -36,6 +36,6 @@ export function Achievements() {
           </ul>
         </TerminalWindow>
       </ScrollReveal>
-    </section>
+    </div>
   );
 }

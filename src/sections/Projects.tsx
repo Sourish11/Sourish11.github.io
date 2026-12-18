@@ -4,11 +4,19 @@ import { ScrollReveal } from '../components/ScrollReveal';
 import { Pipeline } from '../components/Pipeline';
 import { StatusBadge } from '../components/StatusBadge';
 import { SectionHeader } from '../components/SectionHeader';
+import { Achievements } from './Achievements';
 import { CATEGORY_LABELS, projects, type Category, type Project } from '../data/projects';
 import { openCase } from '../hooks/useHashRoute';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 type Filter = 'all' | Category;
+const FILTER_HINT: Record<Filter, string> = {
+  all: 'Everything, best first.',
+  ai: 'Projects with an AI model doing real work inside.',
+  'full-stack': 'Things you use in a web browser.',
+  systems: 'Tools that run my laptop and my day behind the scenes.',
+  mobile: 'Apps for iPhone and Android.',
+};
 const FILTERS: Filter[] = ['all', 'ai', 'full-stack', 'systems', 'mobile'];
 
 function Visual({ p, big }: { p: Project; big?: boolean }) {
@@ -56,10 +64,12 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
         big ? 'md:flex-row' : ''
       }`}
     >
-      <div className={`min-w-0 p-3 ${big ? 'md:flex md:w-1/2 md:p-4' : 'max-sm:hidden'}`}>
-        <Visual p={p} big={big} />
-      </div>
-      <div className={`flex min-w-0 flex-1 flex-col p-4 pt-1 ${big ? 'md:p-6 md:pl-2' : ''}`}>
+      {big && (
+        <div className="min-w-0 p-3 md:flex md:w-1/2 md:p-4">
+          <Visual p={p} big />
+        </div>
+      )}
+      <div className={`flex min-w-0 flex-1 flex-col p-4 ${big ? 'pt-1 md:p-6 md:pl-2' : 'sm:p-5'}`}>
         <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
           <StatusBadge status={p.status} />
           <span className="text-term-muted">{p.period}</span>
@@ -127,6 +137,7 @@ export function Projects() {
               key={f}
               type="button"
               aria-pressed={active}
+              title={FILTER_HINT[f]}
               onClick={() => setFilter(f)}
               className={`border px-3 py-1 text-sm transition-colors duration-100 focus:outline-none focus-visible:ring-1 focus-visible:ring-term-primary ${
                 active
@@ -140,6 +151,10 @@ export function Projects() {
           );
         })}
       </div>
+
+      <p aria-live="polite" className="-mt-5 mb-8 text-sm text-term-muted">
+        {FILTER_HINT[filter]}
+      </p>
 
       {featured.length > 0 && (
         <div className="mb-6 grid gap-6">
@@ -174,13 +189,22 @@ export function Projects() {
           <button
             type="button"
             aria-expanded={showAll}
-            onClick={() => setShowAll((v) => !v)}
+            onClick={() => {
+              const opening = !showAll;
+              setShowAll(opening);
+              if (opening) {
+                const next = matching[PREVIEW]?.slug;
+                window.setTimeout(() => document.querySelector<HTMLElement>(`[data-slug="${next}"]`)?.focus(), 60);
+              }
+            }}
             className="border border-term-primary px-4 py-2 text-term-primary transition-colors hover:bg-term-primary hover:text-term-bg focus-visible:bg-term-primary focus-visible:text-term-bg"
           >
             {showAll ? '[ show fewer ]' : `[ show ${hidden} more projects ]`}
           </button>
         </div>
       )}
+
+      <Achievements />
     </section>
   );
 }

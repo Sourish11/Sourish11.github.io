@@ -55,7 +55,7 @@ export const projects: Project[] = [
   {
     slug: 'mechmyday',
     name: 'MechMyDay',
-    tagline: 'Your car breaks down. Your wallet shouldn’t. Startup MVP built for a weekend pitch.',
+    tagline: 'Your car breaks down. Your wallet shouldn’t.',
     plain:
       "When your car acts up, you describe it (even by voice), and the app explains what's probably wrong, shows you how to fix it yourself, or gets you fair quotes from nearby mechanics.",
     audience: 'drivers and mechanics',
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     ],
     hardPart:
       'Safety over engagement: the chat cuts itself short the moment an answer sounds dangerous and offers "show me my options now" instead of another question.',
-    result: 'A working app, built and pitched at UC Startup Weekend.',
+    result: 'A few taps turn “it’s making a weird noise” into a clear report and fair quotes side by side.',
     outcome: [
       'Working end-to-end demo for the pitch: driver, mechanic and admin flows, tested in Chrome from start to finish.',
       'Rebuilt after the pitch for thumbs: pinned one-tap navigation, a case file that is always in reach and a road-sign visual identity.',
@@ -186,7 +186,7 @@ export const projects: Project[] = [
     ],
     hardPart:
       'Android delivers JavaScript bridge callbacks on a background thread; touching the WebView from there would crash on the first blocked page. The fix was a hop to the UI thread. iOS already guarantees the main thread.',
-    result: 'Working Android and iPhone apps from one design.',
+    result: 'The feed shuts off when time is up, while messages from friends keep working.',
     outcome: ['Android and iOS versions live in one repo and share one design, with the core logic unit-tested on both.'],
     stack: ['Kotlin', 'Swift', 'SwiftUI', 'WebView', 'xtool'],
     links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/blockinator' }],
@@ -232,7 +232,7 @@ export const projects: Project[] = [
     tagline: 'A self-hosted ebook and PDF reader that tracks reading sessions and daily goals.',
     plain:
       'My own private online bookshelf for reading e-books and PDFs, which tracks how much I read each day.',
-    audience: 'readers',
+    audience: 'me, and anyone who self-hosts their books',
     period: 'Jul 2026',
     status: 'LIVE',
     categories: ['full-stack'],
@@ -247,7 +247,7 @@ export const projects: Project[] = [
       { label: 'sessions', detail: 'SQLite', short: 'log the session' },
       { label: 'goals', detail: 'pages per day', short: 'hit your goal' },
     ],
-    result: 'A live demo online, with the code open on GitHub.',
+    result: 'Anyone can try the live demo: add a book and it starts counting your reading.',
     outcome: ['Live demo on Vercel; source on GitHub.'],
     stack: ['React', 'Vite', 'Node', 'Express', 'SQLite', 'pdf.js'],
     links: [
@@ -372,7 +372,7 @@ export const projects: Project[] = [
       { label: 'Ollama', detail: 'on-device analysis', short: 'understand it' },
       { label: 'Kanban', detail: 'Saved → Offer', short: 'track it' },
     ],
-    result: 'Open source on GitHub.',
+    result: 'Saving a job posting takes one click instead of retyping 10+ fields.',
     outcome: ['Open source on GitHub.'],
     stack: ['React', 'TypeScript', 'Vite', 'Ollama', 'Chrome MV3'],
     links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/coop-tracker' }],
@@ -457,7 +457,7 @@ export const projects: Project[] = [
       { label: 'Directions API', detail: 'route per day', short: 'plan routes' },
       { label: 'itinerary', detail: 'day-wise plan', short: 'day-by-day plan' },
     ],
-    result: 'Open source on GitHub.',
+    result: 'Turns hours of trip planning into a few minutes.',
     outcome: ['Open source on GitHub.'],
     stack: ['Next.js', 'Flask', 'Python', 'Google Maps API'],
     links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/Travel_Planner' }],

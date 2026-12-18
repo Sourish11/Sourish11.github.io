@@ -10,6 +10,7 @@ export const profile = {
     { label: 'worked with', value: "Cincinnati Children's, Learn21, two UC research labs" },
     { label: 'favorite kind of work', value: 'taking an idea from a sketch to something people rely on' },
   ],
+  role: 'full-stack engineer · applied AI · CS @ University of Cincinnati',
   now: 'building Panda, a voice assistant that starts software tasks for me and asks before anything risky',
   stats: [
     { value: 61, suffix: '', label: 'code changes shipped to a school data platform in one 15-week term' },

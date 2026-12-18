@@ -42,6 +42,7 @@ export function Tour() {
           <div className="space-y-2">
             <p className="text-lg leading-relaxed">{profile.intro}</p>
             <p className="text-term-muted">CS student at the University of Cincinnati, with 4 industry and research roles so far.</p>
+            <p className="text-term-secondary">★ 1st place out of 50+ teams at the Revolution UC hackathon, 2026.</p>
           </div>
         </div>
       ),
@@ -111,6 +112,20 @@ export function Tour() {
               email & contact
             </button>
           </div>
+          <p className="border-t border-term-border pt-4 text-sm text-term-muted">
+            Want the deep version?{' '}
+            <button
+              type="button"
+              className="text-term-primary underline underline-offset-4"
+              onClick={() => {
+                setOpen(false);
+                window.setTimeout(() => window.dispatchEvent(new Event('open-shell')), 150);
+              }}
+            >
+              open the shell
+            </button>{' '}
+            and type <kbd className="border border-term-border px-1">ls</kbd>.
+          </p>
         </div>
       ),
     },
@@ -223,7 +238,7 @@ export function Tour() {
                 type="button"
                 onClick={() => setI((n) => Math.max(0, n - 1))}
                 disabled={i === 0}
-                className="px-2 py-1 text-term-muted hover:text-term-primary disabled:opacity-30"
+                className={`px-2 py-1 text-term-muted hover:text-term-primary ${i === 0 ? 'invisible' : ''}`}
               >
                 ← back
               </button>
