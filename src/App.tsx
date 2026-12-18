@@ -11,10 +11,30 @@ import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
 import { Achievements } from './sections/Achievements';
 import { Contact } from './sections/Contact';
+import { useEffect, useState } from 'react';
+import { Shell } from './components/Shell';
+import { MatrixRain } from './components/MatrixRain';
+import { Toast } from './components/Toast';
+import { CaseFile } from './components/CaseFile';
+import { useCaseRoute } from './hooks/useHashRoute';
+import { findProject } from './data/projects';
 import { useScrollMotion } from './hooks/useScrollMotion';
 
 export default function App() {
   useScrollMotion();
+  const { slug, open, close } = useCaseRoute();
+  const project = slug ? findProject(slug) : undefined;
+  const [missing, setMissing] = useState<string | null>(null);
+  useEffect(() => {
+    if (!slug || project) return;
+    setMissing(slug);
+    close();
+  }, [slug, project, close]);
+  useEffect(() => {
+    if (!missing) return;
+    const t = window.setTimeout(() => setMissing(null), 3000);
+    return () => window.clearTimeout(t);
+  }, [missing]);
   return (
     <>
       <a
@@ -32,16 +52,20 @@ export default function App() {
       <main id="main">
         <Hero />
         <About />
-        <Experience />
-        <Skills />
         <Projects />
+        <Experience />
         <Achievements />
+        <Skills />
         <Contact />
       </main>
       <footer className="border-t border-term-border px-4 py-6 text-center text-sm text-term-muted">
-        <span aria-hidden="true">[ EOF ]</span> · built with react + vite · ©{' '}
+        <span aria-hidden="true">[ EOF ]</span> · built with react + vite · press <kbd>`</kbd> for a shell · ©{' '}
         {new Date().getFullYear()} sourish kumar
       </footer>
+      <Shell />
+      <MatrixRain />
+      <CaseFile project={project} onClose={close} onNavigate={open} />
+      <Toast message={`no such case file: ${missing ?? ''}. try the projects list.`} show={Boolean(missing)} />
     </>
   );
 }

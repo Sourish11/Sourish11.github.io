@@ -3,10 +3,14 @@
 @tailwind utilities;
 
 @layer base {
-  :root { --term-primary-rgb: 51 255 0; --term-secondary-rgb: 255 176 0; --term-border-rgb: 31 82 31; }
+  :root { --term-primary-rgb: 51 255 0; --term-secondary-rgb: 255 176 0; --term-border-rgb: 31 82 31; --term-muted-rgb: 106 197 83; }
   html { scroll-behavior: smooth; }
   body { @apply bg-term-bg text-term-primary font-mono antialiased; }
   ::selection { background: #33ff00; color: #0a0a0a; }
+  :focus-visible {
+    outline: 2px solid rgb(var(--term-secondary-rgb)) !important;
+    outline-offset: 3px;
+  }
 }
 
 @layer utilities {
@@ -56,8 +60,66 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --term-primary-rgb: 51 255 0; --term-secondary-rgb: 255 176 0; --term-border-rgb: 31 82 31; }
+  :root { --term-primary-rgb: 51 255 0; --term-secondary-rgb: 255 176 0; --term-border-rgb: 31 82 31; --term-muted-rgb: 106 197 83; }
   html { scroll-behavior: auto; }
   .animate-blink { animation: none; }
   .noise-grain { animation: none; }
+}
+
+/* ---- v2: case files, pipelines, shell ---- */
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(rgb(var(--term-border-rgb) / 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--term-border-rgb) / 0.35) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .status-dot { animation: status-pulse 1.8s ease-in-out infinite; }
+  .pipe-node-pulse { animation: node-pulse 3.2s ease-in-out infinite; }
+  .pipe-packet {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: rgb(var(--term-primary-rgb));
+    box-shadow: 0 0 8px rgb(var(--term-primary-rgb));
+    left: -3px;
+    top: -3px;
+    animation: packet-y 1.6s linear infinite;
+  }
+  @media (min-width: 768px) {
+    .pipe-packet { animation-name: packet-x; }
+    .pipe-packet.pipe-packet-y { animation-name: packet-y; animation-duration: 2.6s; }
+  }
+  .pipe-packet-y { animation-duration: 2.6s; }
+  .project-card:hover, .project-card:focus-visible {
+    box-shadow: 0 0 0 1px rgb(var(--term-primary-rgb) / 0.4), 0 0 24px rgb(var(--term-primary-rgb) / 0.18);
+  }
+}
+
+@keyframes status-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes node-pulse {
+  0%, 70%, 100% { box-shadow: none; border-color: rgb(var(--term-primary-rgb) / 0.55); }
+  10% { box-shadow: 0 0 12px rgb(var(--term-primary-rgb) / 0.6); border-color: rgb(var(--term-primary-rgb)); }
+}
+@keyframes packet-x { 0% { left: 0%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes packet-y { 0% { top: 0%; opacity: 0; } 20% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot, .pipe-node-pulse, .pipe-packet { animation: none; }
+}
+
+/* Keep the mesh out of the reading column: faint in the middle, full at the edges. */
+.particle-canvas {
+  -webkit-mask-image: radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.3) 55%, #000 100%);
+  mask-image: radial-gradient(ellipse 55% 70% at 50% 50%, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.3) 55%, #000 100%);
+}
+@media (max-width: 767px) {
+  .particle-canvas { opacity: 0.4; -webkit-mask-image: none; mask-image: none; }
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+@keyframes rain-fade { 0%, 85% { opacity: 0.8; } 100% { opacity: 0; } }
+.matrix-rain { animation: rain-fade 6s linear forwards; }
+@media (max-width: 767px) {
+  .nav-fade { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); padding-right: 1.5rem; }
 }

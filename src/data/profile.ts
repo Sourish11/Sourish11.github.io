@@ -1,12 +1,22 @@
 export const profile = {
   name: 'SOURISH KUMAR',
   handle: 'Sourish11',
-  taglines: [
-    'full-stack engineer',
-    'applied ai / computer vision',
-    'cs @ university of cincinnati',
+  taglines: ['full-stack engineer', 'applied ai / computer vision', 'cs @ university of cincinnati'],
+  /** One sentence anyone understands, shown above everything technical. */
+  intro: 'I build software people actually use: tools for hospitals, schools, small businesses and my own everyday life.',
+  bio: `I'm a computer science student at the University of Cincinnati who has already worked on real products: apps for doctors and researchers at Cincinnati Children's, a data platform used by K-12 schools, and a computer vision system for a university biology research lab. Outside of work I build the tools I wish existed, and then I use them every day.`,
+  facts: [
+    { label: 'studying', value: 'B.S. Computer Science, University of Cincinnati (co-op track)' },
+    { label: 'worked with', value: "Cincinnati Children's, Learn21, two UC research labs" },
+    { label: 'favorite kind of work', value: 'taking an idea from a sketch to something people rely on' },
   ],
-  bio: `full-stack engineer who ships production software end-to-end using AI-assisted workflows; full-stack web apps, backend APIs, and self-hosted infrastructure.`,
+  now: 'building Panda, a voice assistant that starts software tasks for me and asks before anything risky',
+  stats: [
+    { value: 61, suffix: '', label: 'code changes shipped to a school data platform in one 15-week term' },
+    { value: 1200, suffix: '+', label: 'automatic checks keeping my biggest side project reliable' },
+    { value: 4, suffix: '', label: 'roles in industry and university research' },
+    { value: 1, suffix: 'st', label: 'place out of 50+ teams at the Revolution UC hackathon' },
+  ],
   links: {
     github: 'https://github.com/Sourish11',
     linkedin: 'https://www.linkedin.com/in/sourishkumar001',

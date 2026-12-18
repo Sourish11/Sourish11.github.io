@@ -2,12 +2,14 @@ import { TerminalWindow } from '../components/TerminalWindow';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { SkillChip } from '../components/SkillChip';
 import { skillGroups } from '../data/skills';
+import { SectionHeader } from '../components/SectionHeader';
 
 export function Skills() {
   return (
-    <div id="skills" className="mx-auto max-w-4xl scroll-mt-20 px-4 py-16">
+    <section id="skills" aria-labelledby="skills-title" className="mx-auto max-w-4xl scroll-mt-20 px-4 py-16">
+      <SectionHeader id="skills" command="skills --list" title="skills" hint="The languages and tools I reach for most." />
       <ScrollReveal>
-        <TerminalWindow title="skills --list">
+        <TerminalWindow title="skills.json">
           <div className="divide-y divide-term-border">
             {skillGroups.map((group) => (
               <div
@@ -29,6 +31,6 @@ export function Skills() {
           </div>
         </TerminalWindow>
       </ScrollReveal>
-    </div>
+    </section>
   );
 }

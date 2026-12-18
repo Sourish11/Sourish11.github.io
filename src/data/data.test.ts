@@ -31,8 +31,8 @@ test('skill levels are within 1..5', () => {
   }
 });
 
-test('there are four projects, each with an images array', () => {
-  expect(projects).toHaveLength(4);
+test('the original projects are still listed, each with an images array', () => {
+  expect(projects.length).toBeGreaterThanOrEqual(4);
   const names = projects.map((p) => p.name);
   expect(names).toEqual(
     expect.arrayContaining(['coop-tracker', 'bindery', 'Travel_Planner', 'TruFlo']),
@@ -47,8 +47,8 @@ test('TruFlo links to the live demo only and leads with the team-lead role', () 
   expect(truflo.links).toHaveLength(1);
   expect(truflo.links[0].href).toBe('https://trufloapp.com');
   expect(truflo.links.some((l) => l.href.includes('github.com'))).toBe(false);
-  expect(truflo.description).toMatch(/led a team of five/i);
-  expect(truflo.tags).toEqual(expect.arrayContaining(['React', 'Firebase', 'Zustand', 'Vercel']));
+  expect(truflo.built.join(' ')).toMatch(/led a team of five/i);
+  expect(truflo.stack).toEqual(expect.arrayContaining(['React', 'Firebase', 'Zustand', 'Vercel']));
 });
 
 test('achievements are well-formed', () => {
@@ -64,4 +64,16 @@ test('achievements are well-formed', () => {
   }
   const kv = achievements.find((a) => a.slug === 'kinetic-vision')!;
   expect(kv.title).toMatch(/kinetic vision/i);
+});
+
+test('every project has a unique slug and a complete case file', () => {
+  const slugs = new Set(projects.map((p) => p.slug));
+  expect(slugs.size).toBe(projects.length);
+  for (const p of projects) {
+    expect(p.tagline).toBeTruthy();
+    expect(p.problem).toBeTruthy();
+    expect(p.built.length).toBeGreaterThan(0);
+    expect(p.pipeline.length).toBeGreaterThanOrEqual(3);
+    expect(p.outcome.length).toBeGreaterThan(0);
+  }
 });

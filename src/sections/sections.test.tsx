@@ -1,18 +1,27 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Projects } from './Projects';
 import { Skills } from './Skills';
 import { Contact } from './Contact';
 import { projects } from '../data/projects';
 import { skillGroups } from '../data/skills';
 
-test('Projects renders every project name and its links', () => {
+test('Projects renders a card for every project that opens its case file', () => {
   render(<Projects />);
   for (const p of projects) {
-    expect(screen.getByText(p.name)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: `Open case file: ${p.name}` })).toBeInTheDocument();
   }
-  // TruFlo shows a live-demo link, not a repo link
-  const live = screen.getByRole('link', { name: /LIVE DEMO/i });
-  expect(live).toHaveAttribute('href', 'https://trufloapp.com');
+  fireEvent.click(screen.getByRole('button', { name: 'Open case file: Hunter System' }));
+  expect(window.location.hash).toBe('#case/hunter');
+});
+
+test('Projects filters by category', async () => {
+  render(<Projects />);
+  fireEvent.click(screen.getByRole('button', { name: /^mobile/i }));
+  expect(screen.getByRole('button', { name: /^mobile/i })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: 'Open case file: blockinator' })).toBeInTheDocument();
+  await waitFor(() =>
+    expect(screen.queryByRole('button', { name: 'Open case file: bindery' })).not.toBeInTheDocument(),
+  );
 });
 
 test('Skills renders every group label', () => {
@@ -24,17 +33,7 @@ test('Skills renders every group label', () => {
 
 test('Contact links out to github and linkedin, and offers an email copy button', () => {
   render(<Contact />);
-  expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute(
-    'href',
-    'https://github.com/Sourish11',
-  );
+  expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', 'https://github.com/Sourish11');
   expect(screen.getByRole('button', { name: /email/i })).toBeInTheDocument();
 });
 
-test('each project card includes a screenshot carousel', () => {
-  render(<Projects />);
-  // One carousel container per project (images or a "no image yet" placeholder).
-  expect(screen.getAllByRole('group', { name: /screenshots/i })).toHaveLength(
-    projects.length,
-  );
-});

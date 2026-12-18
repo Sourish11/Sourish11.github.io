@@ -4,6 +4,7 @@ import { ScrollReveal } from '../components/ScrollReveal';
 import { IconButton } from '../components/IconButton';
 import { Toast } from '../components/Toast';
 import { profile } from '../data/profile';
+import { SectionHeader } from '../components/SectionHeader';
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -19,11 +20,12 @@ export function Contact() {
   };
 
   return (
-    <div id="contact" className="mx-auto max-w-4xl scroll-mt-20 px-4 py-16">
+    <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-4xl scroll-mt-20 px-4 py-16">
+      <SectionHeader id="contact" command="contact --connect" title="say hello" />
       <ScrollReveal>
-        <TerminalWindow title="contact --connect">
-          <p className="mb-4 text-term-primary">
-            <span className="text-term-muted">$ </span>echo "let&apos;s build something"
+        <TerminalWindow title="contact.sh">
+          <p className="mb-5 text-lg text-term-primary">
+            Hiring, building something, or just curious? I reply to every message.
           </p>
           <div className="flex flex-wrap gap-3">
             <IconButton href={profile.links.github} external>
@@ -39,6 +41,6 @@ export function Contact() {
         </TerminalWindow>
       </ScrollReveal>
       <Toast message="email copied ✓" show={copied} />
-    </div>
+    </section>
   );
 }

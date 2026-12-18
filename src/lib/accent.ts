@@ -48,6 +48,12 @@ export function rgbTriplet(c: Rgb): string {
 
 // Darken an accent for chrome (borders, dividers, muted text) so those
 // surfaces travel color with the accent instead of staying a fixed green.
+// Readable secondary text: the accent mixed toward a neutral gray, keeping its
+// hue while staying above 4.5:1 contrast on pure black at every stop.
+export function mutedRgb(c: Rgb): Rgb {
+  return [0, 1, 2].map((i) => Math.round(c[i] * 0.45 + 150 * 0.55)) as Rgb;
+}
+
 export function dimRgb(c: Rgb, factor: number): Rgb {
   return [Math.round(c[0] * factor), Math.round(c[1] * factor), Math.round(c[2] * factor)];
 }

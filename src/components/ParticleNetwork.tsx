@@ -54,7 +54,8 @@ export function ParticleNetwork({ count = 100 }: ParticleNetworkProps) {
 
     function seed() {
       nodes.length = 0;
-      for (let i = 0; i < count; i++) {
+      const n = Math.round(count * Math.min(1, Math.max(0.35, width / 1400)));
+      for (let i = 0; i < n; i++) {
         nodes.push({
           x: Math.random() * width,
           y: Math.random() * height,
@@ -136,15 +137,15 @@ export function ParticleNetwork({ count = 100 }: ParticleNetworkProps) {
     resize();
     seed();
 
-    if (reduced) {
-      step();
-      return;
-    }
+    if (reduced) return;
 
     let raf = 0;
-    const loop = () => {
-      step();
+    let last = 0;
+    const loop = (t: number) => {
       raf = window.requestAnimationFrame(loop);
+      if (document.hidden || t - last < 31) return; // ~30 fps is plenty for ambience
+      last = t;
+      step();
     };
     raf = window.requestAnimationFrame(loop);
 
@@ -173,6 +174,8 @@ export function ParticleNetwork({ count = 100 }: ParticleNetworkProps) {
   }, [count, reduced]);
 
   return (
-    <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10" />
+    reduced ? null : (
+      <canvas ref={canvasRef} aria-hidden="true" className="particle-canvas pointer-events-none fixed inset-0 -z-10" />
+    )
   );
 }

@@ -9,7 +9,7 @@ export default {
           bg: '#000000',
           primary: 'rgb(var(--term-primary-rgb) / <alpha-value>)',
           secondary: 'rgb(var(--term-secondary-rgb) / <alpha-value>)',
-          muted: 'rgb(var(--term-border-rgb) / <alpha-value>)',
+          muted: 'rgb(var(--term-muted-rgb) / <alpha-value>)',
           border: 'rgb(var(--term-border-rgb) / <alpha-value>)',
           error: '#ff3333',
         },
