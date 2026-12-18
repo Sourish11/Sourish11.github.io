@@ -24,6 +24,7 @@ const COMMANDS: Record<string, string> = {
   email: 'copy my email',
   github: 'open my github',
   random: 'open a random case file',
+  tour: 'the 30-second tour',
   clear: 'clear the screen',
   exit: 'close the shell',
 };
@@ -271,6 +272,10 @@ export function Shell() {
         window.open(profile.links.github, '_blank', 'noopener');
         print('out', 'opening github in a new tab…');
         break;
+      case 'tour':
+        setOpen(false);
+        window.setTimeout(() => window.dispatchEvent(new Event('open-tour')), 150);
+        break;
       case 'clear':
         setLines([]);
         break;
@@ -350,13 +355,14 @@ export function Shell() {
     }
   };
 
-  const chips = ['help', 'ls', 'open hunter', 'now', 'sudo hire sourish'];
+  const chips = ['help', 'ls', 'tour', 'random', 'sudo hire sourish'];
 
   return (
     <>
       <button
         id="shell-fab"
         type="button"
+        onFocus={() => setTucked(false)}
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="shell"

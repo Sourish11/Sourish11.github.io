@@ -10,6 +10,8 @@ export type Status = 'BUILDING' | 'LIVE' | 'SHIPPED' | 'PITCHED' | 'DAILY';
 export interface PipelineStep {
   label: string;
   detail: string;
+  /** Plain-words label shown on cards (the case file keeps the technical one). */
+  short?: string;
 }
 
 export interface Project {
@@ -34,6 +36,8 @@ export interface Project {
   pipeline: PipelineStep[];
   /** The interesting engineering call, in one or two sentences. */
   hardPart?: string;
+  /** One plain sentence: how it turned out. */
+  result: string;
   outcome: string[];
   stack: string[];
   links: ProjectLink[];
@@ -49,43 +53,6 @@ export const CATEGORY_LABELS: Record<Category, string> = {
 
 export const projects: Project[] = [
   {
-    slug: 'hunter',
-    name: 'Hunter System',
-    tagline: 'A real-life RPG: my actual day turns into quests, XP and hunter ranks.',
-    plain:
-      'An app that turns my real to-do list into a video game: finishing work and daily habits earns points and levels, and it can plan my day and talk to me out loud.',
-    audience: 'me',
-    period: 'Oct 2026 — now',
-    status: 'BUILDING',
-    categories: ['ai', 'full-stack', 'systems'],
-    featured: true,
-    metric: { value: '1,200+', label: 'automatic checks run on every change, so it keeps working' },
-    problem:
-      'To-do apps either nag or get ignored. I wanted everyday work to feel like leveling up in an anime, with rewards instead of punishment, and without me typing everything in by hand.',
-    built: [
-      'Turns real life into a game: quests, XP, four stats, ranks from E to S and a reward shop — a TypeScript monorepo with a pure game engine, a Hono API, a React/Vite app and a laptop activity watcher.',
-      'My notes are the save file, so I can edit my game in a notes app and the screen updates live — Markdown vault as source of truth, SQLite only as a cache.',
-      'An AI "game master" plans each day around my work hours and calendar, and judges whether a quest change is fair — behind a swappable LLM backend.',
-      'You can talk to it, and it answers out loud through the house speakers or my phone, without sending audio to the cloud — faster-whisper, Piper, a wake word, Home Assistant and Tailscale.',
-    ],
-    pipeline: [
-      { label: 'calendar + laptop', detail: 'events, focus time, git activity' },
-      { label: 'game master', detail: 'LLM plans the day, judges quest changes' },
-      { label: 'engine', detail: 'XP, stats, ranks E→S, coins' },
-      { label: 'vault', detail: 'Markdown is truth, SQLite is cache' },
-      { label: 'web + voice', detail: 'React app, speakers, phone' },
-    ],
-    hardPart:
-      'Keeping the engine pure: every XP change is a function of the vault, so undo, replays and edits made by hand in Obsidian all agree with what the app shows.',
-    outcome: [
-      '1,200+ tests across engine, server and web, plus Playwright end-to-end runs with an axe WCAG check on every screen.',
-      'Plans my day every morning and talks me through it, without me typing a thing.',
-    ],
-    stack: ['TypeScript', 'React', 'Hono', 'SQLite', 'Python', 'faster-whisper', 'Piper', 'Home Assistant', 'Tailscale'],
-    links: [],
-    images: [],
-  },
-  {
     slug: 'mechmyday',
     name: 'MechMyDay',
     tagline: 'Your car breaks down. Your wallet shouldn’t. Startup MVP built for a weekend pitch.',
@@ -94,8 +61,8 @@ export const projects: Project[] = [
     audience: 'drivers and mechanics',
     period: 'Nov 2026',
     status: 'PITCHED',
-    categories: ['ai', 'full-stack'],
     featured: true,
+    categories: ['ai', 'full-stack'],
     metric: { value: '35k', label: 'car configurations, so advice matches your exact engine' },
     problem:
       'Drivers walk into a shop not knowing what is wrong or what a fair price is. Good mobile mechanics have no easy way to find them. I built the MVP for UC Startup Weekend and pitched it on 2026-11-15.',
@@ -106,14 +73,15 @@ export const projects: Project[] = [
       'A step-by-step 3D repair guide that still works with no signal in a parking lot — looping clips with torque callouts, cached by a service worker.',
     ],
     pipeline: [
-      { label: 'driver', detail: 'voice / photo / OBD code' },
-      { label: 'AI triage', detail: '≤5 questions, safety stop' },
-      { label: 'case file', detail: 'causes, parts, DIY guide' },
-      { label: 'mechanics', detail: 'consensus + quotes' },
-      { label: 'escrow', detail: 'pay → held → payout' },
+      { label: 'driver', detail: 'voice / photo / OBD code', short: 'you describe it' },
+      { label: 'AI triage', detail: '≤5 questions, safety stop', short: 'a few questions' },
+      { label: 'case file', detail: 'causes, parts, DIY guide', short: 'clear report' },
+      { label: 'mechanics', detail: 'consensus + quotes', short: 'mechanics weigh in' },
+      { label: 'escrow', detail: 'pay → held → payout', short: 'pay safely' },
     ],
     hardPart:
       'Safety over engagement: the chat cuts itself short the moment an answer sounds dangerous and offers "show me my options now" instead of another question.',
+    result: 'A working app, built and pitched at UC Startup Weekend.',
     outcome: [
       'Working end-to-end demo for the pitch: driver, mechanic and admin flows, tested in Chrome from start to finish.',
       'Rebuilt after the pitch for thumbs: pinned one-tap navigation, a case file that is always in reach and a road-sign visual identity.',
@@ -123,66 +91,40 @@ export const projects: Project[] = [
     images: [],
   },
   {
-    slug: 'panda',
-    name: 'Panda',
-    tagline: 'Say “Panda, start a task” and a coding agent opens in its own git worktree.',
+    slug: 'hunter',
+    name: 'Hunter System',
+    tagline: 'A real-life RPG: my actual day turns into quests, XP and hunter ranks.',
     plain:
-      'A voice assistant on my laptop: I say what I want built, and it starts the work on its own, but it always asks me before doing anything risky.',
-    audience: 'me',
-    period: 'Dec 2026 — now',
+      'An app that turns my real to-do list into a video game: finishing work and daily habits earns points and levels, and it can plan my day and talk to me out loud.',
+    audience: 'me, every day',
+    period: 'Oct 2026 — now',
     status: 'BUILDING',
-    categories: ['ai', 'systems'],
     featured: true,
-    metric: { value: '3', label: 'trust levels: risky steps always need a tap, never just a voice' },
+    categories: ['ai', 'full-stack', 'systems'],
+    metric: { value: '1,200+', label: 'automatic checks run on every change, so it keeps working' },
     problem:
-      'Voice assistants can either do nothing useful or far too much. I wanted a laptop-wide chief of staff that can start real engineering work, where every risky step still needs a human.',
+      'To-do apps either nag or get ignored. I wanted everyday work to feel like leveling up in an anime, with rewards instead of punishment, and without me typing everything in by hand.',
     built: [
-      'I say what I need; it answers “on it”, writes the request down and starts the work where I can watch it — reuses Hunter’s local voice, opens an AI coding session in a fresh git worktree.',
-      'It tells me out loud when the plan is ready for my OK, and again when the job is done, with a summary.',
-      'Anything risky waits for me: talking and reading are free, work in its own sandbox is automatic, and publishing, sending, deleting or installing needs a tap on screen or phone.',
+      'Turns real life into a game: quests, XP, four stats, ranks from E to S and a reward shop — a TypeScript monorepo with a pure game engine, a Hono API, a React/Vite app and a laptop activity watcher.',
+      'My notes are the save file, so I can edit my game in a notes app and the screen updates live — Markdown vault as source of truth, SQLite only as a cache.',
+      'An AI "game master" plans each day around my work hours and calendar, and judges whether a quest change is fair — behind a swappable LLM backend.',
+      'You can talk to it, and it answers out loud through the house speakers or my phone, without sending audio to the cloud — faster-whisper, Piper, a wake word, Home Assistant and Tailscale.',
     ],
     pipeline: [
-      { label: 'wake word', detail: 'local speech-to-text' },
-      { label: 'task brief', detail: 'written to the vault' },
-      { label: 'worktree', detail: 'isolated branch per task' },
-      { label: 'agent session', detail: 'visible, normal prompts' },
-      { label: 'spoken report', detail: 'plan ready / done' },
+      { label: 'calendar + laptop', detail: 'events, focus time, git activity', short: 'reads my day' },
+      { label: 'game master', detail: 'LLM plans the day, judges quest changes', short: 'plans it' },
+      { label: 'engine', detail: 'XP, stats, ranks E→S, coins', short: 'keeps score' },
+      { label: 'vault', detail: 'Markdown is truth, SQLite is cache', short: 'saves to notes' },
+      { label: 'web + voice', detail: 'React app, speakers, phone', short: 'talks back' },
     ],
     hardPart:
-      'Voice can’t be authenticated (a TV can say “Panda”), so the voice path never gets a shell. It can only write a brief; everything after that happens where I can see it.',
+      'Keeping the engine pure: every XP change is a function of the vault, so undo, replays and edits made by hand in Obsidian all agree with what the app shows.',
+    result: 'I use it every day to plan and track my work.',
     outcome: [
-      'Phase 1 (task launcher) is built and running. A rebuilt voice with a better phonemizer is in testing.',
+      '1,200+ tests across engine, server and web, plus Playwright end-to-end runs with an axe WCAG check on every screen.',
+      'Plans my day every morning and talks me through it, without me typing a thing.',
     ],
-    stack: ['TypeScript', 'Python', 'faster-whisper', 'Piper', 'git worktrees', 'systemd'],
-    links: [],
-    images: [],
-  },
-  {
-    slug: 'whereditgo',
-    name: 'whereditgo',
-    tagline: 'A personal finance tracker that answers one question: where did my money go?',
-    plain:
-      'A private money tracker that pulls in my bank accounts and shows, simply, where my money went each month.',
-    audience: 'me',
-    period: 'Dec 2026',
-    status: 'LIVE',
-    categories: ['full-stack'],
-    problem:
-      'My money is spread across checking, credit cards and shared expenses, and no app showed it the way I think about it.',
-    built: [
-      'Next.js App Router, TypeScript, Tailwind v4 and Drizzle on Postgres, with bank sync through Plaid.',
-      'Magic-link sign-in that only one email address can use.',
-      'Row-level security is on for every table with no policies, so the database’s public API can read nothing. Only the server talks to Postgres.',
-      'Every deploy runs migrations and a safe re-runnable seed, so the database sets itself up.',
-    ],
-    pipeline: [
-      { label: 'banks', detail: 'Plaid sync' },
-      { label: 'server', detail: 'Next.js actions' },
-      { label: 'Postgres', detail: 'RLS locked down' },
-      { label: 'dashboard', detail: 'by account + category' },
-    ],
-    outcome: ['I open it instead of five banking apps when I want to know where my month went.'],
-    stack: ['Next.js', 'TypeScript', 'Tailwind', 'Drizzle', 'Postgres', 'Supabase Auth', 'Plaid'],
+    stack: ['TypeScript', 'React', 'Hono', 'SQLite', 'Python', 'faster-whisper', 'Piper', 'Home Assistant', 'Tailscale'],
     links: [],
     images: [],
   },
@@ -195,6 +137,7 @@ export const projects: Project[] = [
     audience: 'a small business',
     period: 'Aug 2026',
     status: 'LIVE',
+    featured: true,
     categories: ['full-stack'],
     problem:
       'A design business in India was making GST invoices and quotations by hand. The owner needed to do it remotely, safely, from anywhere.',
@@ -204,11 +147,12 @@ export const projects: Project[] = [
       'Vitest unit tests on the GST math and the auth logic.',
     ],
     pipeline: [
-      { label: 'login', detail: 'password + TOTP' },
-      { label: 'quote', detail: 'line items, GST rules' },
-      { label: 'invoice', detail: 'validated server-side' },
-      { label: 'PDF', detail: 'exported in the browser' },
+      { label: 'login', detail: 'password + TOTP', short: 'secure login' },
+      { label: 'quote', detail: 'line items, GST rules', short: 'build a quote' },
+      { label: 'invoice', detail: 'validated server-side', short: 'make the invoice' },
+      { label: 'PDF', detail: 'exported in the browser', short: 'download PDF' },
     ],
+    result: 'Live, and the business uses it instead of doing invoices by hand.',
     outcome: ['The business makes its invoices and quotes with it, from anywhere, instead of by hand.'],
     stack: ['Next.js', 'TypeScript', 'Postgres', 'Drizzle', 'Zod', 'Vitest', 'Vercel'],
     links: [],
@@ -234,101 +178,18 @@ export const projects: Project[] = [
       'Built the iPhone app without owning a Mac — signed and deployed from Linux with xtool, core logic unit-tested on Linux.',
     ],
     pipeline: [
-      { label: 'WebView', detail: 'real Instagram session' },
-      { label: 'route shim', detail: 'JS → native bridge' },
-      { label: 'classifier', detail: '/reels/ vs /reel/<id>' },
-      { label: 'allowance', detail: 'persisted per tick' },
-      { label: 'overlay', detail: 'blocks when spent' },
+      { label: 'WebView', detail: 'real Instagram session', short: 'open Instagram' },
+      { label: 'route shim', detail: 'JS → native bridge', short: 'watch the page' },
+      { label: 'classifier', detail: '/reels/ vs /reel/<id>', short: 'spot the feed' },
+      { label: 'allowance', detail: 'persisted per tick', short: 'count the minutes' },
+      { label: 'overlay', detail: 'blocks when spent', short: 'block when done' },
     ],
     hardPart:
       'Android delivers JavaScript bridge callbacks on a background thread; touching the WebView from there would crash on the first blocked page. The fix was a hop to the UI thread. iOS already guarantees the main thread.',
+    result: 'Working Android and iPhone apps from one design.',
     outcome: ['Android and iOS versions live in one repo and share one design, with the core logic unit-tested on both.'],
     stack: ['Kotlin', 'Swift', 'SwiftUI', 'WebView', 'xtool'],
     links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/blockinator' }],
-    images: [],
-  },
-  {
-    slug: 'laptop',
-    name: 'The Laptop',
-    tagline: 'My Arch/Hyprland machine, treated like production: kernel modules, guards, health checks.',
-    plain:
-      'I treat my own computer like a product: when something breaks, I find the real cause and build a fix that keeps it from happening again.',
-    audience: 'me',
-    period: '2026',
-    status: 'DAILY',
-    categories: ['systems'],
-    metric: { value: '8 kHz', label: 'how often my game controller reports, via my own kernel module' },
-    problem:
-      'A gaming laptop with three monitors, two GPUs and a dual boot breaks in creative ways. I would rather write a fix once than live with it.',
-    built: [
-      'A custom DKMS kernel module that polls a PS5 DualSense controller at 8 kHz over USB, because the usual polling knobs do nothing on xHCI.',
-      'A wallpaper plugin that spans one image across three monitors of different sizes, sliced by real millimeters so lines line up across the bezels.',
-      'Guard services that keep Linux first in the UEFI boot order after Windows changes it, and that put game windows on the right monitor at native aspect.',
-      'Hourly health checks with desktop alerts for failed services, GPU memory pressure and display flip timeouts.',
-    ],
-    pipeline: [
-      { label: 'symptom', detail: 'crash, lag, odd window' },
-      { label: 'root cause', detail: 'logs, dmesg, coredumps' },
-      { label: 'fix', detail: 'config, service or module' },
-      { label: 'guard', detail: 'alert if it comes back' },
-    ],
-    outcome: ['Problems get fixed once, then watched: if one comes back, I hear about it before it bites.'],
-    stack: ['Linux', 'C', 'DKMS', 'systemd', 'Hyprland', 'QML', 'Bash'],
-    links: [],
-    images: [],
-  },
-  {
-    slug: 'dayplan',
-    name: 'DayPlan',
-    tagline: 'Wakes up before I do and writes my whole day into my calendar.',
-    plain:
-      'A tool that reads all my calendars and class deadlines every morning, plans my day for me, and texts me reminders.',
-    audience: 'me',
-    period: 'Jul 2026',
-    status: 'SHIPPED',
-    categories: ['ai', 'systems'],
-    problem:
-      'My commitments live in four calendars and a course site. Planning the day by hand took longer than some of the tasks.',
-    built: [
-      'Separate integration modules pull Google, Outlook, Luma and Canvas. An LLM reasons about the day, and the result is validated before anything is written.',
-      'Runs on a scheduled GitHub Actions job, so it needs no always-on computer.',
-      'Telegram reminders, plus replan prompts you accept with one tap. A local Flask dashboard edits habits and fixes placements.',
-    ],
-    pipeline: [
-      { label: '4 calendars', detail: 'Google, Outlook, Luma, Canvas' },
-      { label: 'LLM planner', detail: 'reasons about the day' },
-      { label: 'validator', detail: 'rejects bad plans' },
-      { label: 'calendar + Telegram', detail: 'written, then reminded' },
-    ],
-    outcome: ['My day is already planned before I wake up, and verified end-to-end with tests over every integration.'],
-    stack: ['Python', 'Flask', 'GitHub Actions', 'Google Calendar API', 'Telegram'],
-    links: [],
-    images: [],
-  },
-  {
-    slug: 'focusforce',
-    name: 'FocusForce',
-    tagline: 'A Linux website blocker with daily time budgets, enforced in /etc/hosts.',
-    plain:
-      'A program that blocks distracting websites on a computer, with a daily time allowance per site.',
-    audience: 'anyone on Linux',
-    period: 'Aug 2026',
-    status: 'SHIPPED',
-    categories: ['systems'],
-    problem:
-      'Browser extensions are easy to switch off. I wanted blocking at the system level: YouTube blocked 9–5, Reddit capped at 20 minutes a day.',
-    built: [
-      'Blocks configured sites by default by writing them into /etc/hosts, and opens them only while budget remains.',
-      'An abstract BlockRule class with BudgetRule and ScheduleRule subclasses. A Site just asks its rules, so new rule types need no changes elsewhere.',
-    ],
-    pipeline: [
-      { label: 'config', detail: 'sites + rules' },
-      { label: 'rules', detail: 'budget / schedule' },
-      { label: '/etc/hosts', detail: 'block or allow' },
-    ],
-    outcome: ['Built for my programming languages course (CS3003), with tests.'],
-    stack: ['Python', 'Linux', 'OOP'],
-    links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/focus-enforcer' }],
     images: [],
   },
   {
@@ -349,11 +210,12 @@ export const projects: Project[] = [
       'React and Firebase, with live leaderboards and progress graphs.',
     ],
     pipeline: [
-      { label: 'start', detail: 'XP locked' },
-      { label: 'finish', detail: 'XP unlocked' },
-      { label: 'quit', detail: 'XP burned' },
-      { label: 'trust score', detail: 'eases the lock ratio' },
+      { label: 'start', detail: 'XP locked', short: 'start a task' },
+      { label: 'finish', detail: 'XP unlocked', short: 'finish it' },
+      { label: 'quit', detail: 'XP burned', short: 'or quit' },
+      { label: 'trust score', detail: 'eases the lock ratio', short: 'trust grows' },
     ],
+    result: 'Launched as a live website at trufloapp.com.',
     outcome: ['Live at trufloapp.com.'],
     stack: ['React', 'Firebase', 'Zustand', 'Vercel'],
     links: [{ label: 'LIVE DEMO', href: 'https://trufloapp.com' }],
@@ -380,11 +242,12 @@ export const projects: Project[] = [
       'Reading-session tracking, highlights and daily page goals, with PDFs rendered by pdf.js.',
     ],
     pipeline: [
-      { label: 'upload', detail: 'EPUB / PDF' },
-      { label: 'reader', detail: 'pdf.js, highlights' },
-      { label: 'sessions', detail: 'SQLite' },
-      { label: 'goals', detail: 'pages per day' },
+      { label: 'upload', detail: 'EPUB / PDF', short: 'add a book' },
+      { label: 'reader', detail: 'pdf.js, highlights', short: 'read it' },
+      { label: 'sessions', detail: 'SQLite', short: 'log the session' },
+      { label: 'goals', detail: 'pages per day', short: 'hit your goal' },
     ],
+    result: 'A live demo online, with the code open on GitHub.',
     outcome: ['Live demo on Vercel; source on GitHub.'],
     stack: ['React', 'Vite', 'Node', 'Express', 'SQLite', 'pdf.js'],
     links: [
@@ -392,6 +255,100 @@ export const projects: Project[] = [
       { label: 'VIEW REPO', href: 'https://github.com/Sourish11/bindery' },
     ],
     images: ['/screenshots/bindery/p1.png', '/screenshots/bindery/P2.png', '/screenshots/bindery/p3.png'],
+  },
+  {
+    slug: 'whereditgo',
+    name: 'whereditgo',
+    tagline: 'A personal finance tracker that answers one question: where did my money go?',
+    plain:
+      'A private money tracker that pulls in my bank accounts and shows, simply, where my money went each month.',
+    audience: 'me',
+    period: 'Dec 2026',
+    status: 'LIVE',
+    categories: ['full-stack'],
+    problem:
+      'My money is spread across checking, credit cards and shared expenses, and no app showed it the way I think about it.',
+    built: [
+      'Next.js App Router, TypeScript, Tailwind v4 and Drizzle on Postgres, with bank sync through Plaid.',
+      'Magic-link sign-in that only one email address can use.',
+      'Row-level security is on for every table with no policies, so the database’s public API can read nothing. Only the server talks to Postgres.',
+      'Every deploy runs migrations and a safe re-runnable seed, so the database sets itself up.',
+    ],
+    pipeline: [
+      { label: 'banks', detail: 'Plaid sync', short: 'bank data' },
+      { label: 'server', detail: 'Next.js actions', short: 'sorted' },
+      { label: 'Postgres', detail: 'RLS locked down', short: 'locked down' },
+      { label: 'dashboard', detail: 'by account + category', short: 'clear picture' },
+    ],
+    result: 'Live, and it is where I check my spending now.',
+    outcome: ['I open it instead of five banking apps when I want to know where my month went.'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind', 'Drizzle', 'Postgres', 'Supabase Auth', 'Plaid'],
+    links: [],
+    images: [],
+  },
+  {
+    slug: 'panda',
+    name: 'Panda',
+    tagline: 'Say “Panda, start a task” and a coding agent opens in its own git worktree.',
+    plain:
+      'A voice assistant on my laptop: I say what I want built, and it starts the work on its own, but it always asks me before doing anything risky.',
+    audience: 'me',
+    period: 'Dec 2026 — now',
+    status: 'BUILDING',
+    categories: ['ai', 'systems'],
+    metric: { value: '3', label: 'trust levels: risky steps always need a tap, never just a voice' },
+    problem:
+      'Voice assistants can either do nothing useful or far too much. I wanted a laptop-wide chief of staff that can start real engineering work, where every risky step still needs a human.',
+    built: [
+      'I say what I need; it answers “on it”, writes the request down and starts the work where I can watch it — reuses Hunter’s local voice, opens an AI coding session in a fresh git worktree.',
+      'It tells me out loud when the plan is ready for my OK, and again when the job is done, with a summary.',
+      'Anything risky waits for me: talking and reading are free, work in its own sandbox is automatic, and publishing, sending, deleting or installing needs a tap on screen or phone.',
+    ],
+    pipeline: [
+      { label: 'wake word', detail: 'local speech-to-text', short: 'hears the ask' },
+      { label: 'task brief', detail: 'written to the vault', short: 'writes it down' },
+      { label: 'worktree', detail: 'isolated branch per task', short: 'sets up a sandbox' },
+      { label: 'agent session', detail: 'visible, normal prompts', short: 'does the work' },
+      { label: 'spoken report', detail: 'plan ready / done', short: 'reports back' },
+    ],
+    hardPart:
+      'Voice can’t be authenticated (a TV can say “Panda”), so the voice path never gets a shell. It can only write a brief; everything after that happens where I can see it.',
+    result: 'It works today: I can start a coding task with my voice.',
+    outcome: [
+      'Phase 1 (task launcher) is built and running. A rebuilt voice with a better phonemizer is in testing.',
+    ],
+    stack: ['TypeScript', 'Python', 'faster-whisper', 'Piper', 'git worktrees', 'systemd'],
+    links: [],
+    images: [],
+  },
+  {
+    slug: 'dayplan',
+    name: 'DayPlan',
+    tagline: 'Wakes up before I do and writes my whole day into my calendar.',
+    plain:
+      'A tool that reads all my calendars and class deadlines every morning, plans my day for me, and texts me reminders.',
+    audience: 'me',
+    period: 'Jul 2026',
+    status: 'SHIPPED',
+    categories: ['ai', 'systems'],
+    problem:
+      'My commitments live in four calendars and a course site. Planning the day by hand took longer than some of the tasks.',
+    built: [
+      'Separate integration modules pull Google, Outlook, Luma and Canvas. An LLM reasons about the day, and the result is validated before anything is written.',
+      'Runs on a scheduled GitHub Actions job, so it needs no always-on computer.',
+      'Telegram reminders, plus replan prompts you accept with one tap. A local Flask dashboard edits habits and fixes placements.',
+    ],
+    pipeline: [
+      { label: '4 calendars', detail: 'Google, Outlook, Luma, Canvas', short: 'read calendars' },
+      { label: 'LLM planner', detail: 'reasons about the day', short: 'plan the day' },
+      { label: 'validator', detail: 'rejects bad plans', short: 'double-check' },
+      { label: 'calendar + Telegram', detail: 'written, then reminded', short: 'calendar + texts' },
+    ],
+    result: 'Verified end to end: my day is planned before I wake up.',
+    outcome: ['My day is already planned before I wake up, and verified end-to-end with tests over every integration.'],
+    stack: ['Python', 'Flask', 'GitHub Actions', 'Google Calendar API', 'Telegram'],
+    links: [],
+    images: [],
   },
   {
     slug: 'coop-tracker',
@@ -410,15 +367,74 @@ export const projects: Project[] = [
       'Local LLM analysis through Ollama surfaces role type, seniority and must-have skills, with no API keys or cloud.',
     ],
     pipeline: [
-      { label: 'job page', detail: 'one-click capture' },
-      { label: 'extension', detail: 'Chrome MV3' },
-      { label: 'Ollama', detail: 'on-device analysis' },
-      { label: 'Kanban', detail: 'Saved → Offer' },
+      { label: 'job page', detail: 'one-click capture', short: 'see a job' },
+      { label: 'extension', detail: 'Chrome MV3', short: 'save it' },
+      { label: 'Ollama', detail: 'on-device analysis', short: 'understand it' },
+      { label: 'Kanban', detail: 'Saved → Offer', short: 'track it' },
     ],
+    result: 'Open source on GitHub.',
     outcome: ['Open source on GitHub.'],
     stack: ['React', 'TypeScript', 'Vite', 'Ollama', 'Chrome MV3'],
     links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/coop-tracker' }],
     images: ['/screenshots/coop-tracker/image.png', '/screenshots/coop-tracker/p2.png'],
+  },
+  {
+    slug: 'focusforce',
+    name: 'FocusForce',
+    tagline: 'A Linux website blocker with daily time budgets, enforced in /etc/hosts.',
+    plain:
+      'A program that blocks distracting websites on a computer, with a daily time allowance per site.',
+    audience: 'anyone on Linux',
+    period: 'Aug 2026',
+    status: 'SHIPPED',
+    categories: ['systems'],
+    problem:
+      'Browser extensions are easy to switch off. I wanted blocking at the system level: YouTube blocked 9–5, Reddit capped at 20 minutes a day.',
+    built: [
+      'Blocks configured sites by default by writing them into /etc/hosts, and opens them only while budget remains.',
+      'An abstract BlockRule class with BudgetRule and ScheduleRule subclasses. A Site just asks its rules, so new rule types need no changes elsewhere.',
+    ],
+    pipeline: [
+      { label: 'config', detail: 'sites + rules', short: 'your sites' },
+      { label: 'rules', detail: 'budget / schedule', short: 'your rules' },
+      { label: '/etc/hosts', detail: 'block or allow', short: 'blocked or not' },
+    ],
+    result: 'A working blocker, built and tested for a university course.',
+    outcome: ['Built for my programming languages course (CS3003), with tests.'],
+    stack: ['Python', 'Linux', 'OOP'],
+    links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/focus-enforcer' }],
+    images: [],
+  },
+  {
+    slug: 'laptop',
+    name: 'The Laptop',
+    tagline: 'My Arch/Hyprland machine, treated like production: kernel modules, guards, health checks.',
+    plain:
+      'I treat my own computer like a product: when something breaks, I find the real cause and build a fix that keeps it from happening again.',
+    audience: 'me',
+    period: '2026',
+    status: 'DAILY',
+    categories: ['systems'],
+    metric: { value: '8 kHz', label: 'how often my game controller reports, via my own kernel module' },
+    problem:
+      'A gaming laptop with three monitors, two GPUs and a dual boot breaks in creative ways. I would rather write a fix once than live with it.',
+    built: [
+      'A custom DKMS kernel module that polls a PS5 DualSense controller at 8 kHz over USB, because the usual polling knobs do nothing on xHCI.',
+      'A wallpaper plugin that spans one image across three monitors of different sizes, sliced by real millimeters so lines line up across the bezels.',
+      'Guard services that keep Linux first in the UEFI boot order after Windows changes it, and that put game windows on the right monitor at native aspect.',
+      'Hourly health checks with desktop alerts for failed services, GPU memory pressure and display flip timeouts.',
+    ],
+    pipeline: [
+      { label: 'symptom', detail: 'crash, lag, odd window', short: 'something breaks' },
+      { label: 'root cause', detail: 'logs, dmesg, coredumps', short: 'find the cause' },
+      { label: 'fix', detail: 'config, service or module', short: 'fix it' },
+      { label: 'guard', detail: 'alert if it comes back', short: 'watch for it' },
+    ],
+    result: 'My daily machine: known problems are fixed, then watched.',
+    outcome: ['Problems get fixed once, then watched: if one comes back, I hear about it before it bites.'],
+    stack: ['Linux', 'C', 'DKMS', 'systemd', 'Hyprland', 'QML', 'Bash'],
+    links: [],
+    images: [],
   },
   {
     slug: 'travel-planner',
@@ -436,11 +452,12 @@ export const projects: Project[] = [
       'Google Places finds hotels and attractions; Google Directions optimizes the route for each day.',
     ],
     pipeline: [
-      { label: 'trip input', detail: 'where, when, vibe' },
-      { label: 'Places API', detail: 'hotels + sights' },
-      { label: 'Directions API', detail: 'route per day' },
-      { label: 'itinerary', detail: 'day-wise plan' },
+      { label: 'trip input', detail: 'where, when, vibe', short: 'where + when' },
+      { label: 'Places API', detail: 'hotels + sights', short: 'find places' },
+      { label: 'Directions API', detail: 'route per day', short: 'plan routes' },
+      { label: 'itinerary', detail: 'day-wise plan', short: 'day-by-day plan' },
     ],
+    result: 'Open source on GitHub.',
     outcome: ['Open source on GitHub.'],
     stack: ['Next.js', 'Flask', 'Python', 'Google Maps API'],
     links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/Travel_Planner' }],

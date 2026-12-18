@@ -133,3 +133,6 @@
 .spark > span:nth-child(3) { animation-delay: 0.3s; }
 @keyframes spark-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .spark > span { animation: none; } }
+
+.anim-paused, .anim-paused * { animation-play-state: paused !important; }
+.tour-panel:focus-visible { outline: none !important; box-shadow: 0 0 16px rgb(var(--term-secondary-rgb) / 0.45) !important; }

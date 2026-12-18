@@ -7,6 +7,7 @@ import { skillGroups } from '../data/skills';
 
 test('Projects renders a card for every project that opens its case file', () => {
   render(<Projects />);
+  fireEvent.click(screen.getByRole('button', { name: /show \d+ more projects/i }));
   for (const p of projects) {
     expect(screen.getByRole('button', { name: `Open case file: ${p.name}` })).toBeInTheDocument();
   }

@@ -28,6 +28,8 @@ export function CaseFile({ project, onClose, onNavigate }: CaseFileProps) {
   const reduced = usePrefersReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
+  const slugRef = useRef<string | undefined>(undefined);
+  if (project) slugRef.current = project.slug;
   const open = Boolean(project);
 
   // Focus management: remember what opened us, move focus in, trap Tab, restore on close.
@@ -42,7 +44,11 @@ export function CaseFile({ project, onClose, onNavigate }: CaseFileProps) {
       document.body.style.overflow = prevOverflow;
       const back = restoreRef.current;
       if (back && back !== document.body && back.isConnected) back.focus();
-      else document.getElementById('shell-fab')?.focus();
+      else {
+        // Opened from a link or the shell: return to that project's card if it is on the page.
+        const card = document.querySelector<HTMLElement>(`[data-slug="${slugRef.current}"]`);
+        (card ?? document.getElementById('shell-fab'))?.focus();
+      }
     };
   }, [open]);
 
@@ -134,9 +140,13 @@ export function CaseFile({ project, onClose, onNavigate }: CaseFileProps) {
                   {project.name}
                 </h2>
                 <p className="mt-4 max-w-3xl text-xl leading-relaxed text-term-primary">{project.plain}</p>
-                <p className="mt-2 max-w-3xl text-sm text-term-secondary">
-                  <span className="text-term-muted">// for engineers: </span>
-                  {project.tagline}
+                <p className="mt-3 max-w-3xl border-l-2 border-term-secondary pl-3 text-term-primary">
+                  <span className="text-term-secondary">result: </span>
+                  {project.result}
+                </p>
+                <p className="mt-3 max-w-3xl text-sm text-term-muted">
+                  <span>// the pitch: </span>
+                  <span className="text-term-secondary">{project.tagline}</span>
                 </p>
                 {project.metric && (
                   <p className="mt-4 inline-flex items-baseline gap-2 border border-term-border px-3 py-1">

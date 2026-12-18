@@ -14,6 +14,7 @@ import { Contact } from './sections/Contact';
 import { useEffect, useState } from 'react';
 import { Shell } from './components/Shell';
 import { MatrixRain } from './components/MatrixRain';
+import { Tour } from './components/Tour';
 import { Toast } from './components/Toast';
 import { CaseFile } from './components/CaseFile';
 import { useCaseRoute } from './hooks/useHashRoute';
@@ -64,6 +65,7 @@ export default function App() {
       </footer>
       <Shell />
       <MatrixRain />
+      <Tour />
       <CaseFile project={project} onClose={close} onNavigate={open} />
       <Toast message={`no such case file: ${missing ?? ''}. try the projects list.`} show={Boolean(missing)} />
     </>

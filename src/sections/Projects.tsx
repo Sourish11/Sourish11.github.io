@@ -29,7 +29,20 @@ function Visual({ p, big }: { p: Project; big?: boolean }) {
       </div>
     );
   }
-  return <Pipeline steps={p.pipeline} variant={big ? 'feature' : 'compact'} />;
+  return (
+    <Pipeline
+      steps={p.pipeline}
+      variant={big ? 'feature' : 'compact'}
+      footer={
+        big ? (
+          <p className="border-t border-term-border pt-4 text-sm text-term-primary">
+            <span className="text-term-secondary">result: </span>
+            {p.result}
+          </p>
+        ) : undefined
+      }
+    />
+  );
 }
 
 function Card({ p, big }: { p: Project; big?: boolean }) {
@@ -37,12 +50,13 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
     <button
       type="button"
       onClick={() => openCase(p.slug)}
+      data-slug={p.slug}
       aria-label={`Open case file: ${p.name}`}
       className={`project-card group flex h-full w-full flex-col border border-term-border bg-term-bg text-left transition-colors duration-150 hover:border-term-primary focus-visible:border-term-primary focus:outline-none ${
         big ? 'md:flex-row' : ''
       }`}
     >
-      <div className={`min-w-0 p-3 ${big ? 'md:w-1/2 md:p-4' : 'max-sm:hidden'}`}>
+      <div className={`min-w-0 p-3 ${big ? 'md:flex md:w-1/2 md:p-4' : 'max-sm:hidden'}`}>
         <Visual p={p} big={big} />
       </div>
       <div className={`flex min-w-0 flex-1 flex-col p-4 pt-1 ${big ? 'md:p-6 md:pl-2' : ''}`}>
@@ -79,6 +93,8 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
 export function Projects() {
   const reduced = usePrefersReducedMotion();
   const [filter, setFilter] = useState<Filter>('all');
+  const [showAll, setShowAll] = useState(false);
+  const PREVIEW = 3;
 
   const counts = useMemo(() => {
     const c: Record<Filter, number> = { all: projects.length, ai: 0, 'full-stack': 0, systems: 0, mobile: 0 };
@@ -87,9 +103,12 @@ export function Projects() {
   }, []);
 
   const featured = filter === 'all' ? projects.filter((p) => p.featured) : [];
-  const rest = projects.filter((p) =>
+  const matching = projects.filter((p) =>
     filter === 'all' ? !p.featured : p.categories.includes(filter as Category),
   );
+  const collapsed = filter === 'all' && !showAll && matching.length > PREVIEW;
+  const rest = collapsed ? matching.slice(0, PREVIEW) : matching;
+  const hidden = matching.length - rest.length;
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
@@ -149,6 +168,19 @@ export function Projects() {
           ))}
         </AnimatePresence>
       </motion.div>
+
+      {filter === 'all' && matching.length > PREVIEW && (
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            aria-expanded={showAll}
+            onClick={() => setShowAll((v) => !v)}
+            className="border border-term-primary px-4 py-2 text-term-primary transition-colors hover:bg-term-primary hover:text-term-bg focus-visible:bg-term-primary focus-visible:text-term-bg"
+          >
+            {showAll ? '[ show fewer ]' : `[ show ${hidden} more projects ]`}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

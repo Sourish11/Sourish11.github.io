@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { PipelineStep } from '../data/projects';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
@@ -6,6 +7,8 @@ interface PipelineProps {
   /** compact = card thumbnail (labels only); full = case file (labels + details). */
   variant?: 'compact' | 'feature' | 'full';
   className?: string;
+  /** Shown under the stepper on feature cards. */
+  footer?: ReactNode;
 }
 
 /**
@@ -13,8 +16,18 @@ interface PipelineProps {
  * packet that travels along it. Horizontal on wide screens, vertical on narrow ones
  * (full variant). The compact variant always wraps horizontally.
  */
-export function Pipeline({ steps, variant = 'full', className = '' }: PipelineProps) {
+export function Pipeline({ steps, variant = 'full', className = '', footer }: PipelineProps) {
   const reduced = usePrefersReducedMotion();
+  // Pause the little animations while the diagram is off screen.
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [onScreen, setOnScreen] = useState(true);
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const full = variant === 'full';
 
   if (!full) {
@@ -23,8 +36,11 @@ export function Pipeline({ steps, variant = 'full', className = '' }: PipelinePr
     const big = variant === 'feature';
     return (
       <div
+        ref={boxRef}
         aria-hidden="true"
-        className={`relative flex aspect-video w-full items-center overflow-hidden border border-term-border bg-term-bg px-3 sm:px-5 ${className}`.trim()}
+        className={`relative flex w-full flex-col justify-center overflow-hidden border border-term-border bg-term-bg px-3 sm:px-5 ${
+          big ? 'min-h-[13rem] gap-6 py-6 md:h-full' : 'aspect-video'
+        } ${onScreen ? '' : 'anim-paused'} ${className}`.trim()}
       >
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
         <ol className="relative flex w-full items-start">
@@ -48,14 +64,12 @@ export function Pipeline({ steps, variant = 'full', className = '' }: PipelinePr
                   big ? 'text-xs tracking-wide sm:text-sm' : 'text-[0.62rem] tracking-normal'
                 }`}
               >
-                {s.label}
+                {s.short ?? s.label}
               </span>
-              {big && (
-                <span className="mt-1 hidden text-xs leading-snug text-term-primary/75 lg:block">{s.detail}</span>
-              )}
             </li>
           ))}
         </ol>
+        {footer && <div className="relative">{footer}</div>}
       </div>
     );
   }

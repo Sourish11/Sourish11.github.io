@@ -17,6 +17,11 @@ export function Hero() {
     >
       <div className="flex flex-col items-center gap-10 md:flex-row md:justify-between md:gap-12">
         <div className="order-2 flex w-full flex-col gap-5 md:order-1 md:flex-1">
+          <img
+            src={avatar}
+            alt=""
+            className="aspect-square w-16 rounded-[50%] object-cover ring-2 ring-term-primary glow-avatar md:hidden"
+          />
           <h1 aria-label={profile.name} className="text-glow text-4xl font-bold uppercase text-term-primary sm:text-5xl lg:text-6xl">
             <span aria-hidden="true">
               <Typewriter text={profile.name} onDone={() => setNameDone(true)} />
@@ -29,14 +34,14 @@ export function Hero() {
             href="#achievements"
             className="inline-flex w-fit items-center gap-2 border border-term-secondary/60 px-2 py-0.5 text-sm text-term-secondary hover:bg-term-secondary hover:text-term-bg"
           >
-            <span aria-hidden="true">★</span> 1st place of 50+ teams · Revolution UC 2026
+            <span aria-hidden="true">★</span> 1st of 50+ teams<span className="max-sm:hidden">&nbsp;· Revolution UC 2026</span>
           </a>
           <p className="max-w-xl text-xl leading-snug text-term-primary sm:text-2xl">{profile.intro}</p>
           <p aria-label={profile.taglines.join(', ')} className="min-h-[1.5rem] text-sm text-term-muted sm:text-base">
             <span className="text-term-muted">$ </span>
             <span aria-hidden="true">{nameDone && <Typewriter text={profile.taglines.join('  //  ')} speed={35} />}</span>
           </p>
-          <p className="flex max-w-xl items-start gap-2 text-sm text-term-primary/80">
+          <p className="flex max-w-xl items-start gap-2 text-sm text-term-primary/80 max-sm:hidden">
             <span aria-hidden="true" className="status-dot mt-[0.1rem] text-term-secondary">
               ●
             </span>
@@ -54,8 +59,15 @@ export function Hero() {
             </IconButton>
             <button
               type="button"
+              onClick={() => window.dispatchEvent(new Event('open-tour'))}
+              className="tour-cta border border-term-secondary bg-term-secondary px-3 py-1 font-bold text-term-bg transition-colors hover:bg-transparent hover:text-term-secondary focus-visible:bg-transparent focus-visible:text-term-secondary"
+            >
+              ▶ 30-second tour
+            </button>
+            <button
+              type="button"
               onClick={() => window.dispatchEvent(new Event('open-shell'))}
-              className="border border-dashed border-term-primary/50 px-3 py-1 text-term-primary/80 transition-colors hover:border-term-primary hover:text-term-primary focus-visible:border-term-primary focus-visible:text-term-primary focus:outline-none"
+              className="max-sm:hidden border border-dashed border-term-primary/50 px-3 py-1 text-term-primary/80 transition-colors hover:border-term-primary hover:text-term-primary focus-visible:border-term-primary focus-visible:text-term-primary focus:outline-none"
             >
               &gt;_ explore by typing <span className="text-term-muted">(optional)</span>
             </button>
@@ -64,7 +76,7 @@ export function Hero() {
         <img
           src={avatar}
           alt="Sourish Kumar"
-          className="order-1 aspect-square w-28 shrink-0 rounded-[50%] object-cover ring-2 ring-term-primary glow-avatar sm:w-56 md:order-2 md:w-72 lg:w-80"
+          className="order-1 hidden aspect-square shrink-0 md:block rounded-[50%] object-cover ring-2 ring-term-primary glow-avatar sm:w-56 md:order-2 md:w-72 lg:w-80"
         />
       </div>
 

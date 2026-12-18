@@ -14,7 +14,8 @@ test('renders the case file sections and closes on Escape', () => {
     expect(screen.getByRole('heading', { name: h })).toBeInTheDocument();
   }
   fireEvent.keyDown(window, { key: 'ArrowRight' });
-  expect(onNavigate).toHaveBeenCalledWith(projects[1].slug);
+  const i = projects.findIndex((p) => p.slug === 'hunter');
+  expect(onNavigate).toHaveBeenCalledWith(projects[(i + 1) % projects.length].slug);
   fireEvent.keyDown(window, { key: 'Escape' });
   expect(onClose).toHaveBeenCalled();
 });
