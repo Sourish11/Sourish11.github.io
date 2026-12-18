@@ -136,3 +136,6 @@
 
 .anim-paused, .anim-paused * { animation-play-state: paused !important; }
 .tour-panel:focus-visible { outline: none !important; box-shadow: 0 0 16px rgb(var(--term-secondary-rgb) / 0.45) !important; }
+.unlock-pop { animation: unlock-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes unlock-pop { from { opacity: 0; transform: translateY(-12px) scale(0.9); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .unlock-pop { animation: none; } }

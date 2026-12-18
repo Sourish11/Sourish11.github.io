@@ -2,12 +2,13 @@ import { TerminalWindow } from '../components/TerminalWindow';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { ImageCarousel } from '../components/ImageCarousel';
 import { achievements } from '../data/achievements';
+import { openCase } from '../hooks/useHashRoute';
 
 export function Achievements() {
   return (
-    <div id="achievements" className="mt-16 scroll-mt-20">
+    <div id="achievements" className="mt-12 scroll-mt-20">
       <p aria-hidden="true" className="text-sm text-term-muted">$ achievements --list</p>
-      <h3 className="text-glow mb-6 mt-1 text-2xl font-bold uppercase tracking-wide text-term-primary">a win along the way</h3>
+      <h3 className="text-glow mb-6 mt-1 text-2xl font-bold uppercase tracking-wide text-term-primary">wins along the way</h3>
       <ScrollReveal>
         <TerminalWindow title="trophies.log">
           <ul className="space-y-8">
@@ -24,6 +25,15 @@ export function Achievements() {
                     </div>
                     <div className="text-sm text-term-muted">{a.event}</div>
                     <p className="mt-2 text-term-primary">{a.description}</p>
+                    {a.caseSlug && (
+                      <button
+                        type="button"
+                        onClick={() => openCase(a.caseSlug!)}
+                        className="mt-3 text-sm text-term-secondary underline-offset-4 hover:underline"
+                      >
+                        &gt; read the {a.caseSlug} case file →
+                      </button>
+                    )}
                     <div className="mt-3 flex flex-wrap gap-2 text-xs text-term-secondary">
                       {a.tags.map((t) => (
                         <span key={t}>[{t}]</span>

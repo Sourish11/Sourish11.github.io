@@ -25,12 +25,18 @@ export function Hero() {
               █
             </span>
           </h1>
-          <a
-            href="#achievements"
-            className="inline-flex w-fit items-center gap-2 border border-term-secondary/60 px-2 py-0.5 text-sm text-term-secondary hover:bg-term-secondary hover:text-term-bg"
-          >
-            <span aria-hidden="true">★</span> 1st of 50+ teams<span className="max-sm:hidden">&nbsp;· Revolution UC 2026</span>
-          </a>
+          <div className="flex flex-wrap gap-2">
+            {profile.awards.map((a) => (
+              <a
+                key={a.label}
+                href="#achievements"
+                className="inline-flex w-fit items-center gap-2 border border-term-secondary/60 px-2 py-0.5 text-sm text-term-secondary hover:bg-term-secondary hover:text-term-bg"
+              >
+                <span aria-hidden="true">★</span>
+                {a.label}
+              </a>
+            ))}
+          </div>
           <p className="max-w-xl text-xl leading-snug text-term-primary sm:text-2xl">{profile.intro}</p>
           <p className="text-sm text-term-muted sm:text-base">
             <span aria-hidden="true">$ </span>
@@ -45,8 +51,8 @@ export function Hero() {
               {profile.now} <span aria-hidden="true">→</span>
             </a>
           </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <BracketButton href="#projects" className="hero-cta">
+          <div className="grid grid-cols-2 gap-3 pt-2 sm:flex sm:flex-wrap">
+            <BracketButton href="#projects" className="hero-cta text-center">
               VIEW PROJECTS
             </BracketButton>
             <button

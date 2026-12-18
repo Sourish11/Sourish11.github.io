@@ -6,6 +6,7 @@ import { experience } from '../data/experience';
 import { openCase } from '../hooks/useHashRoute';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import avatar from '../assets/github-avatar.png';
+import { unlock } from './Unlocks';
 
 interface Slide {
   kicker: string;
@@ -42,7 +43,7 @@ export function Tour() {
           <div className="space-y-2">
             <p className="text-lg leading-relaxed">{profile.intro}</p>
             <p className="text-term-muted">CS student at the University of Cincinnati, with 4 industry and research roles so far.</p>
-            <p className="text-term-secondary">★ 1st place out of 50+ teams at the Revolution UC hackathon, 2026.</p>
+            <p className="text-term-secondary">★ 1st of 50+ teams at the Revolution UC hackathon, and ★ 2nd at UC Startup Weekend with MechMyDay.</p>
           </div>
         </div>
       ),
@@ -245,7 +246,12 @@ export function Tour() {
               <span className="text-xs text-term-muted">← → keys work too</span>
               <button
                 type="button"
-                onClick={() => (last ? close() : setI((n) => n + 1))}
+                onClick={() => {
+                  if (last) {
+                    close();
+                    unlock('tour');
+                  } else setI((n) => n + 1);
+                }}
                 className="border border-term-secondary bg-term-secondary px-4 py-1 font-bold text-term-bg hover:bg-transparent hover:text-term-secondary"
               >
                 {last ? 'done ✓' : 'next →'}

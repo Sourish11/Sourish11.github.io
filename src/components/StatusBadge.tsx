@@ -4,7 +4,7 @@ const STYLE: Record<Status, string> = {
   BUILDING: 'text-term-secondary border-term-secondary/60',
   LIVE: 'text-term-primary border-term-primary/60',
   SHIPPED: 'text-term-primary/80 border-term-border',
-  PITCHED: 'text-term-secondary border-term-secondary/60',
+  AWARD: 'text-term-secondary border-term-secondary/60',
   DAILY: 'text-term-primary border-term-primary/60',
 };
 

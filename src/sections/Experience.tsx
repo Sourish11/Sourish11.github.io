@@ -104,6 +104,12 @@ function Entry({ e, i }: { e: ExperienceEntry; i: number }) {
             <div className="mt-3 border-l-2 border-term-secondary pl-4">
               <p className="leading-relaxed text-term-primary/90">{e.story.text}</p>
               {e.story.chart && <Chart chart={e.story.chart} />}
+              {e.story.photo && (
+                <figure className="mt-5">
+                  <img src={e.story.photo.src} alt={e.story.photo.alt} loading="lazy" className="w-full border border-term-border" />
+                  <figcaption className="mt-1 text-xs text-term-muted"># {e.story.photo.alt}</figcaption>
+                </figure>
+              )}
             </div>
           </motion.div>
         )}

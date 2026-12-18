@@ -18,6 +18,7 @@ export interface ExperienceEntry {
     title: string;
     text: string;
     chart?: { caption: string; unit: string; bars: StoryBar[] };
+    photo?: { src: string; alt: string };
   };
 }
 
@@ -47,6 +48,7 @@ export const experience: ExperienceEntry[] = [
           { label: 'Nov–Dec', value: 0.3 },
         ],
       },
+      photo: { src: '/photos/learn21-team.webp', alt: 'The Learn21 team and me with the company banner, December 2026' },
     },
   },
   {

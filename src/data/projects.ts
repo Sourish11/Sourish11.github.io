@@ -5,7 +5,7 @@ export interface ProjectLink {
 
 export type Category = 'ai' | 'full-stack' | 'systems' | 'mobile';
 
-export type Status = 'BUILDING' | 'LIVE' | 'SHIPPED' | 'PITCHED' | 'DAILY';
+export type Status = 'BUILDING' | 'LIVE' | 'SHIPPED' | 'AWARD' | 'DAILY';
 
 export interface PipelineStep {
   label: string;
@@ -60,12 +60,12 @@ export const projects: Project[] = [
       "When your car acts up, you describe it (even by voice), and the app explains what's probably wrong, shows you how to fix it yourself, or gets you fair quotes from nearby mechanics.",
     audience: 'drivers and mechanics',
     period: 'Nov 2026',
-    status: 'PITCHED',
+    status: 'AWARD',
     featured: true,
     categories: ['ai', 'full-stack'],
-    metric: { value: '35k', label: 'car configurations, so advice matches your exact engine' },
+    metric: { value: '2nd', label: 'place at UC Startup Weekend 2026' },
     problem:
-      'Drivers walk into a shop not knowing what is wrong or what a fair price is. Good mobile mechanics have no easy way to find them. I built the MVP for UC Startup Weekend and pitched it on 2026-11-15.',
+      'Drivers walk into a shop not knowing what is wrong or what a fair price is. Good mobile mechanics have no easy way to find them. Our team took the idea to UC Startup Weekend; I built the working MVP over the weekend, and we pitched it on 2026-11-15 and won 2nd place.',
     built: [
       'Drivers pick their exact car and describe the problem however is easiest: talking, typing, a photo or a dashboard code — a Next.js 16 PWA over 35k EPA vehicle configurations.',
       'A few quick tap-to-answer questions turn that into a clear report: likely causes, how hard a DIY fix is, the right parts and videos — at most five AI questions, with an early stop for safety.',
@@ -83,12 +83,17 @@ export const projects: Project[] = [
       'Safety over engagement: the chat cuts itself short the moment an answer sounds dangerous and offers "show me my options now" instead of another question.',
     result: 'A few taps turn “it’s making a weird noise” into a clear report and fair quotes side by side.',
     outcome: [
-      'Working end-to-end demo for the pitch: driver, mechanic and admin flows, tested in Chrome from start to finish.',
+      '2nd place at UC Startup Weekend 2026, pitched with a working end-to-end demo: driver, mechanic and admin flows, tested in Chrome from start to finish.',
       'Rebuilt after the pitch for thumbs: pinned one-tap navigation, a case file that is always in reach and a road-sign visual identity.',
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'SQLite', 'Drizzle', 'Zod', 'PWA'],
     links: [],
-    images: [],
+    images: [
+      '/screenshots/mechmyday/3d-exploded.webp',
+      '/screenshots/mechmyday/parts.webp',
+      '/screenshots/mechmyday/3d-coil.webp',
+      '/screenshots/mechmyday/3d-engine.webp',
+    ],
   },
   {
     slug: 'hunter',
@@ -121,12 +126,18 @@ export const projects: Project[] = [
       'Keeping the engine pure: every XP change is a function of the vault, so undo, replays and edits made by hand in Obsidian all agree with what the app shows.',
     result: 'I use it every day to plan and track my work.',
     outcome: [
-      '1,200+ tests across engine, server and web, plus Playwright end-to-end runs with an axe WCAG check on every screen.',
       'Plans my day every morning and talks me through it, without me typing a thing.',
+      '1,200+ tests across engine, server and web, plus Playwright end-to-end runs with an axe WCAG check on every screen.',
     ],
     stack: ['TypeScript', 'React', 'Hono', 'SQLite', 'Python', 'faster-whisper', 'Piper', 'Home Assistant', 'Tailscale'],
     links: [],
-    images: [],
+    images: [
+      '/screenshots/hunter/1-today-desktop.webp',
+      '/screenshots/hunter/2-levelup.webp',
+      '/screenshots/hunter/3-hero-desktop.webp',
+      '/screenshots/hunter/5-shop-desktop.webp',
+      '/screenshots/hunter/rank-s.webp',
+    ],
   },
   {
     slug: 'invoice-manager',
@@ -157,6 +168,43 @@ export const projects: Project[] = [
     stack: ['Next.js', 'TypeScript', 'Postgres', 'Drizzle', 'Zod', 'Vitest', 'Vercel'],
     links: [],
     images: [],
+  },
+  {
+    slug: 'panda',
+    name: 'Panda',
+    tagline: 'Say “Panda, start a task” and a coding agent opens in its own git worktree.',
+    plain:
+      'A voice assistant on my laptop: I say what I want built, and it starts the work on its own, but it always asks me before doing anything risky.',
+    audience: 'me',
+    period: 'Dec 2026 — now',
+    status: 'BUILDING',
+    categories: ['ai', 'systems'],
+    metric: { value: '3', label: 'trust levels: risky steps always need a tap, never just a voice' },
+    problem:
+      'Voice assistants can either do nothing useful or far too much. I wanted a laptop-wide chief of staff that can start real engineering work, where every risky step still needs a human.',
+    built: [
+      'I say what I need; it answers “on it”, writes the request down and starts the work where I can watch it — reuses Hunter’s local voice, opens an AI coding session in a fresh git worktree.',
+      'It tells me out loud when the plan is ready for my OK, and again when the job is done, with a summary.',
+      'Anything risky waits for me: talking and reading are free, work in its own sandbox is automatic, and publishing, sending, deleting or installing needs a tap on screen or phone.',
+    ],
+    pipeline: [
+      { label: 'wake word', detail: 'local speech-to-text', short: 'hears the ask' },
+      { label: 'task brief', detail: 'written to the vault', short: 'writes it down' },
+      { label: 'worktree', detail: 'isolated branch per task', short: 'sets up a sandbox' },
+      { label: 'agent session', detail: 'visible, normal prompts', short: 'does the work' },
+      { label: 'spoken report', detail: 'plan ready / done', short: 'reports back' },
+    ],
+    hardPart:
+      'Voice can’t be authenticated (a TV can say “Panda”), so the voice path never gets a shell. It can only write a brief; everything after that happens where I can see it.',
+    result: 'It works today: I can start a coding task with my voice.',
+    outcome: [
+      'Phase 1 (task launcher) is built and running. A rebuilt voice with a better phonemizer is in testing.',
+    ],
+    stack: ['TypeScript', 'Python', 'faster-whisper', 'Piper', 'git worktrees', 'systemd'],
+    links: [],
+    images: [
+      '/screenshots/panda/panda.png',
+    ],
   },
   {
     slug: 'blockinator',
@@ -193,6 +241,36 @@ export const projects: Project[] = [
     images: [],
   },
   {
+    slug: 'whereditgo',
+    name: 'whereditgo',
+    tagline: 'A personal finance tracker that answers one question: where did my money go?',
+    plain:
+      'A private money tracker that pulls in my bank accounts and shows, simply, where my money went each month.',
+    audience: 'me',
+    period: 'Dec 2026',
+    status: 'LIVE',
+    categories: ['full-stack'],
+    problem:
+      'My money is spread across checking, credit cards and shared expenses, and no app showed it the way I think about it.',
+    built: [
+      'Next.js App Router, TypeScript, Tailwind v4 and Drizzle on Postgres, with bank sync through Plaid.',
+      'Magic-link sign-in that only one email address can use.',
+      'Row-level security is on for every table with no policies, so the database’s public API can read nothing. Only the server talks to Postgres.',
+      'Every deploy runs migrations and a safe re-runnable seed, so the database sets itself up.',
+    ],
+    pipeline: [
+      { label: 'banks', detail: 'Plaid sync', short: 'bank data' },
+      { label: 'server', detail: 'Next.js actions', short: 'sorted' },
+      { label: 'Postgres', detail: 'RLS locked down', short: 'locked down' },
+      { label: 'dashboard', detail: 'by account + category', short: 'clear picture' },
+    ],
+    result: 'Live, and it is where I check my spending now.',
+    outcome: ['I open it instead of five banking apps when I want to know where my month went.'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind', 'Drizzle', 'Postgres', 'Supabase Auth', 'Plaid'],
+    links: [],
+    images: [],
+  },
+  {
     slug: 'truflo',
     name: 'TruFlo',
     tagline: 'A startup focus app where quitting a task burns your XP. I led a team of five.',
@@ -202,6 +280,7 @@ export const projects: Project[] = [
     period: '2025',
     status: 'LIVE',
     categories: ['full-stack'],
+    metric: { value: '5', label: 'people on the startup team I led' },
     problem:
       'Productivity apps reward starting, not finishing. We wanted a focus tool where follow-through is the thing that pays.',
     built: [
@@ -255,71 +334,6 @@ export const projects: Project[] = [
       { label: 'VIEW REPO', href: 'https://github.com/Sourish11/bindery' },
     ],
     images: ['/screenshots/bindery/p1.png', '/screenshots/bindery/P2.png', '/screenshots/bindery/p3.png'],
-  },
-  {
-    slug: 'whereditgo',
-    name: 'whereditgo',
-    tagline: 'A personal finance tracker that answers one question: where did my money go?',
-    plain:
-      'A private money tracker that pulls in my bank accounts and shows, simply, where my money went each month.',
-    audience: 'me',
-    period: 'Dec 2026',
-    status: 'LIVE',
-    categories: ['full-stack'],
-    problem:
-      'My money is spread across checking, credit cards and shared expenses, and no app showed it the way I think about it.',
-    built: [
-      'Next.js App Router, TypeScript, Tailwind v4 and Drizzle on Postgres, with bank sync through Plaid.',
-      'Magic-link sign-in that only one email address can use.',
-      'Row-level security is on for every table with no policies, so the database’s public API can read nothing. Only the server talks to Postgres.',
-      'Every deploy runs migrations and a safe re-runnable seed, so the database sets itself up.',
-    ],
-    pipeline: [
-      { label: 'banks', detail: 'Plaid sync', short: 'bank data' },
-      { label: 'server', detail: 'Next.js actions', short: 'sorted' },
-      { label: 'Postgres', detail: 'RLS locked down', short: 'locked down' },
-      { label: 'dashboard', detail: 'by account + category', short: 'clear picture' },
-    ],
-    result: 'Live, and it is where I check my spending now.',
-    outcome: ['I open it instead of five banking apps when I want to know where my month went.'],
-    stack: ['Next.js', 'TypeScript', 'Tailwind', 'Drizzle', 'Postgres', 'Supabase Auth', 'Plaid'],
-    links: [],
-    images: [],
-  },
-  {
-    slug: 'panda',
-    name: 'Panda',
-    tagline: 'Say “Panda, start a task” and a coding agent opens in its own git worktree.',
-    plain:
-      'A voice assistant on my laptop: I say what I want built, and it starts the work on its own, but it always asks me before doing anything risky.',
-    audience: 'me',
-    period: 'Dec 2026 — now',
-    status: 'BUILDING',
-    categories: ['ai', 'systems'],
-    metric: { value: '3', label: 'trust levels: risky steps always need a tap, never just a voice' },
-    problem:
-      'Voice assistants can either do nothing useful or far too much. I wanted a laptop-wide chief of staff that can start real engineering work, where every risky step still needs a human.',
-    built: [
-      'I say what I need; it answers “on it”, writes the request down and starts the work where I can watch it — reuses Hunter’s local voice, opens an AI coding session in a fresh git worktree.',
-      'It tells me out loud when the plan is ready for my OK, and again when the job is done, with a summary.',
-      'Anything risky waits for me: talking and reading are free, work in its own sandbox is automatic, and publishing, sending, deleting or installing needs a tap on screen or phone.',
-    ],
-    pipeline: [
-      { label: 'wake word', detail: 'local speech-to-text', short: 'hears the ask' },
-      { label: 'task brief', detail: 'written to the vault', short: 'writes it down' },
-      { label: 'worktree', detail: 'isolated branch per task', short: 'sets up a sandbox' },
-      { label: 'agent session', detail: 'visible, normal prompts', short: 'does the work' },
-      { label: 'spoken report', detail: 'plan ready / done', short: 'reports back' },
-    ],
-    hardPart:
-      'Voice can’t be authenticated (a TV can say “Panda”), so the voice path never gets a shell. It can only write a brief; everything after that happens where I can see it.',
-    result: 'It works today: I can start a coding task with my voice.',
-    outcome: [
-      'Phase 1 (task launcher) is built and running. A rebuilt voice with a better phonemizer is in testing.',
-    ],
-    stack: ['TypeScript', 'Python', 'faster-whisper', 'Piper', 'git worktrees', 'systemd'],
-    links: [],
-    images: [],
   },
   {
     slug: 'dayplan',

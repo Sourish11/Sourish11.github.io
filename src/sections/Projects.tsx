@@ -12,44 +12,53 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 type Filter = 'all' | Category;
 const FILTER_HINT: Record<Filter, string> = {
   all: 'Everything, best first.',
-  ai: 'Projects with an AI model doing real work inside.',
-  'full-stack': 'Things you use in a web browser.',
-  systems: 'Tools that run my laptop and my day behind the scenes.',
-  mobile: 'Apps for iPhone and Android.',
+  ai: 'Projects with an AI model doing real work inside, best first.',
+  'full-stack': 'Things you use in a web browser, best first.',
+  systems: 'Tools that run my laptop and my day behind the scenes, best first.',
+  mobile: 'Apps for iPhone and Android, best first.',
 };
 const FILTERS: Filter[] = ['all', 'ai', 'full-stack', 'systems', 'mobile'];
 
-function Visual({ p, big }: { p: Project; big?: boolean }) {
+function Result({ p }: { p: Project }) {
+  return (
+    <p className="border-t border-term-border pt-3 text-sm text-term-primary">
+      <span className="text-term-secondary">result: </span>
+      {p.result}
+    </p>
+  );
+}
+
+/** Featured-card visual: the project's best picture if it has one, else its step diagram. */
+function Visual({ p }: { p: Project }) {
   if (p.images.length > 0) {
     return (
-      <div className="relative aspect-video w-full overflow-hidden border border-term-border bg-term-bg">
-        <img
-          src={p.images[0]}
-          alt=""
-          loading="lazy"
-          className="h-full w-full object-cover object-top opacity-80 transition duration-300 group-hover:scale-[1.03] group-hover:opacity-100"
-        />
-        {p.images.length > 1 && (
-          <span className="absolute bottom-2 right-2 border border-term-border bg-term-bg/90 px-1.5 text-xs text-term-muted">
-            +{p.images.length - 1} shots
-          </span>
-        )}
+      <div className="flex w-full flex-col gap-3 border border-term-border bg-term-bg p-3">
+        <div className="relative aspect-video w-full overflow-hidden bg-black">
+          <img
+            src={p.images[0]}
+            alt={`${p.name} screenshot`}
+            loading="lazy"
+            className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+          />
+          {p.images.length > 1 && (
+            <span className="absolute bottom-2 right-2 border border-term-border bg-term-bg/90 px-1.5 text-xs text-term-primary">
+              +{p.images.length - 1} more pictures
+            </span>
+          )}
+        </div>
+        <Result p={p} />
       </div>
     );
   }
   return (
-    <Pipeline
-      steps={p.pipeline}
-      variant={big ? 'feature' : 'compact'}
-      footer={
-        big ? (
-          <p className="border-t border-term-border pt-4 text-sm text-term-primary">
-            <span className="text-term-secondary">result: </span>
-            {p.result}
-          </p>
-        ) : undefined
-      }
-    />
+    <>
+      <div className="hidden w-full sm:flex">
+        <Pipeline steps={p.pipeline} variant="feature" footer={<Result p={p} />} />
+      </div>
+      <div className="w-full border border-term-border p-3 sm:hidden">
+        <Result p={p} />
+      </div>
+    </>
   );
 }
 
@@ -65,8 +74,8 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
       }`}
     >
       {big && (
-        <div className="min-w-0 p-3 md:flex md:w-1/2 md:p-4">
-          <Visual p={p} big />
+        <div className="min-w-0 p-3 max-md:order-2 max-md:pt-0 md:flex md:w-1/2 md:p-4">
+          <Visual p={p} />
         </div>
       )}
       <div className={`flex min-w-0 flex-1 flex-col p-4 ${big ? 'pt-1 md:p-6 md:pl-2' : 'sm:p-5'}`}>
@@ -87,6 +96,13 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
         <p className="mt-3 text-sm text-term-muted">
           <span className="text-term-secondary">for:</span> {p.audience}
         </p>
+        {!big && p.images.length > 0 && (
+          <div className="mt-4 flex gap-2" aria-hidden="true">
+            {p.images.slice(0, 3).map((src) => (
+              <img key={src} src={src} alt="" loading="lazy" className="aspect-video w-1/3 border border-term-border object-cover object-top opacity-85 group-hover:opacity-100" />
+            ))}
+          </div>
+        )}
         <span className="mt-auto pt-4 text-sm text-term-primary">
           <span className="card-cta inline-block border-b border-transparent group-hover:border-term-primary">
             &gt; open case file
@@ -166,6 +182,11 @@ export function Projects() {
         </div>
       )}
 
+      {filter === 'all' && <Achievements />}
+
+      {filter === 'all' && (
+        <h3 className="mb-6 mt-16 text-2xl font-bold uppercase tracking-wide text-term-primary">more projects</h3>
+      )}
       <motion.div layout={!reduced} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {rest.map((p) => (
@@ -204,7 +225,6 @@ export function Projects() {
         </div>
       )}
 
-      <Achievements />
     </section>
   );
 }

@@ -10,10 +10,11 @@ import { Experience } from './sections/Experience';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
 import { Contact } from './sections/Contact';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Shell } from './components/Shell';
 import { MatrixRain } from './components/MatrixRain';
 import { Tour } from './components/Tour';
+import { UnlockToast, unlock } from './components/Unlocks';
 import { Toast } from './components/Toast';
 import { CaseFile } from './components/CaseFile';
 import { useCaseRoute } from './hooks/useHashRoute';
@@ -24,6 +25,12 @@ export default function App() {
   useScrollMotion();
   const { slug, open, close } = useCaseRoute();
   const project = slug ? findProject(slug) : undefined;
+  const seen = useRef(new Set<string>());
+  useEffect(() => {
+    if (!project) return;
+    seen.current.add(project.slug);
+    if (seen.current.size >= 5) unlock('deep-diver');
+  }, [project]);
   const [missing, setMissing] = useState<string | null>(null);
   useEffect(() => {
     if (!slug || project) return;
@@ -64,6 +71,7 @@ export default function App() {
       <Shell />
       <MatrixRain />
       <Tour />
+      <UnlockToast />
       <CaseFile project={project} onClose={close} onNavigate={open} />
       <Toast message={`no such case file: ${missing ?? ''}. try the projects list.`} show={Boolean(missing)} />
     </>

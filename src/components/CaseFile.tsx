@@ -184,6 +184,7 @@ export function CaseFile({ project, onClose, onNavigate }: CaseFileProps) {
 
               <section className="mb-10">
                 <Heading n="03">how it flows</Heading>
+                <p className="-mt-1 mb-4 text-sm text-term-muted">What happens, step by step, from start to finish.</p>
                 <Pipeline steps={project.pipeline} />
               </section>
 

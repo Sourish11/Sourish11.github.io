@@ -6,6 +6,7 @@ import { skillGroups } from '../data/skills';
 import { profile } from '../data/profile';
 import { openCase } from '../hooks/useHashRoute';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { UNLOCKS, unlock } from './Unlocks';
 
 type Line = { id: number; kind: 'in' | 'out' | 'err'; body: ReactNode };
 
@@ -13,6 +14,7 @@ const SECTIONS = ['about', 'experience', 'skills', 'projects', 'achievements', '
 
 const COMMANDS: Record<string, string> = {
   help: 'list commands',
+  achievements: 'badges you have found so far',
   ls: 'list projects',
   open: 'open <project>: open a case file',
   cd: 'cd <section>: jump to a section',
@@ -122,6 +124,7 @@ export function Shell() {
     if (open) {
       restoreRef.current = document.activeElement as HTMLElement | null;
       if (lines.length === 0) greet();
+      unlock('shell-found');
       const t = window.setTimeout(() => inputRef.current?.focus(), 30);
       return () => window.clearTimeout(t);
     }
@@ -272,6 +275,20 @@ export function Shell() {
         window.open(profile.links.github, '_blank', 'noopener');
         print('out', 'opening github in a new tab…');
         break;
+      case 'achievements': {
+        const got = (() => { try { return JSON.parse(localStorage.getItem('unlocked-v1') ?? '[]') as string[]; } catch { return []; } })();
+        print(
+          'out',
+          <ul>
+            {Object.entries(UNLOCKS).map(([k, u]) => (
+              <li key={k} className={got.includes(k) ? 'text-term-secondary' : 'text-term-muted'}>
+                {got.includes(k) ? '★ ' + u.title + ' — ' + u.hint : '☆ ??? (keep exploring)'}
+              </li>
+            ))}
+          </ul>,
+        );
+        break;
+      }
       case 'tour':
         setOpen(false);
         window.setTimeout(() => window.dispatchEvent(new Event('open-tour')), 150);
@@ -285,6 +302,7 @@ export function Shell() {
         break;
       case 'sudo':
         if (/hire/i.test(arg)) {
+          unlock('recruiter');
           print(
             'out',
             <>
@@ -316,6 +334,7 @@ export function Shell() {
           break;
         }
         print('out', 'wake up, neo…');
+        unlock('neo');
         setOpen(false);
         window.setTimeout(() => window.dispatchEvent(new Event('matrix')), 200);
         break;
