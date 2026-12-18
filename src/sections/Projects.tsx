@@ -8,6 +8,7 @@ import { Achievements } from './Achievements';
 import { CATEGORY_LABELS, projects, type Category, type Project } from '../data/projects';
 import { openCase } from '../hooks/useHashRoute';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { altFor } from '../data/imageAlts';
 
 type Filter = 'all' | Category;
 const FILTER_HINT: Record<Filter, string> = {
@@ -33,12 +34,13 @@ function Visual({ p }: { p: Project }) {
   if (p.images.length > 0) {
     return (
       <div className="flex w-full flex-col gap-3 border border-term-border bg-term-bg p-3">
-        <div className="relative aspect-video w-full overflow-hidden bg-black">
+        <div className="relative aspect-video w-full overflow-hidden bg-black max-sm:hidden">
           <img
             src={p.images[0]}
-            alt={`${p.name} screenshot`}
+            alt={altFor(p.images[0], `${p.name} picture`)}
             loading="lazy"
-            className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+            decoding="async"
+            className={`h-full w-full transition duration-300 group-hover:scale-[1.03] ${p.images[0].endsWith('.png') ? 'object-contain [image-rendering:pixelated]' : 'object-cover object-top'}`}
           />
           {p.images.length > 1 && (
             <span className="absolute bottom-2 right-2 border border-term-border bg-term-bg/90 px-1.5 text-xs text-term-primary">
@@ -97,9 +99,9 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
           <span className="text-term-secondary">for:</span> {p.audience}
         </p>
         {!big && p.images.length > 0 && (
-          <div className="mt-4 flex gap-2" aria-hidden="true">
+          <div className="mt-4 flex gap-2 max-sm:hidden" aria-hidden="true">
             {p.images.slice(0, 3).map((src) => (
-              <img key={src} src={src} alt="" loading="lazy" className="aspect-video w-1/3 border border-term-border object-cover object-top opacity-85 group-hover:opacity-100" />
+              <img key={src} src={src} alt="" loading="lazy" decoding="async" className={`aspect-video w-1/3 border border-term-border opacity-85 group-hover:opacity-100 ${src.endsWith('.png') ? 'object-contain [image-rendering:pixelated]' : 'object-cover object-top'}`} />
             ))}
           </div>
         )}

@@ -139,3 +139,7 @@
 .unlock-pop { animation: unlock-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
 @keyframes unlock-pop { from { opacity: 0; transform: translateY(-12px) scale(0.9); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .unlock-pop { animation: none; } }
+.snap-viewport { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.snap-track { animation: snap-drift 70s linear infinite; }
+.snap-viewport:hover .snap-track, .snap-viewport:focus-within .snap-track { animation-play-state: paused; }
+@keyframes snap-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }

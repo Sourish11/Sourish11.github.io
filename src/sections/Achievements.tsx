@@ -15,9 +15,11 @@ export function Achievements() {
             {achievements.map((a, i) => (
               <ScrollReveal as="li" key={a.slug} delay={i * 0.08}>
                 <div className="flex flex-col gap-4 md:flex-row">
-                  <div className="md:w-2/5">
-                    <ImageCarousel images={a.images} label={a.slug} />
-                  </div>
+                  {a.images.length > 0 && (
+                    <div className="md:w-2/5">
+                      <ImageCarousel images={a.images} label={a.title} />
+                    </div>
+                  )}
                   <div className="md:flex-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                       <h4 className="font-bold uppercase text-term-primary">{a.title}</h4>
@@ -34,11 +36,6 @@ export function Achievements() {
                         &gt; read the {a.caseSlug} case file →
                       </button>
                     )}
-                    <div className="mt-3 flex flex-wrap gap-2 text-xs text-term-secondary">
-                      {a.tags.map((t) => (
-                        <span key={t}>[{t}]</span>
-                      ))}
-                    </div>
                   </div>
                 </div>
               </ScrollReveal>

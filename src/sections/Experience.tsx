@@ -106,7 +106,7 @@ function Entry({ e, i }: { e: ExperienceEntry; i: number }) {
               {e.story.chart && <Chart chart={e.story.chart} />}
               {e.story.photo && (
                 <figure className="mt-5">
-                  <img src={e.story.photo.src} alt={e.story.photo.alt} loading="lazy" className="w-full border border-term-border" />
+                  <img src={e.story.photo.src} alt={e.story.photo.alt} loading="lazy" decoding="async" className="max-h-[22rem] w-full border border-term-border object-cover object-[50%_60%]" />
                   <figcaption className="mt-1 text-xs text-term-muted"># {e.story.photo.alt}</figcaption>
                 </figure>
               )}

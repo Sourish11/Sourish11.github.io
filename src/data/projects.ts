@@ -89,10 +89,9 @@ export const projects: Project[] = [
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'SQLite', 'Drizzle', 'Zod', 'PWA'],
     links: [],
     images: [
-      '/screenshots/mechmyday/3d-exploded.webp',
       '/screenshots/mechmyday/parts.webp',
       '/screenshots/mechmyday/3d-coil.webp',
-      '/screenshots/mechmyday/3d-engine.webp',
+      '/screenshots/mechmyday/3d-exploded.webp',
     ],
   },
   {
@@ -132,8 +131,9 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'React', 'Hono', 'SQLite', 'Python', 'faster-whisper', 'Piper', 'Home Assistant', 'Tailscale'],
     links: [],
     images: [
-      '/screenshots/hunter/1-today-desktop.webp',
+      '/screenshots/hunter/plan.webp',
       '/screenshots/hunter/2-levelup.webp',
+      '/screenshots/hunter/today.webp',
       '/screenshots/hunter/3-hero-desktop.webp',
       '/screenshots/hunter/5-shop-desktop.webp',
       '/screenshots/hunter/rank-s.webp',
@@ -299,10 +299,10 @@ export const projects: Project[] = [
     stack: ['React', 'Firebase', 'Zustand', 'Vercel'],
     links: [{ label: 'LIVE DEMO', href: 'https://trufloapp.com' }],
     images: [
-      '/screenshots/truflo/P1.png',
-      '/screenshots/truflo/P2.png',
-      '/screenshots/truflo/P3.png',
-      '/screenshots/truflo/P4.png',
+      '/screenshots/truflo/P1.webp',
+      '/screenshots/truflo/P2.webp',
+      '/screenshots/truflo/P3.webp',
+      '/screenshots/truflo/P4.webp',
     ],
   },
   {
@@ -333,7 +333,7 @@ export const projects: Project[] = [
       { label: 'LIVE DEMO', href: 'https://bindery-beta.vercel.app' },
       { label: 'VIEW REPO', href: 'https://github.com/Sourish11/bindery' },
     ],
-    images: ['/screenshots/bindery/p1.png', '/screenshots/bindery/P2.png', '/screenshots/bindery/p3.png'],
+    images: ['/screenshots/bindery/p1.webp', '/screenshots/bindery/P2.webp', '/screenshots/bindery/p3.webp'],
   },
   {
     slug: 'dayplan',
@@ -390,7 +390,7 @@ export const projects: Project[] = [
     outcome: ['Open source on GitHub.'],
     stack: ['React', 'TypeScript', 'Vite', 'Ollama', 'Chrome MV3'],
     links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/coop-tracker' }],
-    images: ['/screenshots/coop-tracker/image.png', '/screenshots/coop-tracker/p2.png'],
+    images: ['/screenshots/coop-tracker/image.webp', '/screenshots/coop-tracker/p2.webp'],
   },
   {
     slug: 'focusforce',

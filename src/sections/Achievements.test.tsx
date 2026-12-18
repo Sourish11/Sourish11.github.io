@@ -9,5 +9,4 @@ test('renders each achievement with its title, event and date', () => {
     expect(screen.getByText(a.event)).toBeInTheDocument();
     expect(screen.getByText(a.date)).toBeInTheDocument();
   }
-  expect(screen.getByText(/\[Blender\]/)).toBeInTheDocument();
 });

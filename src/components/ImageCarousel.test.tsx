@@ -21,7 +21,7 @@ test('next/previous buttons cycle with wraparound', () => {
   expect(screen.getByText('01/03')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: /next image/i }));
   expect(screen.getByText('02/03')).toBeInTheDocument();
-  expect(screen.getByAltText('demo screenshot 2')).toBeInTheDocument();
+  expect(screen.getByAltText('demo picture 2')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: /previous image/i }));
   expect(screen.getByText('01/03')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: /previous image/i }));
@@ -64,6 +64,6 @@ test('autoplay advances after the interval and pauses on hover', () => {
 
 test('falls back to the placeholder when an image fails to load', () => {
   render(<ImageCarousel images={imgs} label="demo" />);
-  fireEvent.error(screen.getByAltText('demo screenshot 1'));
+  fireEvent.error(screen.getByAltText('demo picture 1'));
   expect(screen.getByText(/no image yet/i)).toBeInTheDocument();
 });

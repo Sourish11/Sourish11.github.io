@@ -17,13 +17,9 @@ export const achievements: Achievement[] = [
     event: 'Startup Weekend, University of Cincinnati',
     date: 'Nov 2026',
     description:
-      'Our team pitched MechMyDay: describe a car problem in plain words and get a clear report, a do-it-yourself 3D repair guide, or fair quotes from nearby mechanics. I built the working app over the weekend so the pitch came with a real, working product, and we took 2nd place.',
-    tags: ['Startup', 'Next.js', 'AI', '3D'],
-    images: [
-      '/screenshots/mechmyday/3d-exploded.webp',
-      '/screenshots/mechmyday/parts.webp',
-      '/screenshots/mechmyday/3d-coil.webp',
-    ],
+      'Our team pitched MechMyDay with a real, working app I built over the weekend, and took 2nd place.',
+    tags: [],
+    images: [],
     caseSlug: 'mechmyday',
   },
   {
@@ -32,16 +28,16 @@ export const achievements: Achievement[] = [
     event: 'Revolution UC',
     date: 'Apr 2026',
     description:
-      'Awarded 1st place among 50+ teams and 230+ participants. Engineered a Python/Blender pipeline to generate synthetic 3D training data for computer vision, achieving all stretch goals within 24 hours.',
+      'We taught a computer to recognize products using practice pictures a program made for us, and took 1st place out of 50+ teams and 230+ people. Under the hood: a Python + Blender pipeline that generates labelled 3D training images, with every stretch goal done in 24 hours.',
     tags: ['Python', 'Blender', 'Computer Vision'],
     images: [
-      '/achievements/kinetic-vision/P1.jpeg',
-      '/achievements/kinetic-vision/P2.jpeg',
-      '/achievements/kinetic-vision/P3.jpeg',
-      '/achievements/kinetic-vision/P4.jpeg',
-      '/achievements/kinetic-vision/P5.jpeg',
-      '/achievements/kinetic-vision/P6.jpeg',
-      '/achievements/kinetic-vision/P7.jpeg',
+      '/achievements/kinetic-vision/P1.webp',
+      '/achievements/kinetic-vision/P2.webp',
+      '/achievements/kinetic-vision/P3.webp',
+      '/achievements/kinetic-vision/P4.webp',
+      '/achievements/kinetic-vision/P5.webp',
+      '/achievements/kinetic-vision/P6.webp',
+      '/achievements/kinetic-vision/P7.webp',
     ],
   },
 ];

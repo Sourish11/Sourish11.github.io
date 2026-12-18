@@ -2,6 +2,7 @@ import type { KeyboardEvent } from 'react';
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import { altFor } from '../data/imageAlts';
 
 interface ImageCarouselProps {
   images: string[];
@@ -103,8 +104,10 @@ export function ImageCarousel({ images, label, intervalMs = 4000, className = ''
           ) : (
             <img
               src={images[index]}
-              alt={`${label} screenshot ${index + 1}`}
-              className="h-full w-full object-cover"
+              alt={altFor(images[index], `${label} picture ${index + 1}`)}
+              loading="lazy"
+              decoding="async"
+              className={`h-full w-full ${images[index].endsWith('.png') ? 'object-contain [image-rendering:pixelated]' : 'object-cover'}`}
               onError={() => setFailed((f) => ({ ...f, [index]: true }))}
             />
           )}

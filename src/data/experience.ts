@@ -79,7 +79,7 @@ export const experience: ExperienceEntry[] = [
     plain: "Built web apps that doctors and researchers at a major children's hospital use in their daily work.",
     story: {
       title: 'from my manager’s letter',
-      text: '“Able to take high-level requirements, ask the right questions, and produce the right output the first time almost every time.” — Brad Blackmore, Manager IS',
+      text: '“Able to take high-level requirements, ask the right questions, and produce the right output the first time almost every time.” — my manager at Cincinnati Children’s',
     },
   },
   {

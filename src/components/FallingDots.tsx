@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 interface FallingDotsProps {
@@ -12,6 +12,14 @@ interface FallingDotsProps {
  */
 export function FallingDots({ count = 44 }: FallingDotsProps) {
   const reduced = usePrefersReducedMotion();
+  // The dots belong to the hero: fade and pause them once it scrolls away.
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 1.1);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const dots = useMemo(
     () =>
@@ -30,7 +38,7 @@ export function FallingDots({ count = 44 }: FallingDotsProps) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      className={`pointer-events-none fixed inset-0 -z-10 overflow-hidden transition-opacity duration-500 ${pastHero ? 'anim-paused opacity-0' : ''}`}
       style={{ transform: 'translateY(var(--parallax-dots, 0px))', willChange: 'transform' }}
     >
       {dots.map((d, i) => (

@@ -5,7 +5,7 @@ import { projects } from '../data/projects';
 import { experience } from '../data/experience';
 import { openCase } from '../hooks/useHashRoute';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import avatar from '../assets/github-avatar.png';
+import avatar from '../assets/avatar.webp';
 import { unlock } from './Unlocks';
 
 interface Slide {

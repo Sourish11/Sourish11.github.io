@@ -2,7 +2,7 @@ import { Typewriter } from '../components/Typewriter';
 import { BracketButton } from '../components/BracketButton';
 import { CountUp } from '../components/CountUp';
 import { profile } from '../data/profile';
-import avatar from '../assets/github-avatar.png';
+import avatar from '../assets/avatar.webp';
 
 export function Hero() {
   return (

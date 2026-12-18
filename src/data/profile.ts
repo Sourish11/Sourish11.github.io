@@ -9,6 +9,7 @@ export const profile = {
     { label: 'studying', value: 'B.S. Computer Science, University of Cincinnati (co-op track)' },
     { label: 'worked with', value: "Cincinnati Children's, Learn21, two UC research labs" },
     { label: 'favorite kind of work', value: 'taking an idea from a sketch to something people rely on' },
+    { label: 'off the clock', value: 'I speak Tamil, English, French and some Japanese, and once placed 6th in India in a national French exam' },
   ],
   awards: [
     { label: '1st of 50+ teams · Revolution UC' },
@@ -20,7 +21,7 @@ export const profile = {
     { value: 61, suffix: '', label: 'code changes shipped to a school data platform in one 15-week term' },
     { value: 1200, suffix: '+', label: 'automatic checks keeping my biggest side project reliable' },
     { value: 4, suffix: '', label: 'roles in industry and university research' },
-    { value: 2, suffix: '', label: 'podium finishes: 1st at Revolution UC, 2nd at UC Startup Weekend' },
+    { value: 13, suffix: '', label: 'projects on this page, from weekend hacks to tools I use daily' },
   ],
   links: {
     github: 'https://github.com/Sourish11',

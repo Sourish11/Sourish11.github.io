@@ -27,9 +27,9 @@ export default function App() {
   const project = slug ? findProject(slug) : undefined;
   const seen = useRef(new Set<string>());
   useEffect(() => {
-    if (!project) return;
-    seen.current.add(project.slug);
-    if (seen.current.size >= 5) unlock('deep-diver');
+    // Count case files opened; announce the badge once the dialog closes so it is never hidden behind it.
+    if (project) seen.current.add(project.slug);
+    else if (seen.current.size >= 5) unlock('deep-diver');
   }, [project]);
   const [missing, setMissing] = useState<string | null>(null);
   useEffect(() => {
