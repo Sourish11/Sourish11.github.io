@@ -30,14 +30,6 @@ export const achievements: Achievement[] = [
     description:
       'We taught a computer to recognize products using practice pictures a program made for us, and took 1st place out of 50+ teams and 230+ people. Under the hood: a Python + Blender pipeline that generates labelled 3D training images, with every stretch goal done in 24 hours.',
     tags: ['Python', 'Blender', 'Computer Vision'],
-    images: [
-      '/achievements/kinetic-vision/P1.webp',
-      '/achievements/kinetic-vision/P2.webp',
-      '/achievements/kinetic-vision/P3.webp',
-      '/achievements/kinetic-vision/P4.webp',
-      '/achievements/kinetic-vision/P5.webp',
-      '/achievements/kinetic-vision/P6.webp',
-      '/achievements/kinetic-vision/P7.webp',
-    ],
+    images: [],
   },
 ];

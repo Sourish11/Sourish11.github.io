@@ -4,6 +4,7 @@ import type { Project } from '../data/projects';
 import { projects } from '../data/projects';
 import { Pipeline } from './Pipeline';
 import { ImageCarousel } from './ImageCarousel';
+import { LoopVideo } from './LoopVideo';
 import { BracketButton } from './BracketButton';
 import { StatusBadge } from './StatusBadge';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
@@ -157,6 +158,14 @@ export function CaseFile({ project, onClose, onNavigate }: CaseFileProps) {
                 )}
               </header>
 
+              {project.video && (
+                <figure className="mb-6">
+                  <div className="aspect-video w-full overflow-hidden border border-term-border">
+                    <LoopVideo video={project.video} />
+                  </div>
+                  <figcaption className="mt-2 text-sm text-term-muted"># {project.video.caption}</figcaption>
+                </figure>
+              )}
               {project.images.length > 0 && (
                 <div className="mb-10">
                   <ImageCarousel images={project.images} label={project.name} />

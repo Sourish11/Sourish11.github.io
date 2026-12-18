@@ -42,6 +42,8 @@ export interface Project {
   stack: string[];
   links: ProjectLink[];
   images: string[];
+  /** Optional short looping clip, shown before the pictures. */
+  video?: { mp4: string; webm: string; poster: string; caption: string };
 }
 
 export const CATEGORY_LABELS: Record<Category, string> = {
@@ -88,10 +90,15 @@ export const projects: Project[] = [
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'SQLite', 'Drizzle', 'Zod', 'PWA'],
     links: [],
+    video: {
+      mp4: '/screenshots/mechmyday/guide-3d.mp4',
+      webm: '/screenshots/mechmyday/guide-3d.webm',
+      poster: '/screenshots/mechmyday/guide-3d-poster.webp',
+      caption: 'The app’s 3D repair guide for my own car: replacing the ignition coil, step by step',
+    },
     images: [
-      '/screenshots/mechmyday/parts.webp',
-      '/screenshots/mechmyday/3d-coil.webp',
-      '/screenshots/mechmyday/3d-exploded.webp',
+      '/screenshots/mechmyday/app-3up.webp',
+      '/screenshots/mechmyday/app-2up.webp',
     ],
   },
   {
@@ -133,9 +140,7 @@ export const projects: Project[] = [
     images: [
       '/screenshots/hunter/plan.webp',
       '/screenshots/hunter/2-levelup.webp',
-      '/screenshots/hunter/today.webp',
       '/screenshots/hunter/3-hero-desktop.webp',
-      '/screenshots/hunter/5-shop-desktop.webp',
       '/screenshots/hunter/rank-s.webp',
     ],
   },
@@ -203,7 +208,7 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'Python', 'faster-whisper', 'Piper', 'git worktrees', 'systemd'],
     links: [],
     images: [
-      '/screenshots/panda/panda.png',
+      '/screenshots/panda/panda.webp',
     ],
   },
   {
@@ -333,7 +338,9 @@ export const projects: Project[] = [
       { label: 'LIVE DEMO', href: 'https://bindery-beta.vercel.app' },
       { label: 'VIEW REPO', href: 'https://github.com/Sourish11/bindery' },
     ],
-    images: ['/screenshots/bindery/p1.webp', '/screenshots/bindery/P2.webp', '/screenshots/bindery/p3.webp'],
+    images: [
+      '/screenshots/bindery/p1.webp',
+    ],
   },
   {
     slug: 'dayplan',
@@ -390,7 +397,9 @@ export const projects: Project[] = [
     outcome: ['Open source on GitHub.'],
     stack: ['React', 'TypeScript', 'Vite', 'Ollama', 'Chrome MV3'],
     links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/coop-tracker' }],
-    images: ['/screenshots/coop-tracker/image.webp', '/screenshots/coop-tracker/p2.webp'],
+    images: [
+      '/screenshots/coop-tracker/p2.webp',
+    ],
   },
   {
     slug: 'focusforce',

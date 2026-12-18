@@ -12,6 +12,7 @@ import { Projects } from './sections/Projects';
 import { Contact } from './sections/Contact';
 import { useEffect, useRef, useState } from 'react';
 import { Shell } from './components/Shell';
+import { Snapshots } from './components/Snapshots';
 import { MatrixRain } from './components/MatrixRain';
 import { Tour } from './components/Tour';
 import { UnlockToast, unlock } from './components/Unlocks';
@@ -60,6 +61,7 @@ export default function App() {
         <Hero />
         <About />
         <Projects />
+        <Snapshots />
         <Experience />
         <Skills />
         <Contact />

@@ -9,6 +9,7 @@ import { CATEGORY_LABELS, projects, type Category, type Project } from '../data/
 import { openCase } from '../hooks/useHashRoute';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { altFor } from '../data/imageAlts';
+import { LoopVideo } from '../components/LoopVideo';
 
 type Filter = 'all' | Category;
 const FILTER_HINT: Record<Filter, string> = {
@@ -31,6 +32,19 @@ function Result({ p }: { p: Project }) {
 
 /** Featured-card visual: the project's best picture if it has one, else its step diagram. */
 function Visual({ p }: { p: Project }) {
+  if (p.video) {
+    return (
+      <div className="flex w-full flex-col gap-3 border border-term-border bg-term-bg p-3">
+        <div className="relative aspect-video w-full overflow-hidden bg-black">
+          <LoopVideo video={p.video} />
+          <span className="absolute bottom-2 left-2 border border-term-border bg-term-bg/90 px-1.5 text-xs text-term-primary">
+            ▶ live 3D guide from the app
+          </span>
+        </div>
+        <Result p={p} />
+      </div>
+    );
+  }
   if (p.images.length > 0) {
     return (
       <div className="flex w-full flex-col gap-3 border border-term-border bg-term-bg p-3">
@@ -40,7 +54,7 @@ function Visual({ p }: { p: Project }) {
             alt={altFor(p.images[0], `${p.name} picture`)}
             loading="lazy"
             decoding="async"
-            className={`h-full w-full transition duration-300 group-hover:scale-[1.03] ${p.images[0].endsWith('.png') ? 'object-contain [image-rendering:pixelated]' : 'object-cover object-top'}`}
+            className={`h-full w-full transition duration-300 group-hover:scale-[1.03] ${p.images[0].includes('/panda/') ? 'object-contain [image-rendering:pixelated]' : 'object-cover object-top'}`}
           />
           {p.images.length > 1 && (
             <span className="absolute bottom-2 right-2 border border-term-border bg-term-bg/90 px-1.5 text-xs text-term-primary">
@@ -76,7 +90,7 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
       }`}
     >
       {big && (
-        <div className="min-w-0 p-3 max-md:order-2 max-md:pt-0 md:flex md:w-1/2 md:p-4">
+        <div className="min-w-0 p-3 max-sm:hidden max-md:order-2 max-md:pt-0 md:flex md:w-1/2 md:p-4">
           <Visual p={p} />
         </div>
       )}
@@ -98,10 +112,16 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
         <p className="mt-3 text-sm text-term-muted">
           <span className="text-term-secondary">for:</span> {p.audience}
         </p>
+        {big && (
+          <p className="mt-3 text-sm text-term-primary sm:hidden">
+            <span className="text-term-secondary">result: </span>
+            {p.result}
+          </p>
+        )}
         {!big && p.images.length > 0 && (
           <div className="mt-4 flex gap-2 max-sm:hidden" aria-hidden="true">
             {p.images.slice(0, 3).map((src) => (
-              <img key={src} src={src} alt="" loading="lazy" decoding="async" className={`aspect-video w-1/3 border border-term-border opacity-85 group-hover:opacity-100 ${src.endsWith('.png') ? 'object-contain [image-rendering:pixelated]' : 'object-cover object-top'}`} />
+              <img key={src} src={src} alt="" loading="lazy" decoding="async" className={`aspect-video w-1/3 border border-term-border opacity-85 group-hover:opacity-100 ${src.includes('/panda/') ? 'object-contain [image-rendering:pixelated]' : 'object-cover object-top'}`} />
             ))}
           </div>
         )}

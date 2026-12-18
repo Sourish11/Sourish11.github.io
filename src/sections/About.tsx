@@ -2,7 +2,6 @@ import { TerminalWindow } from '../components/TerminalWindow';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { SectionHeader } from '../components/SectionHeader';
 import { profile } from '../data/profile';
-import { Snapshots } from '../components/Snapshots';
 
 export function About() {
   return (
@@ -26,7 +25,6 @@ export function About() {
           </dl>
         </TerminalWindow>
       </ScrollReveal>
-      <Snapshots />
     </section>
   );
 }

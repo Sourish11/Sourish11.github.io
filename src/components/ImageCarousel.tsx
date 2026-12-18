@@ -107,7 +107,7 @@ export function ImageCarousel({ images, label, intervalMs = 4000, className = ''
               alt={altFor(images[index], `${label} picture ${index + 1}`)}
               loading="lazy"
               decoding="async"
-              className={`h-full w-full ${images[index].endsWith('.png') ? 'object-contain [image-rendering:pixelated]' : 'object-cover'}`}
+              className={`h-full w-full ${images[index].includes('/panda/') ? 'object-contain [image-rendering:pixelated]' : 'object-cover'}`}
               onError={() => setFailed((f) => ({ ...f, [index]: true }))}
             />
           )}
