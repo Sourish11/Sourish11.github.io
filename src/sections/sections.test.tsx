@@ -16,8 +16,8 @@ test('Projects renders a card for every project that opens its case file', () =>
 
 test('Projects filters by category', async () => {
   render(<Projects />);
-  fireEvent.click(screen.getByRole('button', { name: /^mobile/i }));
-  expect(screen.getByRole('button', { name: /^mobile/i })).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.click(screen.getByRole('button', { name: /^phone apps/i }));
+  expect(screen.getByRole('button', { name: /^phone apps/i })).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByRole('button', { name: 'Open case file: blockinator' })).toBeInTheDocument();
   await waitFor(() =>
     expect(screen.queryByRole('button', { name: 'Open case file: bindery' })).not.toBeInTheDocument(),

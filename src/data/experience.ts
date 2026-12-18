@@ -56,9 +56,9 @@ export const experience: ExperienceEntry[] = [
     end: 'May 2026',
     status: 'OK',
     bullets: [
-      'Built, on my own, an end-to-end multi-camera pipeline that turns high-speed lizard video into 3D motion data for biomechanics research.',
-      'Combined AI point tracking (CoTracker), automated video sync and multi-view triangulation, with a fallback when one camera loses sight.',
-      'Moved the pipeline to the GPU, cutting processing time by 3–5x, and added checkpoints so long jobs resume without losing progress.',
+      'Gave biologists precise 3D movement data from slow-motion lizard video, built on my own end to end as a multi-camera computer vision pipeline.',
+      'Made multi-hour jobs 3–5x faster and crash-safe: moved processing to the GPU and added checkpoints so a run resumes where it stopped.',
+      'Kept results usable when a camera loses sight of the animal: AI point tracking (CoTracker), automated video sync and multi-view triangulation with a two-camera fallback.',
     ],
     stack: ['Python', 'PyTorch', 'CUDA', 'OpenCV'],
     plain: 'Built software that watches slow-motion video of lizards and measures exactly how they move in 3D, for a biology research team.',
@@ -70,8 +70,8 @@ export const experience: ExperienceEntry[] = [
     end: 'Dec 2025',
     status: 'OK',
     bullets: [
-      'Built and maintained 4 clinical and research web apps in React, TypeScript and .NET/C#, across 250+ commits and 45+ multi-file PRs.',
-      'Built a shared MUI theme system used across every project, and TypeScript validation that cut bad requests from doctor-facing forms.',
+      'Built and maintained 4 web apps that doctors and researchers rely on, in React, TypeScript and .NET/C# (250+ commits, 45+ multi-file PRs).',
+      'Made doctor-facing forms catch mistakes before they are sent, and built the shared theme every one of the team’s apps uses.',
     ],
     stack: ['React', 'TypeScript', '.NET', 'MUI', 'Azure DevOps'],
     plain: "Built web apps that doctors and researchers at a major children's hospital use in their daily work.",

@@ -42,7 +42,7 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
         big ? 'md:flex-row' : ''
       }`}
     >
-      <div className={`min-w-0 p-3 ${big ? 'md:w-1/2 md:p-4' : ''}`}>
+      <div className={`min-w-0 p-3 ${big ? 'md:w-1/2 md:p-4' : 'max-sm:hidden'}`}>
         <Visual p={p} big={big} />
       </div>
       <div className={`flex min-w-0 flex-1 flex-col p-4 pt-1 ${big ? 'md:p-6 md:pl-2' : ''}`}>
@@ -56,15 +56,13 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
         <p className={`mt-2 text-term-primary ${big ? 'md:text-lg' : ''}`}>{p.plain}</p>
         {p.metric && (
           <p className="mt-3 flex items-baseline gap-2">
-            <span className="text-glow text-xl font-bold text-term-secondary">{p.metric.value}</span>
+            <span className="text-glow text-xl font-bold text-term-primary">{p.metric.value}</span>
             <span className="text-xs text-term-muted">{p.metric.label}</span>
           </p>
         )}
-        <div className="mt-3 flex flex-wrap gap-x-2 gap-y-1 text-xs text-term-muted">
-          {p.stack.slice(0, 3).map((t) => (
-            <span key={t}>[{t}]</span>
-          ))}
-        </div>
+        <p className="mt-3 text-sm text-term-muted">
+          <span className="text-term-secondary">for:</span> {p.audience}
+        </p>
         <span className="mt-auto pt-4 text-sm text-term-primary">
           <span className="card-cta inline-block border-b border-transparent group-hover:border-term-primary">
             &gt; open case file

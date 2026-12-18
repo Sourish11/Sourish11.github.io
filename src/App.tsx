@@ -43,7 +43,7 @@ export default function App() {
       >
         skip to content
       </a>
-      <ParticleNetwork count={170} />
+      <ParticleNetwork count={120} />
       <FallingDots count={180} />
       <NoiseOverlay />
       <CRTOverlay />
@@ -53,8 +53,8 @@ export default function App() {
         <Hero />
         <About />
         <Projects />
-        <Experience />
         <Achievements />
+        <Experience />
         <Skills />
         <Contact />
       </main>

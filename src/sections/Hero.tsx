@@ -17,8 +17,10 @@ export function Hero() {
     >
       <div className="flex flex-col items-center gap-10 md:flex-row md:justify-between md:gap-12">
         <div className="order-2 flex w-full flex-col gap-5 md:order-1 md:flex-1">
-          <h1 className="text-glow text-4xl font-bold uppercase text-term-primary sm:text-5xl lg:text-6xl">
-            <Typewriter text={profile.name} onDone={() => setNameDone(true)} />
+          <h1 aria-label={profile.name} className="text-glow text-4xl font-bold uppercase text-term-primary sm:text-5xl lg:text-6xl">
+            <span aria-hidden="true">
+              <Typewriter text={profile.name} onDone={() => setNameDone(true)} />
+            </span>
             <span className="ml-1 inline-block animate-blink" aria-hidden="true">
               █
             </span>
@@ -30,9 +32,9 @@ export function Hero() {
             <span aria-hidden="true">★</span> 1st place of 50+ teams · Revolution UC 2026
           </a>
           <p className="max-w-xl text-xl leading-snug text-term-primary sm:text-2xl">{profile.intro}</p>
-          <p className="min-h-[1.5rem] text-sm text-term-muted sm:text-base">
+          <p aria-label={profile.taglines.join(', ')} className="min-h-[1.5rem] text-sm text-term-muted sm:text-base">
             <span className="text-term-muted">$ </span>
-            {nameDone && <Typewriter text={profile.taglines.join('  //  ')} speed={35} />}
+            <span aria-hidden="true">{nameDone && <Typewriter text={profile.taglines.join('  //  ')} speed={35} />}</span>
           </p>
           <p className="flex max-w-xl items-start gap-2 text-sm text-term-primary/80">
             <span aria-hidden="true" className="status-dot mt-[0.1rem] text-term-secondary">

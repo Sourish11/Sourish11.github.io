@@ -78,11 +78,11 @@ function Entry({ e, i }: { e: ExperienceEntry; i: number }) {
           >
             {open ? '[-] hide story' : `[+] ${e.story.title}`}
             {!open && e.story.chart && (
-              <span aria-hidden="true" className="ml-2 inline-flex h-3 items-end gap-[2px] align-middle">
+              <span aria-hidden="true" className="spark ml-2 inline-flex h-4 items-end gap-[3px] align-middle">
                 {e.story.chart.bars.map((b, k, all) => (
                   <span
                     key={b.label}
-                    className={k === all.length - 1 ? 'w-1 bg-term-primary' : 'w-1 bg-term-muted/60'}
+                    className={k === all.length - 1 ? 'w-1.5 bg-term-primary' : 'w-1.5 bg-term-muted/70'}
                     style={{ height: `${Math.max(12, (b.value / Math.max(...all.map((x) => x.value))) * 100)}%` }}
                   />
                 ))}

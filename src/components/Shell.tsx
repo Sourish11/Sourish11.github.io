@@ -62,6 +62,20 @@ export function Shell() {
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
+  // On phones the button tucks away while you scroll down (so it never covers text)
+  // and comes back as soon as you scroll up.
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setTucked(y > last && y > 200);
+      last = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const print = useCallback((kind: Line['kind'], body: ReactNode) => {
     setLines((l) => [...l, { id: nextId++, kind, body }]);
@@ -341,11 +355,12 @@ export function Shell() {
   return (
     <>
       <button
+        id="shell-fab"
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="shell"
-        className="shell-fab fixed bottom-4 left-4 z-[55] flex items-center gap-2 border border-term-primary bg-term-bg px-3 py-2 max-sm:bottom-3 max-sm:left-auto max-sm:right-3 text-sm text-term-primary glow-toast hover:bg-term-primary hover:text-term-bg focus-visible:bg-term-primary focus-visible:text-term-bg focus:outline-none"
+        className={`shell-fab fixed bottom-4 left-4 transition-transform duration-200 ${tucked && !open ? 'max-sm:translate-y-24' : ''} z-[55] flex items-center gap-2 border border-term-primary bg-term-bg px-3 py-2 max-sm:bottom-3 max-sm:left-auto max-sm:right-3 text-sm text-term-primary glow-toast hover:bg-term-primary hover:text-term-bg focus-visible:bg-term-primary focus-visible:text-term-bg focus:outline-none`}
       >
         <span aria-hidden="true">&gt;_</span>
         <span className="sr-only sm:not-sr-only">{open ? 'close shell' : 'open shell'}</span>

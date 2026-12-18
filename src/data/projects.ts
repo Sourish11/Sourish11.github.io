@@ -19,6 +19,8 @@ export interface Project {
   tagline: string;
   /** The same idea for someone who doesn't write software. No jargon. */
   plain: string;
+  /** Who it is for, in two or three words. */
+  audience: string;
   period: string;
   status: Status;
   categories: Category[];
@@ -39,10 +41,10 @@ export interface Project {
 }
 
 export const CATEGORY_LABELS: Record<Category, string> = {
-  ai: 'ai / ml',
-  'full-stack': 'full-stack',
-  systems: 'systems',
-  mobile: 'mobile',
+  ai: 'uses AI',
+  'full-stack': 'web apps',
+  systems: 'under the hood',
+  mobile: 'phone apps',
 };
 
 export const projects: Project[] = [
@@ -52,6 +54,7 @@ export const projects: Project[] = [
     tagline: 'A real-life RPG: my actual day turns into quests, XP and hunter ranks.',
     plain:
       'An app that turns my real to-do list into a video game: finishing work and daily habits earns points and levels, and it can plan my day and talk to me out loud.',
+    audience: 'me',
     period: 'Oct 2026 — now',
     status: 'BUILDING',
     categories: ['ai', 'full-stack', 'systems'],
@@ -88,11 +91,12 @@ export const projects: Project[] = [
     tagline: 'Your car breaks down. Your wallet shouldn’t. Startup MVP built for a weekend pitch.',
     plain:
       "When your car acts up, you describe it (even by voice), and the app explains what's probably wrong, shows you how to fix it yourself, or gets you fair quotes from nearby mechanics.",
+    audience: 'drivers and mechanics',
     period: 'Nov 2026',
     status: 'PITCHED',
     categories: ['ai', 'full-stack'],
     featured: true,
-    metric: { value: '35k', label: 'car configurations it knows, down to the engine' },
+    metric: { value: '35k', label: 'car configurations, so advice matches your exact engine' },
     problem:
       'Drivers walk into a shop not knowing what is wrong or what a fair price is. Good mobile mechanics have no easy way to find them. I built the MVP for UC Startup Weekend and pitched it on 2026-11-15.',
     built: [
@@ -124,6 +128,7 @@ export const projects: Project[] = [
     tagline: 'Say “Panda, start a task” and a coding agent opens in its own git worktree.',
     plain:
       'A voice assistant on my laptop: I say what I want built, and it starts the work on its own, but it always asks me before doing anything risky.',
+    audience: 'me',
     period: 'Dec 2026 — now',
     status: 'BUILDING',
     categories: ['ai', 'systems'],
@@ -158,6 +163,7 @@ export const projects: Project[] = [
     tagline: 'A personal finance tracker that answers one question: where did my money go?',
     plain:
       'A private money tracker that pulls in my bank accounts and shows, simply, where my money went each month.',
+    audience: 'me',
     period: 'Dec 2026',
     status: 'LIVE',
     categories: ['full-stack'],
@@ -186,6 +192,7 @@ export const projects: Project[] = [
     tagline: 'GST invoicing for a real small business in India, locked down like a bank.',
     plain:
       'A website that lets a small business create official tax invoices and quotes in minutes, protected by a two-step login.',
+    audience: 'a small business',
     period: 'Aug 2026',
     status: 'LIVE',
     categories: ['full-stack'],
@@ -213,6 +220,7 @@ export const projects: Project[] = [
     tagline: 'Instagram without the infinite scroll. iOS app built on Linux, no Mac.',
     plain:
       'A phone app that lets you keep using Instagram for messages and friends, but switches off the endless video feed once your daily time is up.',
+    audience: 'anyone who doomscrolls',
     period: 'Jul 2026',
     status: 'SHIPPED',
     categories: ['mobile'],
@@ -245,6 +253,7 @@ export const projects: Project[] = [
     tagline: 'My Arch/Hyprland machine, treated like production: kernel modules, guards, health checks.',
     plain:
       'I treat my own computer like a product: when something breaks, I find the real cause and build a fix that keeps it from happening again.',
+    audience: 'me',
     period: '2026',
     status: 'DAILY',
     categories: ['systems'],
@@ -274,6 +283,7 @@ export const projects: Project[] = [
     tagline: 'Wakes up before I do and writes my whole day into my calendar.',
     plain:
       'A tool that reads all my calendars and class deadlines every morning, plans my day for me, and texts me reminders.',
+    audience: 'me',
     period: 'Jul 2026',
     status: 'SHIPPED',
     categories: ['ai', 'systems'],
@@ -301,6 +311,7 @@ export const projects: Project[] = [
     tagline: 'A Linux website blocker with daily time budgets, enforced in /etc/hosts.',
     plain:
       'A program that blocks distracting websites on a computer, with a daily time allowance per site.',
+    audience: 'anyone on Linux',
     period: 'Aug 2026',
     status: 'SHIPPED',
     categories: ['systems'],
@@ -326,6 +337,7 @@ export const projects: Project[] = [
     tagline: 'A startup focus app where quitting a task burns your XP. I led a team of five.',
     plain:
       'A focus app, built with a five-person startup team I led, that rewards you for finishing what you start.',
+    audience: 'people who procrastinate',
     period: '2025',
     status: 'LIVE',
     categories: ['full-stack'],
@@ -358,6 +370,7 @@ export const projects: Project[] = [
     tagline: 'A self-hosted ebook and PDF reader that tracks reading sessions and daily goals.',
     plain:
       'My own private online bookshelf for reading e-books and PDFs, which tracks how much I read each day.',
+    audience: 'readers',
     period: 'Jul 2026',
     status: 'LIVE',
     categories: ['full-stack'],
@@ -386,6 +399,7 @@ export const projects: Project[] = [
     tagline: 'A co-op application tracker with a one-click job capture extension and on-device AI.',
     plain:
       'A tool that keeps track of every internship I apply to, and saves a job posting with one click.',
+    audience: 'students hunting internships',
     period: 'May 2026',
     status: 'SHIPPED',
     categories: ['ai', 'full-stack'],
@@ -412,6 +426,7 @@ export const projects: Project[] = [
     tagline: 'An AI travel planner that finds hotels and attractions and optimizes routes day by day.',
     plain:
       "Tell it where you're going, and it suggests hotels and sights and plans the best route for each day.",
+    audience: 'travelers',
     period: 'Mar 2026',
     status: 'SHIPPED',
     categories: ['ai', 'full-stack'],

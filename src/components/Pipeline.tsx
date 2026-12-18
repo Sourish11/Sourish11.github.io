@@ -17,53 +17,45 @@ export function Pipeline({ steps, variant = 'full', className = '' }: PipelinePr
   const reduced = usePrefersReducedMotion();
   const full = variant === 'full';
 
-  if (variant === 'feature') {
+  if (!full) {
+    // A one-row stepper: numbered nodes joined by a wire, labels underneath.
+    // Never wraps, so no arrow ever points at nothing.
+    const big = variant === 'feature';
     return (
       <div
         aria-hidden="true"
-        className={`relative flex aspect-video w-full items-center justify-center overflow-hidden border border-term-border bg-term-bg p-4 ${className}`.trim()}
+        className={`relative flex aspect-video w-full items-center overflow-hidden border border-term-border bg-term-bg px-3 sm:px-5 ${className}`.trim()}
       >
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
-        <div className="relative flex flex-wrap items-center justify-center gap-x-2 gap-y-4">
+        <ol className="relative flex w-full items-start">
           {steps.map((s, i) => (
-            <div key={s.label} className="flex items-center gap-2">
+            <li key={s.label} className="relative flex min-w-0 flex-1 flex-col items-center px-1 text-center">
+              {i < steps.length - 1 && (
+                <span className={`absolute left-1/2 h-px w-full bg-term-primary/40 ${big ? 'top-5' : 'top-4'}`}>
+                  {!reduced && <span className="pipe-packet pipe-packet-x" style={{ animationDelay: `${i * 0.35}s` }} />}
+                </span>
+              )}
               <span
-                className={`flex flex-col border border-term-primary/70 bg-term-bg px-3 py-2${reduced ? '' : ' pipe-node-pulse'}`}
+                className={`relative z-10 flex items-center justify-center border border-term-primary bg-term-bg font-bold text-term-primary${
+                  reduced ? '' : ' pipe-node-pulse'
+                } ${big ? 'h-10 w-10 text-sm' : 'h-8 w-8 text-xs'}`}
                 style={{ animationDelay: `${i * 0.45}s` }}
               >
-                <span className="text-xs font-bold uppercase tracking-wide text-term-primary sm:text-sm">{s.label}</span>
-                <span className="hidden max-w-[12rem] text-xs leading-snug text-term-primary/75 lg:block">{s.detail}</span>
+                {String(i + 1).padStart(2, '0')}
               </span>
-              {i < steps.length - 1 && <span className="text-term-secondary">→</span>}
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (!full) {
-    return (
-      <div
-        aria-hidden="true"
-        className={`pipeline-compact relative flex aspect-video w-full flex-col justify-center gap-3 overflow-hidden border border-term-border bg-term-bg p-4 ${className}`.trim()}
-      >
-        <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
-        <div className="relative flex flex-wrap items-center justify-center gap-x-1 gap-y-3">
-          {steps.map((s, i) => (
-            <div key={s.label} className="flex items-center gap-1">
               <span
-                className={`pipe-node border border-term-primary/70 bg-term-bg px-2 py-1 text-[0.7rem] uppercase tracking-wide text-term-primary sm:text-xs${
-                  reduced ? '' : ' pipe-node-pulse'
+                className={`mt-2 w-full font-bold uppercase leading-tight text-term-primary [overflow-wrap:anywhere] ${
+                  big ? 'text-xs tracking-wide sm:text-sm' : 'text-[0.62rem] tracking-normal'
                 }`}
-                style={{ animationDelay: `${i * 0.45}s` }}
               >
                 {s.label}
               </span>
-              {i < steps.length - 1 && <span className="text-term-muted">→</span>}
-            </div>
+              {big && (
+                <span className="mt-1 hidden text-xs leading-snug text-term-primary/75 lg:block">{s.detail}</span>
+              )}
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     );
   }

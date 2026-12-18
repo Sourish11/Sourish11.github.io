@@ -40,7 +40,9 @@ export function CaseFile({ project, onClose, onNavigate }: CaseFileProps) {
     return () => {
       window.clearTimeout(t);
       document.body.style.overflow = prevOverflow;
-      restoreRef.current?.focus?.();
+      const back = restoreRef.current;
+      if (back && back !== document.body && back.isConnected) back.focus();
+      else document.getElementById('shell-fab')?.focus();
     };
   }, [open]);
 

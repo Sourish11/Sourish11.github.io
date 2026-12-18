@@ -2,6 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 
 const PREFIX = '#case/';
 
+// The hash the page had before a case file opened, restored on close.
+let returnHash = '';
+
 function read(): string | null {
   if (typeof window === 'undefined') return null;
   const h = window.location.hash;
@@ -23,13 +26,14 @@ export function useCaseRoute() {
 
   const open = useCallback((next: string) => {
     if (read() === next) return;
+    if (read() === null) returnHash = window.location.hash;
     window.location.hash = `${PREFIX}${encodeURIComponent(next)}`;
   }, []);
 
   const close = useCallback(() => {
     if (read() === null) return;
-    // Drop the hash without jumping the page or adding a history entry.
-    history.replaceState(null, '', window.location.pathname + window.location.search + '#projects');
+    // Put back the previous hash without jumping the page or adding a history entry.
+    history.replaceState(null, '', window.location.pathname + window.location.search + returnHash);
     setSlug(null);
   }, []);
 
@@ -39,5 +43,6 @@ export function useCaseRoute() {
 
 /** Lets anything (e.g. the shell) open a case file without prop drilling. */
 export function openCase(slug: string) {
+  if (read() === null) returnHash = window.location.hash;
   window.location.hash = `${PREFIX}${encodeURIComponent(slug)}`;
 }
