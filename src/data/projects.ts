@@ -175,6 +175,40 @@ export const projects: Project[] = [
     images: [],
   },
   {
+    slug: 'whereditgo',
+    name: 'whereditgo',
+    tagline: 'A personal finance tracker that answers one question: where did my money go?',
+    plain:
+      'A private money tracker that pulls in my bank accounts and shows, simply, where my money went each month.',
+    audience: 'me',
+    period: 'Dec 2026',
+    status: 'LIVE',
+    categories: ['full-stack'],
+    problem:
+      'My money is spread across checking, credit cards and shared expenses, and no app showed it the way I think about it.',
+    built: [
+      'Next.js App Router, TypeScript, Tailwind v4 and Drizzle on Postgres, with bank sync through Plaid.',
+      'Magic-link sign-in that only one email address can use.',
+      'Row-level security is on for every table with no policies, so the database’s public API can read nothing. Only the server talks to Postgres.',
+      'Every deploy runs migrations and a safe re-runnable seed, so the database sets itself up.',
+    ],
+    pipeline: [
+      { label: 'banks', detail: 'Plaid sync', short: 'bank data' },
+      { label: 'server', detail: 'Next.js actions', short: 'sorted' },
+      { label: 'Postgres', detail: 'RLS locked down', short: 'locked down' },
+      { label: 'dashboard', detail: 'by account + category', short: 'clear picture' },
+    ],
+    result: 'Live, and it is where I check my spending now.',
+    outcome: ['I open it instead of five banking apps when I want to know where my month went.'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind', 'Drizzle', 'Postgres', 'Supabase Auth', 'Plaid'],
+    links: [],
+    images: [
+      '/screenshots/whereditgo/home.webp',
+      '/screenshots/whereditgo/transactions.webp',
+      '/screenshots/whereditgo/subscriptions.webp',
+    ],
+  },
+  {
     slug: 'panda',
     name: 'Panda',
     tagline: 'Say “Panda, start a task” and a coding agent opens in its own git worktree.',
@@ -210,70 +244,6 @@ export const projects: Project[] = [
     images: [
       '/screenshots/panda/panda.webp',
     ],
-  },
-  {
-    slug: 'blockinator',
-    name: 'blockinator',
-    tagline: 'Instagram without the infinite scroll. iOS app built on Linux, no Mac.',
-    plain:
-      'A phone app that lets you keep using Instagram for messages and friends, but switches off the endless video feed once your daily time is up.',
-    audience: 'anyone who doomscrolls',
-    period: 'Jul 2026',
-    status: 'SHIPPED',
-    categories: ['mobile'],
-    metric: { value: '2', label: 'phones covered: iPhone and Android, from one design' },
-    problem:
-      'Screen Time can only block Instagram entirely. I still wanted DMs and friends, just not Reels and Explore once my daily allowance runs out.',
-    built: [
-      'You keep messages and friends; the endless video feed switches off when your time is up — native apps (Kotlin, Swift) that wrap Instagram in their own WebView with injected filters.',
-      'A video a friend sends you still opens; only the feed is blocked — a route classifier that tells /reels/ apart from /reel/<id>.',
-      'No cheating by force-quitting: the daily allowance is saved every second.',
-      'Built the iPhone app without owning a Mac — signed and deployed from Linux with xtool, core logic unit-tested on Linux.',
-    ],
-    pipeline: [
-      { label: 'WebView', detail: 'real Instagram session', short: 'open Instagram' },
-      { label: 'route shim', detail: 'JS → native bridge', short: 'watch the page' },
-      { label: 'classifier', detail: '/reels/ vs /reel/<id>', short: 'spot the feed' },
-      { label: 'allowance', detail: 'persisted per tick', short: 'count the minutes' },
-      { label: 'overlay', detail: 'blocks when spent', short: 'block when done' },
-    ],
-    hardPart:
-      'Android delivers JavaScript bridge callbacks on a background thread; touching the WebView from there would crash on the first blocked page. The fix was a hop to the UI thread. iOS already guarantees the main thread.',
-    result: 'The feed shuts off when time is up, while messages from friends keep working.',
-    outcome: ['Android and iOS versions live in one repo and share one design, with the core logic unit-tested on both.'],
-    stack: ['Kotlin', 'Swift', 'SwiftUI', 'WebView', 'xtool'],
-    links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/blockinator' }],
-    images: [],
-  },
-  {
-    slug: 'whereditgo',
-    name: 'whereditgo',
-    tagline: 'A personal finance tracker that answers one question: where did my money go?',
-    plain:
-      'A private money tracker that pulls in my bank accounts and shows, simply, where my money went each month.',
-    audience: 'me',
-    period: 'Dec 2026',
-    status: 'LIVE',
-    categories: ['full-stack'],
-    problem:
-      'My money is spread across checking, credit cards and shared expenses, and no app showed it the way I think about it.',
-    built: [
-      'Next.js App Router, TypeScript, Tailwind v4 and Drizzle on Postgres, with bank sync through Plaid.',
-      'Magic-link sign-in that only one email address can use.',
-      'Row-level security is on for every table with no policies, so the database’s public API can read nothing. Only the server talks to Postgres.',
-      'Every deploy runs migrations and a safe re-runnable seed, so the database sets itself up.',
-    ],
-    pipeline: [
-      { label: 'banks', detail: 'Plaid sync', short: 'bank data' },
-      { label: 'server', detail: 'Next.js actions', short: 'sorted' },
-      { label: 'Postgres', detail: 'RLS locked down', short: 'locked down' },
-      { label: 'dashboard', detail: 'by account + category', short: 'clear picture' },
-    ],
-    result: 'Live, and it is where I check my spending now.',
-    outcome: ['I open it instead of five banking apps when I want to know where my month went.'],
-    stack: ['Next.js', 'TypeScript', 'Tailwind', 'Drizzle', 'Postgres', 'Supabase Auth', 'Plaid'],
-    links: [],
-    images: [],
   },
   {
     slug: 'truflo',
@@ -339,37 +309,9 @@ export const projects: Project[] = [
       { label: 'VIEW REPO', href: 'https://github.com/Sourish11/bindery' },
     ],
     images: [
-      '/screenshots/bindery/p1.webp',
+      '/screenshots/bindery/library-light.webp',
+      '/screenshots/bindery/library-dark.webp',
     ],
-  },
-  {
-    slug: 'dayplan',
-    name: 'DayPlan',
-    tagline: 'Wakes up before I do and writes my whole day into my calendar.',
-    plain:
-      'A tool that reads all my calendars and class deadlines every morning, plans my day for me, and texts me reminders.',
-    audience: 'me',
-    period: 'Jul 2026',
-    status: 'SHIPPED',
-    categories: ['ai', 'systems'],
-    problem:
-      'My commitments live in four calendars and a course site. Planning the day by hand took longer than some of the tasks.',
-    built: [
-      'Separate integration modules pull Google, Outlook, Luma and Canvas. An LLM reasons about the day, and the result is validated before anything is written.',
-      'Runs on a scheduled GitHub Actions job, so it needs no always-on computer.',
-      'Telegram reminders, plus replan prompts you accept with one tap. A local Flask dashboard edits habits and fixes placements.',
-    ],
-    pipeline: [
-      { label: '4 calendars', detail: 'Google, Outlook, Luma, Canvas', short: 'read calendars' },
-      { label: 'LLM planner', detail: 'reasons about the day', short: 'plan the day' },
-      { label: 'validator', detail: 'rejects bad plans', short: 'double-check' },
-      { label: 'calendar + Telegram', detail: 'written, then reminded', short: 'calendar + texts' },
-    ],
-    result: 'Verified end to end: my day is planned before I wake up.',
-    outcome: ['My day is already planned before I wake up, and verified end-to-end with tests over every integration.'],
-    stack: ['Python', 'Flask', 'GitHub Actions', 'Google Calendar API', 'Telegram'],
-    links: [],
-    images: [],
   },
   {
     slug: 'coop-tracker',
@@ -398,7 +340,8 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Vite', 'Ollama', 'Chrome MV3'],
     links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/coop-tracker' }],
     images: [
-      '/screenshots/coop-tracker/p2.webp',
+      '/screenshots/coop-tracker/pipeline.webp',
+      '/screenshots/coop-tracker/job-insight.webp',
     ],
   },
   {
@@ -426,6 +369,71 @@ export const projects: Project[] = [
     outcome: ['Built for my programming languages course (CS3003), with tests.'],
     stack: ['Python', 'Linux', 'OOP'],
     links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/focus-enforcer' }],
+    images: [
+      '/screenshots/focusforce/status.webp',
+    ],
+  },
+  {
+    slug: 'blockinator',
+    name: 'blockinator',
+    tagline: 'Instagram without the infinite scroll. iOS app built on Linux, no Mac.',
+    plain:
+      'A phone app that lets you keep using Instagram for messages and friends, but switches off the endless video feed once your daily time is up.',
+    audience: 'anyone who doomscrolls',
+    period: 'Jul 2026',
+    status: 'SHIPPED',
+    categories: ['mobile'],
+    metric: { value: '2', label: 'phones covered: iPhone and Android, from one design' },
+    problem:
+      'Screen Time can only block Instagram entirely. I still wanted DMs and friends, just not Reels and Explore once my daily allowance runs out.',
+    built: [
+      'You keep messages and friends; the endless video feed switches off when your time is up — native apps (Kotlin, Swift) that wrap Instagram in their own WebView with injected filters.',
+      'A video a friend sends you still opens; only the feed is blocked — a route classifier that tells /reels/ apart from /reel/<id>.',
+      'No cheating by force-quitting: the daily allowance is saved every second.',
+      'Built the iPhone app without owning a Mac — signed and deployed from Linux with xtool, core logic unit-tested on Linux.',
+    ],
+    pipeline: [
+      { label: 'WebView', detail: 'real Instagram session', short: 'open Instagram' },
+      { label: 'route shim', detail: 'JS → native bridge', short: 'watch the page' },
+      { label: 'classifier', detail: '/reels/ vs /reel/<id>', short: 'spot the feed' },
+      { label: 'allowance', detail: 'persisted per tick', short: 'count the minutes' },
+      { label: 'overlay', detail: 'blocks when spent', short: 'block when done' },
+    ],
+    hardPart:
+      'Android delivers JavaScript bridge callbacks on a background thread; touching the WebView from there would crash on the first blocked page. The fix was a hop to the UI thread. iOS already guarantees the main thread.',
+    result: 'The feed shuts off when time is up, while messages from friends keep working.',
+    outcome: ['Android and iOS versions live in one repo and share one design, with the core logic unit-tested on both.'],
+    stack: ['Kotlin', 'Swift', 'SwiftUI', 'WebView', 'xtool'],
+    links: [{ label: 'VIEW REPO', href: 'https://github.com/Sourish11/blockinator' }],
+    images: [],
+  },
+  {
+    slug: 'dayplan',
+    name: 'DayPlan',
+    tagline: 'Wakes up before I do and writes my whole day into my calendar.',
+    plain:
+      'A tool that reads all my calendars and class deadlines every morning, plans my day for me, and texts me reminders.',
+    audience: 'me',
+    period: 'Jul 2026',
+    status: 'SHIPPED',
+    categories: ['ai', 'systems'],
+    problem:
+      'My commitments live in four calendars and a course site. Planning the day by hand took longer than some of the tasks.',
+    built: [
+      'Separate integration modules pull Google, Outlook, Luma and Canvas. An LLM reasons about the day, and the result is validated before anything is written.',
+      'Runs on a scheduled GitHub Actions job, so it needs no always-on computer.',
+      'Telegram reminders, plus replan prompts you accept with one tap. A local Flask dashboard edits habits and fixes placements.',
+    ],
+    pipeline: [
+      { label: '4 calendars', detail: 'Google, Outlook, Luma, Canvas', short: 'read calendars' },
+      { label: 'LLM planner', detail: 'reasons about the day', short: 'plan the day' },
+      { label: 'validator', detail: 'rejects bad plans', short: 'double-check' },
+      { label: 'calendar + Telegram', detail: 'written, then reminded', short: 'calendar + texts' },
+    ],
+    result: 'Verified end to end: my day is planned before I wake up.',
+    outcome: ['My day is already planned before I wake up, and verified end-to-end with tests over every integration.'],
+    stack: ['Python', 'Flask', 'GitHub Actions', 'Google Calendar API', 'Telegram'],
+    links: [],
     images: [],
   },
   {

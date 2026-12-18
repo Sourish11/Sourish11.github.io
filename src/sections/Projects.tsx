@@ -92,6 +92,17 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
         big ? 'md:flex-row' : ''
       }`}
     >
+      {!big && p.images.length > 0 && (
+        <div className="relative m-3 mb-0 aspect-[16/10] overflow-hidden border border-term-border bg-black max-sm:hidden">
+          <img
+            src={p.images[0]}
+            alt={altFor(p.images[0], `${p.name} picture`)}
+            loading="lazy"
+            decoding="async"
+            className={`h-full w-full transition duration-300 group-hover:scale-[1.03] ${p.images[0].includes('/panda/') ? 'object-contain [image-rendering:pixelated]' : 'object-cover object-left-top'}`}
+          />
+        </div>
+      )}
       {big && wide && (
         <div className="min-w-0 p-3 max-md:order-2 max-md:pt-0 md:flex md:w-1/2 md:p-4">
           <Visual p={p} />
@@ -128,13 +139,6 @@ function Card({ p, big }: { p: Project; big?: boolean }) {
             <span className="text-term-secondary">result: </span>
             {p.result}
           </p>
-        )}
-        {!big && p.images.length > 0 && (
-          <div className="mt-4 flex gap-2 max-sm:hidden" aria-hidden="true">
-            {p.images.slice(0, 3).map((src) => (
-              <img key={src} src={src} alt="" loading="lazy" decoding="async" className={`aspect-video w-1/3 border border-term-border opacity-85 group-hover:opacity-100 ${src.includes('/panda/') ? 'object-contain [image-rendering:pixelated]' : 'object-cover object-top'}`} />
-            ))}
-          </div>
         )}
         <span className="mt-auto pt-4 text-sm text-term-primary">
           <span className="card-cta inline-block border-b border-transparent group-hover:border-term-primary">
